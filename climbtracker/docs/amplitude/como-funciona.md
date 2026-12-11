@@ -180,7 +180,7 @@ Hay 8 eventos P1 implementados:
 | `Purchase Completed` | El servidor confirma el pago | `App.tsx` |
 | `Boulder Scored` | La base de datos confirma el resultado de un bloque | `App.tsx` (`handleLogScore`) |
 
-Hay 5 eventos P2 ya escritos en el código. Hasta que se desplieguen y se prueben con una sesión real, en el plan figuran como "In Progress".
+Hay 6 eventos P2. Los 5 primeros están desplegados desde el 11 de diciembre. `Competition Deleted` se añadió después. En el plan figuran como "In Progress" hasta que se prueben todos con una sesión real.
 
 | Evento | Se envía cuando | Archivo del código |
 |---|---|---|
@@ -189,6 +189,7 @@ Hay 5 eventos P2 ya escritos en el código. Hasta que se desplieguen y se pruebe
 | `Announcement Sent` | Se envía un aviso. Lleva el número de destinatarios y cuatro indicadores de filtro, nunca el texto | `NotificationCenter.tsx` |
 | `Waitlist Joined` | La persona entra en la lista de espera | `App.tsx` (`handleJoinWaitlist`) |
 | `Competition Cloned` | Se duplica una competición y se guarda | `App.tsx` (`handleCloneCompetition`) |
+| `Competition Deleted` | La base de datos confirma el borrado, al caducar el aviso de deshacer. Lleva `status`, `is paid`, `boulder count` y `participant count`, tomados antes de borrar. No se envía si no se borró ninguna fila | `App.tsx` (`handleDeleteCompetition`) |
 
 Las propiedades que llevan casi todos los eventos son `app language`, `competition id` y `competition role`. `app language` se llama así a propósito: el SDK ya envía por su cuenta un `language` con el idioma del navegador (`ca-ES`), y el idioma de la interfaz de Ascendr es otra cosa.
 
@@ -244,7 +245,7 @@ Un HAR es una grabación de las peticiones de red de la página. Uno sano de Asc
 
 ## 10. Estado actual
 
-Esto es lo último que sé, a 11 de diciembre de 2026. He visto capturas de tu Amplitude de dev del 10 de diciembre, pero no el proyecto de producción desde el 24 de noviembre. Comprueba allí lo que figura como pendiente.
+Esto es lo último que sé, a 11 de diciembre de 2026, por la tarde. He visto capturas de tu Amplitude de dev del 10 de diciembre, pero no el proyecto de producción desde el 24 de noviembre. Comprueba allí lo que figura como pendiente.
 
 **Hecho**
 - Contenedor de GTM publicado con Amplitude y GA4.
@@ -254,15 +255,18 @@ Esto es lo último que sé, a 11 de diciembre de 2026. He visto capturas de tu A
 - Session Replay apagado en Amplitude, y sin carga en el navegador.
 - Dos proyectos separados, con la clave de desarrollo como valor por defecto en GTM. Probado el 10 de diciembre con una simulación: los eventos llegaron al proyecto de desarrollo y no al de producción.
 - Texto estático para buscadores y asistentes de IA en `index.html`, desplegado (nada que ver con Amplitude).
-- Los 5 eventos P2 escritos en el código (pendientes de desplegar y probar).
+- Los 5 primeros eventos P2 desplegados el 11 de diciembre. En el Event Explorer de Amplitude se han visto `Page Viewed`, `Competition Settings Saved`, `Announcement Sent` y `Competition Cloned`, con respuesta 200.
+- `Competition Deleted` escrito en el código, en el plan y en el CSV (pendiente de desplegar).
 
 **Pendiente**
 - Terminar de crear en Amplitude las 4 propiedades de usuario, con su tipo (booleano para `is organizer`, número para `competitions count`).
 - Corregir `method` en Amplitude: sigue como texto opcional y debe ser enum con `email` y `google`.
 - Ocultar el `language` antiguo, de evento y de usuario.
 - Provocar los eventos que aún no han llegado: `Competition Joined`, `Checkout Started` y `Boulder Scored`. `Signed Up` y `Purchase Completed` llegarán con gente real.
-- Comprobar en un HAR que GA4 envía después de aceptar, sin duplicar el `page_view`.
-- Desplegar los 5 eventos P2 y provocarlos con una sesión real.
+- Comprobar en un HAR que GA4 envía después de aceptar, sin duplicar el `page_view`. El HAR del 11 de diciembre llegó cortado al segundo y medio de carga y no sirvió: se ve GTM, `gtag/js` y la librería `analytics-browser-2.42.4` desde el servidor de la UE, pero ninguna petición de eventos.
+- Provocar `Waitlist Joined`: necesita una competición llena y una segunda cuenta.
+- Desplegar `Competition Deleted`, crearlo en Amplitude (o importar el CSV) y provocarlo.
+- Revisar las propiedades de los eventos P2 en Amplitude. La captura del 11 de diciembre solo mostraba la cabecera.
 - Aclarar por qué una gráfica de Event Totals en dev mostró 3, 2 y 1 para `Logged In`, `Logged Out` y `Competition Created`, cuando el Event Stream mostraba 3 de cada. Falta mirar los filtros de la gráfica.
 
 **Decisiones abiertas**

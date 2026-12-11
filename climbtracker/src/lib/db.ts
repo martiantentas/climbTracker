@@ -282,9 +282,12 @@ export async function saveCompetitionChanges(before: Competition, after: Competi
   return data as Competition
 }
 
-export async function deleteCompetition(compId: string): Promise<void> {
-  const { error } = await supabase.from('competitions').delete().eq('id', compId)
+// Returns how many rows were deleted. Row-level security can silently filter
+// the delete (0 rows, no error), so callers must not treat "no error" as done.
+export async function deleteCompetition(compId: string): Promise<number> {
+  const { error, count } = await supabase.from('competitions').delete({ count: 'exact' }).eq('id', compId)
   if (error) throw error
+  return count ?? 0
 }
 
 // Server-side lookup (get_competition_by_invite RPC) so it also works for

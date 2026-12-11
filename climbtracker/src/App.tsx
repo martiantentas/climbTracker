@@ -1368,12 +1368,24 @@ function AppInner() {
   }
 
   function handleDeleteCompetition(compId: string) {
+    // Snapshot before the state is cleared: the event describes what was lost.
+    const deleted = competitions.find(c => c.id === compId)
+    const deletedProps = {
+      'competition id':    compId,
+      'competition role':  'organizer',
+      status:              deleted?.status,
+      'is paid':           Boolean(deleted?.subscription),
+      'boulder count':     (bouldersMap[compId] ?? []).length,
+      'participant count': (competitorsMap[compId] ?? []).filter(m => m.role === 'competitor').length,
+    }
     setCompetitions(prev => prev.filter(c => c.id !== compId))
     setBouldersMap(prev    => { const n = { ...prev }; delete n[compId]; return n })
     setCompletionsMap(prev => { const n = { ...prev }; delete n[compId]; return n })
     setCompetitorsMap(prev => { const n = { ...prev }; delete n[compId]; return n })
     if (activeCompId === compId) setActiveCompId(competitions.find(c => c.id !== compId)?.id ?? '')
-    deleteCompetition(compId).catch(err => console.error('[db] deleteCompetition:', err))
+    deleteCompetition(compId)
+      .then(rows => { if (rows > 0) track('Competition Deleted', deletedProps) })
+      .catch(err => console.error('[db] deleteCompetition:', err))
   }
 
   // ── Core join logic (shared) ──────────────────────────────────────────────
