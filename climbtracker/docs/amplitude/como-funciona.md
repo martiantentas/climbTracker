@@ -114,7 +114,7 @@ La cuenta está en la región de la UE. Para estar de verdad en la UE hacen falt
 
 La clave de un navegador es pública por diseño: cualquiera puede verla en las peticiones. No es un secreto. Por eso no hay que protegerla. No la confundas con la clave secreta del proyecto: Amplitude tiene una, pero este montaje no la usa y no debe aparecer nunca en el código ni en GTM.
 
-El diseño pide dos proyectos, `ascendr-dev` para pruebas y `ascendr-prod` para datos reales. **Hoy no está así:** el contenedor publicado usa una sola clave para los dos. Cualquier prueba desde `localhost` o desde una preview de Vercel entra en el mismo proyecto que los datos reales.
+Hay dos proyectos, uno de desarrollo para pruebas y otro de producción para datos reales. El contenedor publicado (versión 11, comprobada el 11 de diciembre de 2026) usa la clave de producción para `ascendr.top` y `www.ascendr.top`, y la clave de desarrollo como valor por defecto. Así, cualquier prueba desde `localhost` o desde una preview de Vercel entra en el proyecto de desarrollo y no ensucia los datos reales.
 
 ### Cómo reconoce Amplitude a una persona
 
@@ -180,7 +180,15 @@ Hay 8 eventos P1 implementados:
 | `Purchase Completed` | El servidor confirma el pago | `App.tsx` |
 | `Boulder Scored` | La base de datos confirma el resultado de un bloque | `App.tsx` (`handleLogScore`) |
 
-Hay 5 eventos P2 en el plan que todavía no se envían: `Page Viewed`, `Competition Settings Saved`, `Announcement Sent`, `Waitlist Joined` y `Competition Cloned`.
+Hay 5 eventos P2 ya escritos en el código. Hasta que se desplieguen y se prueben con una sesión real, en el plan figuran como "In Progress".
+
+| Evento | Se envía cuando | Archivo del código |
+|---|---|---|
+| `Page Viewed` | La persona, con sesión, entra en una pantalla del producto. Lleva `page name` (`competitions`, `boulders`, `leaderboard`, `judging`, `analytics`, `settings`, `users`, `profile` o `rules`). No se envía en landing, legales, demo, login, invitaciones ni resultados públicos | `App.tsx` (efecto sobre la ruta) |
+| `Competition Settings Saved` | La base de datos acepta los ajustes | `SettingsPage.tsx` |
+| `Announcement Sent` | Se envía un aviso. Lleva el número de destinatarios y cuatro indicadores de filtro, nunca el texto | `NotificationCenter.tsx` |
+| `Waitlist Joined` | La persona entra en la lista de espera | `App.tsx` (`handleJoinWaitlist`) |
+| `Competition Cloned` | Se duplica una competición y se guarda | `App.tsx` (`handleCloneCompetition`) |
 
 Las propiedades que llevan casi todos los eventos son `app language`, `competition id` y `competition role`. `app language` se llama así a propósito: el SDK ya envía por su cuenta un `language` con el idioma del navegador (`ca-ES`), y el idioma de la interfaz de Ascendr es otra cosa.
 
@@ -236,7 +244,7 @@ Un HAR es una grabación de las peticiones de red de la página. Uno sano de Asc
 
 ## 10. Estado actual
 
-Esto es lo último que sé. No he visto tu Amplitude desde el 24 de noviembre, así que comprueba allí lo que figura como pendiente.
+Esto es lo último que sé, a 11 de diciembre de 2026. He visto capturas de tu Amplitude de dev del 10 de diciembre, pero no el proyecto de producción desde el 24 de noviembre. Comprueba allí lo que figura como pendiente.
 
 **Hecho**
 - Contenedor de GTM publicado con Amplitude y GA4.
@@ -244,15 +252,18 @@ Esto es lo último que sé. No he visto tu Amplitude desde el 24 de noviembre, a
 - Plan cargado en Amplitude por CSV.
 - Política de privacidad actualizada en los tres idiomas.
 - Session Replay apagado en Amplitude, y sin carga en el navegador.
+- Dos proyectos separados, con la clave de desarrollo como valor por defecto en GTM. Probado el 10 de diciembre con una simulación: los eventos llegaron al proyecto de desarrollo y no al de producción.
+- Texto estático para buscadores y asistentes de IA en `index.html`, desplegado (nada que ver con Amplitude).
+- Los 5 eventos P2 escritos en el código (pendientes de desplegar y probar).
 
 **Pendiente**
-- Crear el proyecto `ascendr-dev` y poner su clave como valor por defecto en `Amplitude API key`. Hoy dev y prod son el mismo.
 - Terminar de crear en Amplitude las 4 propiedades de usuario, con su tipo (booleano para `is organizer`, número para `competitions count`).
 - Corregir `method` en Amplitude: sigue como texto opcional y debe ser enum con `email` y `google`.
 - Ocultar el `language` antiguo, de evento y de usuario.
 - Provocar los eventos que aún no han llegado: `Competition Joined`, `Checkout Started` y `Boulder Scored`. `Signed Up` y `Purchase Completed` llegarán con gente real.
 - Comprobar en un HAR que GA4 envía después de aceptar, sin duplicar el `page_view`.
-- Los 5 eventos P2.
+- Desplegar los 5 eventos P2 y provocarlos con una sesión real.
+- Aclarar por qué una gráfica de Event Totals en dev mostró 3, 2 y 1 para `Logged In`, `Logged Out` y `Competition Created`, cuando el Event Stream mostraba 3 de cada. Falta mirar los filtros de la gráfica.
 
 **Decisiones abiertas**
 - Resultados públicos: fuera por ahora, porque cada visitante anónimo gasta usuarios mensuales de Amplitude.

@@ -12,7 +12,7 @@ import { CompetitionStatus, ScoringType } from '../types'
 import type { Language } from '../translations'
 import { translations } from '../translations'
 import { authedFetchInit } from '../lib/supabase'
-import { trackEvent } from '../lib/analytics'
+import { trackEvent, track } from '../lib/analytics'
 import { DIALOG_OVERLAY, dialogPanel } from '../components/dialogStyles'
 
 interface SettingsPageProps {
@@ -621,6 +621,11 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
       if (current[key] === changes[key]) touched.current.delete(key)
     }
     trackEvent('settings_saved', { status: draft.status, scoring_type: draft.scoringType })
+    track('Competition Settings Saved', {
+      'competition id': competition.id,
+      status:           draft.status,
+      'scoring type':   draft.scoringType,
+    })
     if (touched.current.size === 0) setIsDirty(false)
   }
 

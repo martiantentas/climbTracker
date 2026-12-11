@@ -191,6 +191,11 @@ export default function App() {
   )
 }
 
+// Screens of the signed-in product that are reported to Amplitude as "Page Viewed".
+const PRODUCT_PAGES = new Set([
+  'competitions', 'boulders', 'leaderboard', 'judging', 'analytics', 'settings', 'users', 'profile', 'rules',
+])
+
 function AppInner() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -976,6 +981,16 @@ function AppInner() {
     setAnalyticsContext({ language: lang, competitionId: activeCompetition?.id, competitionRole: compRole })
   }, [lang, activeCompetition?.id, compRole])
 
+  // Amplitude "Page Viewed": one event per product screen, only with a session.
+  // Landing, legal pages, demo, login, invite links and public results are left
+  // to GA4. The screen name is the segment after the language: /es/judging.
+  const signedIn = currentUser !== null
+  useEffect(() => {
+    if (!signedIn) return
+    const page = location.pathname.split('/')[2]
+    if (page && PRODUCT_PAGES.has(page)) track('Page Viewed', { 'page name': page })
+  }, [location.pathname, signedIn])
+
   // In-app notifications (bell + pop-ups) for the active competition.
   // Only members and staff of the competition load them.
   const canAccessForNotifications =
@@ -1341,6 +1356,11 @@ function AppInner() {
     showToast(t.successSaved)
     upsertCompetition(cloned)
       .then(() => upsertMember(newId, currentUser.id, { role: 'organizer', status: 'active', bib_number: 0 }))
+      .then(() => track('Competition Cloned', {
+        'competition id':        newId,
+        'source competition id': sourceId,
+        'competition role':      'organizer',
+      }))
       .catch(err => {
         console.error('[db] cloneCompetition:', err)
         showToast(`Save failed: ${err?.message ?? err}`)
@@ -1461,6 +1481,7 @@ function AppInner() {
           return list.some(c => c.id === currentUser.id) ? prev : { ...prev, [compId]: [...list, currentUser] }
         })
         showToast(t.waitlistJoined)
+        track('Waitlist Joined', { 'competition id': compId })
       } else if (res.status === 'joined' || res.status === 'already') {
         // A spot opened up in the meantime: the user is in.
         const comp = competitions.find(c => c.id === compId)

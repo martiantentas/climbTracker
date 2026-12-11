@@ -6,6 +6,7 @@ import type { Competition, Competitor } from '../types'
 import type { Language } from '../translations'
 import { translations } from '../translations'
 import type { NotificationsState } from '../hooks/useNotifications'
+import { track } from '../lib/analytics'
 import {
   type AppNotification, type NotificationAudience,
   EMPTY_AUDIENCE, genderGroups, isEveryone, memberMatches, parseBibs,
@@ -257,6 +258,15 @@ function Composer({ state, competition, members, theme, lang, onClose }: Compose
     setError(null)
     try {
       await state.send(title, body, audience)
+      // Only counts and yes/no filters: never the title or the text of the notice.
+      track('Announcement Sent', {
+        'competition id':      competition.id,
+        recipients,
+        'uses role filter':     roles.length > 0,
+        'uses category filter': traits.length > 0,
+        'uses gender filter':   genders.length > 0,
+        'uses bib filter':      (bibs ?? []).length > 0,
+      })
       onClose()
     } catch (err) {
       console.error('[notifications] send:', err)
