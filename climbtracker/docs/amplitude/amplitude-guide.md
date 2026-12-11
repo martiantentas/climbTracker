@@ -2,11 +2,17 @@
 
 Esta guía explica cómo medir el producto de Ascendr con Amplitude. La lectura completa lleva unos 15 minutos. Los pasos prácticos están en la sección 5.
 
-Hay tres archivos en esta carpeta:
+Si quieres entender cómo encajan todas las piezas antes de seguir pasos, empieza por [como-funciona.md](como-funciona.md).
 
+Archivos de esta carpeta:
+
+- [como-funciona.md](como-funciona.md): la explicación completa, de cero.
 - [ascendr-tracking-plan.xlsx](ascendr-tracking-plan.xlsx): qué se mide. Eventos, propiedades y cuándo se disparan.
-- [ascendr-gtm-container.json](ascendr-gtm-container.json): el contenedor listo para importar en Google Tag Manager.
-- Esta guía: el cómo y el porqué.
+- [ascendr-events-import.csv](ascendr-events-import.csv): el plan en el formato de importación de Amplitude.
+- [ascendr-gtm-container.json](ascendr-gtm-container.json): los tags de Amplitude, listos para importar en Google Tag Manager.
+- [gtm-init-tag.html](gtm-init-tag.html): solo el código del tag de arranque, para pegarlo a mano.
+- [../gtm/ascendr-ga4-container.json](../gtm/ascendr-ga4-container.json): los tags de GA4.
+- Esta guía: los pasos de instalación y las decisiones.
 
 ## 1. Qué vamos a hacer, en una frase
 

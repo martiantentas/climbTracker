@@ -123,7 +123,78 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJBNLZ9K"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-    <div id="root"></div>
+    <!-- Static, crawlable copy of the home page. Search engines and AI assistants that do not run
+         JavaScript read this block. React replaces everything inside #root when the app mounts,
+         so visitors never see it for more than a moment. Keep it in sync with the facts in
+         public/llms.txt and the JSON-LD above (features, plans, prices). -->
+    <div id="root">
+      <div id="seo-fallback">
+        <style>
+          body { margin: 0; background: #121212; }
+          #seo-fallback { min-height: 100vh; box-sizing: border-box; padding: 48px 24px; background: #121212; color: #d9d9d9; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; }
+          #seo-fallback .wrap { max-width: 760px; margin: 0 auto; }
+          #seo-fallback h1 { font-size: 2rem; line-height: 1.2; color: #ffffff; margin: 0 0 16px; }
+          #seo-fallback h2 { font-size: 1.25rem; color: #ffffff; margin: 32px 0 8px; }
+          #seo-fallback p, #seo-fallback li { font-size: 1rem; }
+          #seo-fallback a { color: #9fb0e0; }
+        </style>
+        <main class="wrap">
+          <header>
+            <p><strong>Ascendr</strong></p>
+            <h1>Live scoring and real-time leaderboards for bouldering competitions</h1>
+            <p>Ascendr replaces spreadsheets with live scoring, real-time leaderboards and a smooth experience for competitors. It is built for serious bouldering events of any size.</p>
+          </header>
+
+          <section>
+            <h2>What Ascendr is</h2>
+            <p>Ascendr is a web application for organizing and tracking bouldering competitions. Organizers create the event, competitors register and log their results, judges validate them, and the leaderboard updates by itself while the competition is running. It runs in the web browser.</p>
+          </section>
+
+          <section>
+            <h2>How a competition runs, from setup to results</h2>
+            <ol>
+              <li><strong>Create the event.</strong> Set the scoring format, difficulty levels, boulder count and invite settings. Publish it as a draft or go live immediately.</li>
+              <li><strong>Invite competitors.</strong> Share a 6-character code or a direct link. Competitors register themselves and get a bib number automatically.</li>
+              <li><strong>Track scores live.</strong> Log tops and zones from the boulder wall. Judges can approve or override each result, and the leaderboard updates in real time.</li>
+              <li><strong>Analyse and export.</strong> Review completion rates, flash counts and category standings. Export the results or share the public leaderboard link.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Live leaderboard and scoring</h2>
+            <ul>
+              <li>Two scoring modes: Dynamic Pot and Traditional.</li>
+              <li>Zone scoring and penalties for extra attempts.</li>
+              <li>Judge validation your way: self-scoring by competitors, judge approval, or judge-only scoring.</li>
+              <li>A public leaderboard link that you can share.</li>
+              <li>Analytics and statistics for each boulder.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>For organizers, judges and climbers</h2>
+            <p><strong>Organizers</strong> set up the competition, choose how results are validated, follow completion rates and share results. The Premium plan adds white-label branding.</p>
+            <p><strong>Judges</strong> log tops and zones from the wall, and approve or override the results that competitors submit.</p>
+            <p><strong>Climbers</strong> join with an invite code or a direct link, record their own results when the organizer allows it and follow their position on the live leaderboard. Joining as a competitor is free.</p>
+          </section>
+
+          <section>
+            <h2>Plans and pricing</h2>
+            <ul>
+              <li><strong>Standard:</strong> €129 per event, up to 300 participants.</li>
+              <li><strong>Premium:</strong> €209 per event, up to 500 participants, with white-label branding.</li>
+              <li>Extra capacity bundles can be added at any time.</li>
+            </ul>
+            <p>You can start for free. The app is available in English, Spanish and Catalan.</p>
+          </section>
+
+          <footer>
+            <h2>Company and legal information</h2>
+            <p>Company and contact details are in the <a href="/#/en/legal">Legal Notice</a>. See also the <a href="/#/en/privacy">Privacy Policy</a> and the <a href="/#/en/terms">Terms of Service</a>.</p>
+          </footer>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
