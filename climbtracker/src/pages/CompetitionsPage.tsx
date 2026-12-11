@@ -140,6 +140,8 @@ export default function CompetitionsPage({
 
   const myComps   = competitions.filter(c => c.ownerId === currentUser.id)
   const joined    = competitions.filter(c => c.ownerId !== currentUser.id && isRegistered(c.id))
+  // Nobody has created or joined anything yet: show the welcome panel instead of the empty list
+  const isNewUser = myComps.length === 0 && joined.length === 0
   // Visible to outsiders only when LIVE and public — DRAFT/FINISHED/ARCHIVED never appear here
   const available = competitions.filter(c =>
     c.ownerId !== currentUser.id &&
@@ -194,6 +196,33 @@ export default function CompetitionsPage({
   }
 
   const inputClass = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] placeholder:text-[#5C5E62] focus:border-[#7F8BAD]/50' : 'bg-white border-[#EEEEEE] text-[#121212] placeholder:text-[#8E8E8E] focus:border-[#7F8BAD]'}`
+
+  // Invite-code form, shared by the welcome panel and the normal header
+  function renderJoinForm(className: string) {
+    return (
+      <form onSubmit={handleJoinCode} className={className}>
+        <div className="relative flex-1">
+          <Key size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`} />
+          <input
+            type="text"
+            value={joinCode}
+            onChange={e => { setJoinCode(e.target.value.toUpperCase()); setCodeError(false) }}
+            placeholder={t.enterInviteCode}
+            aria-label={t.enterInviteCode}
+            maxLength={12}
+            className={`${inputClass} pl-9 uppercase tracking-widest font-medium placeholder:normal-case placeholder:tracking-normal placeholder:font-normal ${codeError ? dk ? '!border-red-400/60' : '!border-red-400' : ''}`}
+          />
+        </div>
+        <button
+          type="submit"
+          disabled={joinCode.trim().length < 4}
+          className="flex items-center gap-2 px-4 py-2.5 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <LogIn size={14} />{t.joinByCodeAction}
+        </button>
+      </form>
+    )
+  }
 
   function SectionHeading({ label }: { label: string }) {
     return <h2 className={`text-xs font-medium mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{label}</h2>
@@ -440,42 +469,92 @@ export default function CompetitionsPage({
       transition={{ duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
 
-      <div className="flex items-center justify-between mb-8">
-        <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.myCompetitions}</h1>
-        <motion.button
-          onClick={() => setShowCreate(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
-          whileTap={{ scale: 0.97 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-        >
-          <Plus size={15} />{t.newCompetition}
-        </motion.button>
-      </div>
+      {isNewUser ? (
+        <section className="mb-10">
+          <div className="mb-8">
+            <h1 className={`text-2xl font-medium mb-2 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.welcomeTitle}</h1>
+            <p className={`text-sm max-w-xl ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`}>{t.welcomeSubtitle}</p>
+          </div>
 
-      {/* Join by code */}
-      <form onSubmit={handleJoinCode} className={`flex gap-3 p-4 rounded border mb-2 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-        <div className="relative flex-1">
-          <Key size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`} />
-          <input
-            type="text"
-            value={joinCode}
-            onChange={e => { setJoinCode(e.target.value.toUpperCase()); setCodeError(false) }}
-            placeholder={t.enterInviteCode}
-            maxLength={12}
-            className={`${inputClass} pl-9 uppercase tracking-widest font-medium placeholder:normal-case placeholder:tracking-normal placeholder:font-normal ${codeError ? dk ? '!border-red-400/60' : '!border-red-400' : ''}`}
-          />
+          <div className="grid gap-4 md:grid-cols-2 mb-10">
+            {/* Organize */}
+            <div className={`flex flex-col rounded border p-6 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+              <div className="flex items-center gap-3 mb-3">
+                <span className={`flex items-center justify-center w-9 h-9 rounded ${dk ? 'bg-[#7F8BAD]/15 text-[#7F8BAD]' : 'bg-[#7F8BAD]/10 text-[#5C6A8E]'}`}><Trophy size={18} /></span>
+                <h2 className={`text-base font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.welcomeOrganizeTitle}</h2>
+              </div>
+              <p className={`text-sm mb-4 ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`}>{t.welcomeOrganizeDesc}</p>
+              <ul className="space-y-2 mb-6">
+                {[t.welcomeOrg1, t.welcomeOrg2, t.welcomeOrg3].map(text => (
+                  <li key={text} className={`flex items-start gap-2 text-sm ${dk ? 'text-[#C7C8CA]' : 'text-[#3A3C40]'}`}>
+                    <Check size={14} className="mt-0.5 flex-shrink-0 text-[#7F8BAD]" />{text}
+                  </li>
+                ))}
+              </ul>
+              <motion.button
+                onClick={() => setShowCreate(true)}
+                className="mt-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+              >
+                <Plus size={15} />{t.createCompetition}
+              </motion.button>
+            </div>
+
+            {/* Join */}
+            <div className={`flex flex-col rounded border p-6 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+              <div className="flex items-center gap-3 mb-3">
+                <span className={`flex items-center justify-center w-9 h-9 rounded ${dk ? 'bg-[#7F8BAD]/15 text-[#7F8BAD]' : 'bg-[#7F8BAD]/10 text-[#5C6A8E]'}`}><Key size={18} /></span>
+                <h2 className={`text-base font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.welcomeCompeteTitle}</h2>
+              </div>
+              <p className={`text-sm mb-6 ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`}>{t.welcomeCompeteDesc}</p>
+              <div className="mt-auto">
+                {renderJoinForm('flex flex-col gap-3')}
+                {codeError && <p className="text-xs text-red-400 mt-2">{t.invalidCode}</p>}
+                {joinFull && <p className="text-xs text-red-400 mt-2">{t.compFull}</p>}
+                {available.length > 0 && (
+                  <p className={`text-xs mt-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.welcomeNoCode}</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <h2 className={`text-xs font-medium mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.welcomeHowTitle}</h2>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {([
+              ['01', t.workStep1title, t.workStep1desc],
+              ['02', t.workStep2title, t.workStep2desc],
+              ['03', t.workStep3title, t.workStep3desc],
+              ['04', t.workStep4title, t.workStep4desc],
+            ] as const).map(([n, title, desc]) => (
+              <li key={n} className={`rounded border p-4 ${dk ? 'border-white/10' : 'border-[#EEEEEE] bg-white'}`}>
+                <span className="text-xs font-medium text-[#7F8BAD]">{n}</span>
+                <p className={`text-sm font-medium mt-1 mb-1 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{title}</p>
+                <p className={`text-xs leading-relaxed ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`}>{desc}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : (
+        <>
+        <div className="flex items-center justify-between mb-8">
+          <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.myCompetitions}</h1>
+          <motion.button
+            onClick={() => setShowCreate(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+          >
+            <Plus size={15} />{t.newCompetition}
+          </motion.button>
         </div>
-        <button
-          type="submit"
-          disabled={joinCode.trim().length < 4}
-          className="flex items-center gap-2 px-4 py-2.5 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          <LogIn size={14} />{t.joinByCodeAction}
-        </button>
-      </form>
-      {codeError && <p className="text-xs text-red-400 mb-2 px-1">{t.invalidCode}</p>}
-      {joinFull && <p className="text-xs text-red-400 mb-2 px-1">{t.compFull}</p>}
-      <div className="mb-6" />
+
+          {renderJoinForm(`flex gap-3 p-4 rounded border mb-2 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`)}
+          {codeError && <p className="text-xs text-red-400 mb-2 px-1">{t.invalidCode}</p>}
+          {joinFull && <p className="text-xs text-red-400 mb-2 px-1">{t.compFull}</p>}
+          <div className="mb-6" />
+        </>
+      )}
 
       {myComps.length > 0 && (
         <div className="mb-8">
@@ -558,24 +637,6 @@ export default function CompetitionsPage({
               </motion.div>
             ))}
           </div>
-        </div>
-      )}
-
-      {competitions.length === 0 && (
-        <div className={`text-center py-20 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
-          <svg className="mx-auto mb-4 w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="24,6 44,42 4,42" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/>
-            <polygon points="24,18 34,36 14,36" fill="currentColor" opacity="0.35"/>
-          </svg>
-          <p className="font-medium text-sm mb-2">{t.noCompetitions}</p>
-          <motion.button
-            onClick={() => setShowCreate(true)}
-            className="mt-4 px-6 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          >
-            {t.createCompetition}
-          </motion.button>
         </div>
       )}
 
