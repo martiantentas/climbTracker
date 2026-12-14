@@ -69,11 +69,12 @@ const BackgroundBeams = React.memo(({ className }: { className?: string }) => {
         <defs>
           {pathData.map((_, i) => (
             <linearGradient key={`bb-gradient-${i}`} id={`bb-gradient-${i}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%"   stopColor="#18CCFC" stopOpacity="0" />
-              <stop offset="20%"  stopColor="#18CCFC" stopOpacity="1" />
-              <stop offset="50%"  stopColor="#6344F5" stopOpacity="1" />
-              <stop offset="80%"  stopColor="#AE48FF" stopOpacity="1" />
-              <stop offset="100%" stopColor="#AE48FF" stopOpacity="0" />
+              {/* Brand palette: Glacier 300 -> Moss 300 -> Moss Deep */}
+              <stop offset="0%"   stopColor="#A8E1DA" stopOpacity="0" />
+              <stop offset="20%"  stopColor="#A8E1DA" stopOpacity="1" />
+              <stop offset="50%"  stopColor="#B6E3A3" stopOpacity="1" />
+              <stop offset="80%"  stopColor="#2F6B3A" stopOpacity="1" />
+              <stop offset="100%" stopColor="#2F6B3A" stopOpacity="0" />
             </linearGradient>
           ))}
         </defs>

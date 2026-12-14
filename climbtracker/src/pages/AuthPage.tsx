@@ -63,7 +63,7 @@ function Field({ label, type, value, onChange, error, placeholder, right }: {
             w-full py-3.5 rounded border outline-none text-sm transition-colors duration-[330ms]
             bg-white/5 text-[#F1F4F0] placeholder:text-[#57605A]
             ${isPassword ? 'pl-4 pr-11' : 'px-4'}
-            ${error ? 'border-red-500/50 focus:border-red-500/70' : 'border-white/10 focus:border-brand-ink/50'}
+            ${error ? 'border-red-500/50 focus:border-red-500/70' : 'border-white/10 focus:border-moss-300/50'}
           `}
         />
         {isPassword && (
@@ -294,7 +294,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
       <InAppBrowserBanner lang={lang} />
 
       {/* Left panel — branding (hidden on mobile) */}
-      <div className="auth-left-panel hidden flex-col justify-between p-14 relative overflow-hidden bg-[#080A0F]">
+      <div className="auth-left-panel hidden flex-col justify-between p-14 relative overflow-hidden bg-[#0C0F0D]">
         <BackgroundBeams />
 
         <div className="flex items-center gap-2.5 relative">
@@ -304,23 +304,23 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
         <div className="relative">
           <h2 className="text-4xl font-light leading-[1.15] text-[#F1F4F0] mb-5" style={{ letterSpacing: '-0.04em' }}>
             {tr.authTagline1}<br />
-            <span className="font-medium text-brand-ink">{tr.authTagline2}</span><br />
+            <span className="font-medium text-moss-300">{tr.authTagline2}</span><br />
             {tr.authTagline3}
           </h2>
-          <p className="text-sm text-[#57605A] leading-relaxed mb-10">
+          <p className="text-sm text-[#A9B3AD] leading-relaxed mb-10">
             {tr.authTagDesc}
           </p>
           <div className="flex flex-col gap-3.5">
             {([tr.authFeat1, tr.authFeat2, tr.authFeat3, tr.authFeat4] as string[]).map(f => (
-              <div key={f} className="flex items-center gap-2.5 text-sm text-[#57605A]">
-                <CheckCircle2 size={15} className="text-brand-ink flex-shrink-0" />
+              <div key={f} className="flex items-center gap-2.5 text-sm text-[#A9B3AD]">
+                <CheckCircle2 size={15} className="text-moss-300 flex-shrink-0" />
                 {f}
               </div>
             ))}
           </div>
         </div>
 
-        <p className="text-xs text-[#303833] relative">© 2026 Ascendr</p>
+        <p className="text-xs text-[#6B746E] relative">© 2026 Ascendr</p>
       </div>
 
       {/* Right panel — form */}
@@ -369,7 +369,6 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 28 }}
                 className="flex-1 py-2.5 rounded text-sm font-medium transition-colors duration-[330ms] relative z-10"
-                style={{ color: tab === tab_ ? 'white' : undefined }}
               >
                 {tab === tab_ && (
                   <motion.div
@@ -378,7 +377,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
-                <span className={`relative z-10 ${tab === tab_ ? 'text-white' : 'text-[#57605A]'}`}>
+                <span className={`relative z-10 ${tab === tab_ ? 'text-on-brand font-semibold' : 'text-[#8F9A93]'}`}>
                   {tab_ === 'signin' ? tr.authSignIn : tr.authCreateAccount}
                 </span>
               </motion.button>
@@ -394,13 +393,13 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
 
             {forgotSent ? (
               <div className="flex flex-col items-center gap-4 py-10 text-center">
-                <Mail size={48} className="text-brand-ink" />
+                <Mail size={48} className="text-moss-300" />
                 <p className="text-lg font-medium text-[#F1F4F0]">{tr.authForgotCheckEmail}</p>
                 <p className="text-sm text-[#57605A]">{tr.authForgotSentDesc} <span className="text-[#F1F4F0]">{email}</span></p>
                 <button
                   type="button"
                   onClick={() => { setForgotSent(false); setTab('signin') }}
-                  className="mt-2 text-sm text-brand-ink hover:text-brand-ink underline underline-offset-2 transition-colors duration-[330ms]"
+                  className="mt-2 text-sm text-moss-300 hover:text-moss-300 underline underline-offset-2 transition-colors duration-[330ms]"
                 >
                   {tr.authForgotBackSignIn}
                 </button>
@@ -416,7 +415,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 <motion.button
                   type="submit"
                   disabled={loading}
-                  className={`mt-2 py-4 rounded text-sm font-medium transition-colors duration-[330ms] ${loading ? 'bg-brand-ink/30 text-[#57605A] cursor-not-allowed' : 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'}`}
+                  className={`mt-2 py-4 rounded text-sm font-medium transition-colors duration-[330ms] ${loading ? 'bg-moss-300/30 text-[#57605A] cursor-not-allowed' : 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'}`}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 >
@@ -425,7 +424,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 <button
                   type="button"
                   onClick={() => setTab('signin')}
-                  className="text-center text-sm text-brand-ink hover:text-brand-ink transition-colors duration-[330ms]"
+                  className="text-center text-sm text-moss-300 hover:text-moss-300 transition-colors duration-[330ms]"
                 >
                   {tr.authForgotBackSignIn}
                 </button>
@@ -442,7 +441,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
 
             {success ? (
               <div className="flex flex-col items-center gap-4 py-10 text-center">
-                <CheckCircle2 size={48} className="text-brand-ink" />
+                <CheckCircle2 size={48} className="text-moss-300" />
                 <p className="text-lg font-medium text-[#F1F4F0]">{tr.authResetSuccess}</p>
               </div>
             ) : (
@@ -457,7 +456,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 <motion.button
                   type="submit"
                   disabled={loading}
-                  className={`mt-2 py-4 rounded text-sm font-medium transition-colors duration-[330ms] ${loading ? 'bg-brand-ink/30 text-[#57605A] cursor-not-allowed' : 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'}`}
+                  className={`mt-2 py-4 rounded text-sm font-medium transition-colors duration-[330ms] ${loading ? 'bg-moss-300/30 text-[#57605A] cursor-not-allowed' : 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'}`}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 >
@@ -480,7 +479,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
 
         {success ? (
           <div className="flex flex-col items-center gap-4 py-10 text-center">
-            <CheckCircle2 size={48} className="text-brand-ink" />
+            <CheckCircle2 size={48} className="text-moss-300" />
             <p className="text-lg font-medium text-[#F1F4F0]">
               {confirmPending ? tr.authAccountCreated : (tab === 'signin' ? tr.welcomeBack : tr.authAccountCreated)}
             </p>
@@ -493,7 +492,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
               <button
                 type="button"
                 onClick={() => { setSuccess(false); setConfirmPending(false); setTab('signin') }}
-                className="mt-2 text-sm text-brand-ink hover:text-brand-ink underline underline-offset-2 transition-colors duration-[330ms]"
+                className="mt-2 text-sm text-moss-300 hover:text-moss-300 underline underline-offset-2 transition-colors duration-[330ms]"
               >
                 Back to sign in
               </button>
@@ -524,7 +523,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
               placeholder="········"
               right={
                 tab === 'signin'
-                  ? <button type="button" onClick={() => setTab('forgot')} className="text-[11px] font-medium text-brand-ink hover:text-brand-ink transition-colors duration-[330ms]">{tr.authForgot}</button>
+                  ? <button type="button" onClick={() => setTab('forgot')} className="text-[11px] font-medium text-moss-300 hover:text-moss-300 transition-colors duration-[330ms]">{tr.authForgot}</button>
                   : undefined
               }
             />
@@ -543,15 +542,15 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                     <div
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-colors duration-200 pointer-events-none ${
                         gdpr
-                          ? 'bg-brand border-brand-ink'
+                          ? 'bg-brand border-moss-300'
                           : errors.gdpr
                           ? 'border-red-500/60 bg-transparent'
-                          : 'border-white/20 bg-transparent group-hover:border-brand-ink/50'
+                          : 'border-white/20 bg-transparent group-hover:border-moss-300/50'
                       }`}
                     >
                       {gdpr && (
                         <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
-                          <path d="M1 3.5L3.5 6L8 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M1 3.5L3.5 6L8 1" stroke="#141816" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       )}
                     </div>
@@ -561,7 +560,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                     <button
                       type="button"
                       onClick={e => { e.stopPropagation(); e.preventDefault(); navigate(`/${lang}/privacy`) }}
-                      className="text-brand-ink hover:text-brand-ink underline underline-offset-2 transition-colors duration-200"
+                      className="text-moss-300 hover:text-moss-300 underline underline-offset-2 transition-colors duration-200"
                     >
                       {tr.authGdprLink}
                     </button>
@@ -579,7 +578,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
               className={`
                 mt-2 py-4 rounded text-sm font-medium transition-colors duration-[330ms]
                 ${loading
-                  ? 'bg-brand-ink/30 text-[#57605A] cursor-not-allowed'
+                  ? 'bg-moss-300/30 text-[#57605A] cursor-not-allowed'
                   : 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'
                 }
               `}
@@ -606,7 +605,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-                className="py-3 rounded text-sm font-medium border border-white/10 bg-white/[0.04] text-[#57605A] hover:border-brand-ink/30 hover:text-[#C3CBC5] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="py-3 rounded text-sm font-medium border border-white/10 bg-white/[0.04] text-[#57605A] hover:border-moss-300/30 hover:text-[#C3CBC5] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 <svg width="16" height="16" viewBox="0 0 48 48" fill="none">
                   <path d="M43.6 20.5H42V20H24v8h11.3C33.7 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 7.1 29.5 5 24 5 13 5 4 14 4 24s9 19 20 19c11 0 20-9 20-20 0-1.2-.1-2.5-.4-3.5z" fill="#FFC107"/>
@@ -622,7 +621,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-                className="py-3 rounded text-sm font-medium border border-white/10 bg-white/[0.04] text-[#57605A] hover:border-brand-ink/30 hover:text-[#C3CBC5] transition-colors duration-[330ms]"
+                className="py-3 rounded text-sm font-medium border border-white/10 bg-white/[0.04] text-[#57605A] hover:border-moss-300/30 hover:text-[#C3CBC5] transition-colors duration-[330ms]"
               >
                 Apple
               </motion.button>
@@ -636,7 +635,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-                className="text-brand-ink font-medium hover:text-brand-ink transition-colors duration-[330ms]"
+                className="text-moss-300 font-medium hover:text-moss-300 transition-colors duration-[330ms]"
               >
                 {tab === 'signin' ? tr.authSignUp : tr.authSignIn}
               </motion.button>
