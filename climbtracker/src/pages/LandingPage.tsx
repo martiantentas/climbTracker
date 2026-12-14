@@ -46,33 +46,35 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
   const goAuth = (tab: 'signin' | 'signup') => navigate(`/${lang}/auth?tab=${tab}`)
 
   const C = isDark ? {
-    bg:      '#121212',
-    bgAlt:   '#13161B',
+    bg:      '#121614',
+    bgAlt:   '#181D1A',
     bgCard:  'rgba(255,255,255,0.03)',
     border:  'rgba(255,255,255,0.08)',
-    navBg:   'rgba(18,18,18,0.88)',
-    accent:  '#7F8BAD',
-    txt:     '#EEEEEE',
-    txtMid:  '#8E8E8E',
-    txtLow:  '#5C5E62',
+    navBg:   'rgba(18,22,20,0.88)',
+    accent:  '#B6E3A3',
+    onAccent: '#141816',
+    txt:     '#F1F4F0',
+    txtMid:  '#A9B3AD',
+    txtLow:  '#8F9A93',
     mono:    "'SF Mono', 'Fira Code', 'Consolas', monospace",
   } : {
-    bg:      '#F7F6F3',
-    bgAlt:   '#EEECEA',
+    bg:      '#F6F7F4',
+    bgAlt:   '#EEF1EC',
     bgCard:  'rgba(0,0,0,0.025)',
     border:  'rgba(0,0,0,0.07)',
-    navBg:   'rgba(247,246,243,0.92)',
-    accent:  '#5E6B8A',
-    txt:     '#111111',
-    txtMid:  '#555555',
-    txtLow:  '#888888',
+    navBg:   'rgba(246,247,244,0.92)',
+    accent:  '#2F6B3A',
+    onAccent: '#FFFFFF',
+    txt:     '#141816',
+    txtMid:  '#57605A',
+    txtLow:  '#78827C',
     mono:    "'SF Mono', 'Fira Code', 'Consolas', monospace",
   }
 
   const F = "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
 
   const btnPrimary: React.CSSProperties = {
-    background: C.accent, color: '#fff', fontWeight: 600, fontSize: 14,
+    background: C.accent, color: C.onAccent, fontWeight: 600, fontSize: 14,
     padding: '10px 22px', borderRadius: 6, border: 'none', cursor: 'pointer',
     display: 'inline-flex', alignItems: 'center', gap: 7,
     transition: 'background 0.33s', letterSpacing: '-0.01em', fontFamily: F,
@@ -131,15 +133,15 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
         .chevron-pulse { animation: pulse-slow 3s ease-in-out infinite; }
         #features, #workflow, #pricing { scroll-margin-top: 64px; }
         .lp-card { transition: border-color 0.33s, transform 0.33s; }
-        .lp-card:hover { border-color: ${isDark ? 'rgba(127,139,173,0.35)' : 'rgba(94,107,138,0.3)'} !important; transform: translateY(-2px); }
+        .lp-card:hover { border-color: ${isDark ? 'rgba(182,227,163,0.35)' : 'rgba(47,107,58,0.3)'} !important; transform: translateY(-2px); }
         .pricing-card { transition: box-shadow 0.33s, transform 0.33s; }
         .pricing-card:hover { transform: translateY(-3px); }
-        .btn-primary:hover { background: ${isDark ? '#6D799B' : '#4A5876'} !important; }
-        .btn-outline:hover { background: ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'} !important; color: ${isDark ? '#EEEEEE' : '#111111'} !important; }
-        .lp-lang { background: transparent; border: 1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)'}; color: ${isDark ? '#8E8E8E' : '#555555'}; font-size: 12px; font-weight: 600; padding: 5px 8px; border-radius: 5px; cursor: pointer; outline: none; }
-        .lp-lang:hover { border-color: ${isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.28)'}; color: ${isDark ? '#EEEEEE' : '#111111'}; }
-        .nav-btn { font-size: 13px; font-weight: 500; color: ${isDark ? '#5C5E62' : '#888888'}; background: transparent; border: none; cursor: pointer; padding: 6px 14px; border-radius: 6px; transition: color 0.33s, background 0.33s; }
-        .nav-btn:hover { color: ${isDark ? '#EEEEEE' : '#111111'} !important; background: ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'} !important; }
+        .btn-primary:hover { background: ${isDark ? '#A3D68D' : '#24532D'} !important; }
+        .btn-outline:hover { background: ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'} !important; color: ${isDark ? '#F1F4F0' : '#141816'} !important; }
+        .lp-lang { background: transparent; border: 1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)'}; color: ${isDark ? '#A9B3AD' : '#57605A'}; font-size: 12px; font-weight: 600; padding: 5px 8px; border-radius: 5px; cursor: pointer; outline: none; }
+        .lp-lang:hover { border-color: ${isDark ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.28)'}; color: ${isDark ? '#F1F4F0' : '#141816'}; }
+        .nav-btn { font-size: 13px; font-weight: 500; color: ${isDark ? '#8F9A93' : '#78827C'}; background: transparent; border: none; cursor: pointer; padding: 6px 14px; border-radius: 6px; transition: color 0.33s, background 0.33s; }
+        .nav-btn:hover { color: ${isDark ? '#F1F4F0' : '#141816'} !important; background: ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'} !important; }
         @keyframes lp-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .lp-brand-wrap { position: relative; border-radius: 12px; }
         @media (max-width: 768px) {
@@ -379,7 +381,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
 
           {/* White-label — pointer-following glow border */}
           <div className="span-12 lp-brand-wrap" style={{ '--lp-ba': C.accent, gridColumn: 'span 12' } as React.CSSProperties}>
-          <div className="lp-card" style={{ position: 'relative', borderRadius: 12, padding: 40, display: 'flex', alignItems: 'center', gap: 48, flexWrap: 'wrap', background: isDark ? '#1A1D24' : '#F5F4F1', border: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}` }}>
+          <div className="lp-card" style={{ position: 'relative', borderRadius: 12, padding: 40, display: 'flex', alignItems: 'center', gap: 48, flexWrap: 'wrap', background: isDark ? '#1D2320' : '#F5F4F1', border: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}` }}>
             <GlowingEffect borderWidth={2} />
             <div style={{ flex: 1, minWidth: 260 }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 16, padding: '4px 12px', borderRadius: 999, background: `${C.accent}15`, border: `1px solid ${C.accent}30`, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.accent }}>
@@ -432,7 +434,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
 
       {/* ══ PRICING ══════════════════════════════════════════════════════════ */}
       <div style={{ position: 'relative', overflow: 'hidden', background: isDark ? C.bg : 'transparent' }}>
-        {isDark && !isMobile && <DotPattern baseColor="#2a2f3d" glowColor="#7F8BAD" gap={26} dotSize={2} proximity={140} waveSpeed={0.4} />}
+        {isDark && !isMobile && <DotPattern baseColor="#2a2f3d" glowColor="#B6E3A3" gap={26} dotSize={2} proximity={140} waveSpeed={0.4} />}
         {!isDark && <div style={{ position: 'absolute', inset: 0, background: LP.bg, pointerEvents: 'none' }} />}
 
         <section id="pricing" style={{ padding: '100px 24px 120px', maxWidth: 1040, margin: '0 auto', position: 'relative', zIndex: 1 }}>
@@ -449,7 +451,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
 
             {/* Competitor — free */}
             <div className="pricing-card" style={{
-              background: isDark ? '#1A1D24' : LP.card,
+              background: isDark ? '#1D2320' : LP.card,
               border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)'}`,
               borderRadius: 20, padding: '36px 32px 40px',
               display: 'flex', flexDirection: 'column',
@@ -490,7 +492,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
                 position: 'absolute', top: 20, right: 20,
                 padding: '4px 12px', borderRadius: 999,
                 background: isDark ? C.txt : LP.txt,
-                color: isDark ? '#121212' : '#FFFFFF',
+                color: isDark ? '#121614' : '#FFFFFF',
                 fontSize: 10, fontWeight: 700, letterSpacing: '0.10em', textTransform: 'uppercase',
               }}>
                 {t.pricingPopular}
@@ -513,7 +515,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
                 onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
                 style={{
                   background: isDark ? C.txt : LP.txt,
-                  color: isDark ? '#121212' : '#FFFFFF',
+                  color: isDark ? '#121614' : '#FFFFFF',
                   border: 'none', cursor: 'pointer',
                   fontSize: 14, fontWeight: 700,
                   padding: '13px 24px', borderRadius: 10, fontFamily: F,
@@ -525,7 +527,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
 
             {/* Premium */}
             <div className="pricing-card" style={{
-              background: isDark ? '#1A1D24' : LP.card,
+              background: isDark ? '#1D2320' : LP.card,
               border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)'}`,
               borderRadius: 20, padding: '36px 32px 40px',
               display: 'flex', flexDirection: 'column',

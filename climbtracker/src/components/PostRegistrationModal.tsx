@@ -35,12 +35,12 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
 
   return (
     <div className="fixed inset-0 z-[1000] bg-black/85 backdrop-blur-sm flex items-center justify-center p-6">
-      <div className={`rounded border w-full max-w-[480px] overflow-hidden ${dk ? 'bg-[#121212] border-white/[0.08]' : 'bg-white border-[#EEEEEE]'}`}>
+      <div className={`rounded border w-full max-w-[480px] overflow-hidden ${dk ? 'bg-[#121614] border-white/[0.08]' : 'bg-white border-[#E2E6E0]'}`}>
 
         {/* Progress bar */}
-        <div className={`h-0.5 ${dk ? 'bg-white/[0.06]' : 'bg-[#F4F4F4]'}`}>
+        <div className={`h-0.5 ${dk ? 'bg-white/[0.06]' : 'bg-[#EEF1EC]'}`}>
           <div
-            className="h-full bg-[#7F8BAD] transition-all duration-[330ms]"
+            className="h-full bg-brand transition-all duration-[330ms]"
             style={{ width: step === 1 ? '50%' : '100%' }}
           />
         </div>
@@ -48,14 +48,14 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
         <div className="p-9">
           {/* Header */}
           <div className="flex items-center gap-3 mb-7">
-            <div className={`w-11 h-11 rounded flex items-center justify-center border ${dk ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/20' : 'bg-[#7F8BAD]/10 border-[#7F8BAD]/20'}`}>
-              <User size={20} className="text-[#7F8BAD]" />
+            <div className={`w-11 h-11 rounded flex items-center justify-center border ${dk ? 'bg-brand-ink/10 border-brand-ink/20' : 'bg-brand-ink/10 border-brand-ink/20'}`}>
+              <User size={20} className="text-brand-ink" />
             </div>
             <div>
-              <h2 className={`text-lg font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+              <h2 className={`text-lg font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                 {step === 1 ? t.postRegYourProfile : t.postRegYourCategories}
               </h2>
-              <p className={`text-sm mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-sm mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.postRegStepOf(step, 2, step === 1 ? t.postRegGenderLabel : competition.name)}
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
           {/* Step 1 — Gender */}
           {step === 1 && (
             <>
-              <p className={`text-sm mb-5 leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-sm mb-5 leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.postRegGenderHelps}
               </p>
               <div className="flex flex-col gap-2.5">
@@ -75,18 +75,18 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
                     className={`
                       flex items-center justify-between px-4 py-3.5 rounded border cursor-pointer transition-colors duration-[330ms] text-left
                       ${gender === g
-                        ? 'bg-[#7F8BAD]/[0.08] border-[#7F8BAD]/50'
+                        ? 'bg-brand-ink/[0.08] border-brand-ink/50'
                         : dk
                           ? 'bg-white/[0.03] border-white/[0.08] hover:border-white/15'
-                          : 'bg-[#F4F4F4] border-[#EEEEEE] hover:border-[#D0D1D2]'
+                          : 'bg-[#EEF1EC] border-[#E2E6E0] hover:border-[#CDD4CB]'
                       }
                     `}
                   >
-                    <span className={`text-sm font-medium ${gender === g ? 'text-[#7F8BAD]' : dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+                    <span className={`text-sm font-medium ${gender === g ? 'text-brand-ink' : dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
                       {g}
                     </span>
                     {gender === g && (
-                      <div className="w-5 h-5 rounded-full bg-[#7F8BAD] flex items-center justify-center flex-shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-brand flex items-center justify-center flex-shrink-0">
                         <Check size={11} className="text-white" strokeWidth={3} />
                       </div>
                     )}
@@ -100,8 +100,8 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
                   mt-6 w-full py-3.5 rounded text-sm font-medium transition-colors duration-[330ms]
                   flex items-center justify-center gap-2
                   ${canProceed1
-                    ? 'bg-[#7F8BAD] text-white hover:bg-[#6D799B] cursor-pointer'
-                    : dk ? 'bg-white/[0.06] text-[#5C5E62] cursor-not-allowed' : 'bg-[#F4F4F4] text-[#8E8E8E] cursor-not-allowed'
+                    ? 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'
+                    : dk ? 'bg-white/[0.06] text-[#8F9A93] cursor-not-allowed' : 'bg-[#EEF1EC] text-[#6B746E] cursor-not-allowed'
                   }
                 `}
               >
@@ -115,7 +115,7 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
             <>
               {availableTraits.length > 0 ? (
                 <>
-                  <p className={`text-sm mb-5 leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                  <p className={`text-sm mb-5 leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                     {t.postRegSelectCats(competition.name)}
                   </p>
                   <div className="flex flex-wrap gap-2.5 mb-6">
@@ -129,10 +129,10 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
                             px-4 py-2.5 rounded border cursor-pointer text-sm font-medium transition-colors duration-[330ms]
                             flex items-center gap-2
                             ${active
-                              ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/50 text-[#7F8BAD]'
+                              ? 'bg-brand-ink/10 border-brand-ink/50 text-brand-ink'
                               : dk
-                                ? 'bg-white/[0.03] border-white/[0.08] text-[#D0D1D2] hover:border-white/15'
-                                : 'bg-[#F4F4F4] border-[#EEEEEE] text-[#393C41] hover:border-[#D0D1D2]'
+                                ? 'bg-white/[0.03] border-white/[0.08] text-[#D3DAD5] hover:border-white/15'
+                                : 'bg-[#EEF1EC] border-[#E2E6E0] text-[#303833] hover:border-[#CDD4CB]'
                             }
                           `}
                         >
@@ -143,14 +143,14 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
                   </div>
                 </>
               ) : (
-                <p className={`text-sm mb-6 leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                <p className={`text-sm mb-6 leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                   {t.postRegNoCats}
                 </p>
               )}
               <div className="flex gap-2.5">
                 <button
                   onClick={() => setStep(1)}
-                  className={`flex-1 py-3.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'border-white/10 text-[#5C5E62] hover:text-[#D0D1D2]' : 'border-[#EEEEEE] text-[#8E8E8E] hover:text-[#393C41]'}`}
+                  className={`flex-1 py-3.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'border-white/10 text-[#8F9A93] hover:text-[#D3DAD5]' : 'border-[#E2E6E0] text-[#6B746E] hover:text-[#303833]'}`}
                 >
                   {t.postRegBack}
                 </button>
@@ -160,8 +160,8 @@ export default function PostRegistrationModal({ user, competition, onComplete, t
                   className={`
                     flex-[2] py-3.5 rounded text-sm font-medium transition-colors duration-[330ms]
                     ${canProceed2
-                      ? 'bg-[#7F8BAD] text-white hover:bg-[#6D799B] cursor-pointer'
-                      : dk ? 'bg-white/[0.06] text-[#5C5E62] cursor-not-allowed' : 'bg-[#F4F4F4] text-[#8E8E8E] cursor-not-allowed'
+                      ? 'bg-brand text-on-brand hover:bg-brand-hover cursor-pointer'
+                      : dk ? 'bg-white/[0.06] text-[#8F9A93] cursor-not-allowed' : 'bg-[#EEF1EC] text-[#6B746E] cursor-not-allowed'
                     }
                   `}
                 >

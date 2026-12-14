@@ -10,8 +10,8 @@ interface ToggleProps {
 
 // Compact pill switch (shadcn-style): small track, round thumb that slides with a spring.
 export default function Toggle({ checked, onChange, theme, size = 'default', disabled = false }: ToggleProps) {
-  const trackOn  = '#7F8BAD'
-  const trackOff = theme === 'dark' ? 'rgba(255,255,255,0.20)' : '#D0D1D2'
+  const trackOn  = 'var(--ct-accent-ink)'
+  const trackOff = theme === 'dark' ? 'rgba(255,255,255,0.20)' : '#CDD4CB'
 
   const dims = size === 'sm'
     ? { track: 'w-6 h-[14px]', thumb: 'w-3 h-3',   travel: 10 }
@@ -24,7 +24,7 @@ export default function Toggle({ checked, onChange, theme, size = 'default', dis
       disabled={disabled}
       role="switch"
       aria-checked={checked}
-      className={`relative flex-shrink-0 rounded-full outline-none after:absolute after:-inset-x-3 after:-inset-y-2 after:content-[''] focus-visible:ring-[3px] focus-visible:ring-[#7F8BAD]/40 ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
+      className={`relative flex-shrink-0 rounded-full outline-none after:absolute after:-inset-x-3 after:-inset-y-2 after:content-[''] focus-visible:ring-[3px] focus-visible:ring-brand-ink/40 ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
     >
       <motion.div
         className={`${dims.track} rounded-full border border-transparent flex items-center`}

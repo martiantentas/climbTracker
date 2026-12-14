@@ -28,7 +28,7 @@ function textOf(n: AppNotification, t: T): { title: string; body: string } {
 }
 
 function KindIcon({ kind, size = 15 }: { kind: AppNotification['kind']; size?: number }) {
-  const cls = 'text-[#7F8BAD] flex-shrink-0'
+  const cls = 'text-brand-ink flex-shrink-0'
   switch (kind) {
     case 'top_validated':   return <ShieldCheck size={size} className={cls} />
     case 'results_locked':  return <Lock        size={size} className={cls} />
@@ -111,7 +111,7 @@ export function NotificationBell({ state, competition, members, theme, lang }: B
   useEffect(() => { if (open) state.markAllRead() }, [open, state.items.length]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const btnBase = `relative p-2 rounded-md transition-colors duration-200 flex items-center ${
-    dk ? 'text-[#5C5E62] hover:text-[#EEEEEE] hover:bg-white/5' : 'text-[#8E8E8E] hover:text-[#121212] hover:bg-[#F4F4F4]'
+    dk ? 'text-[#8F9A93] hover:text-[#F1F4F0] hover:bg-white/5' : 'text-[#6B746E] hover:text-[#141816] hover:bg-[#EEF1EC]'
   }`
 
   return (
@@ -138,23 +138,23 @@ export function NotificationBell({ state, competition, members, theme, lang }: B
             initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
             className={`fixed top-14 right-2 left-2 sm:left-auto sm:w-96 z-[200] rounded border shadow-xl max-h-[75vh] flex flex-col ${
-              dk ? 'bg-[#181818] border-white/10' : 'bg-white border-[#EEEEEE]'
+              dk ? 'bg-[#181D1A] border-white/10' : 'bg-white border-[#E2E6E0]'
             }`}
           >
-            <div className={`flex items-center justify-between px-4 py-3 border-b ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
-              <h2 className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.notifTitle}</h2>
+            <div className={`flex items-center justify-between px-4 py-3 border-b ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
+              <h2 className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.notifTitle}</h2>
               <div className="flex items-center gap-1">
                 {state.isStaff && (
                   <button
                     onClick={() => { setComposing(true); setOpen(false) }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-200"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-200"
                   >
                     <Megaphone size={13} />
                     {t.notifNew}
                   </button>
                 )}
                 <button onClick={() => setOpen(false)} aria-label={t.notifClose}
-                  className={`p-1.5 rounded ${dk ? 'text-[#5C5E62] hover:bg-white/5' : 'text-[#8E8E8E] hover:bg-[#F4F4F4]'}`}>
+                  className={`p-1.5 rounded ${dk ? 'text-[#8F9A93] hover:bg-white/5' : 'text-[#6B746E] hover:bg-[#EEF1EC]'}`}>
                   <X size={15} />
                 </button>
               </div>
@@ -162,18 +162,18 @@ export function NotificationBell({ state, competition, members, theme, lang }: B
 
             <div className="overflow-y-auto">
               {state.items.length === 0 ? (
-                <p className={`px-4 py-8 text-center text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.notifEmpty}</p>
+                <p className={`px-4 py-8 text-center text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.notifEmpty}</p>
               ) : state.items.map(n => {
                 const { title, body } = textOf(n, t)
                 const isNew = highlight.has(n.id)
                 return (
-                  <div key={n.id} className={`px-4 py-3 border-b last:border-b-0 ${dk ? 'border-white/5' : 'border-[#F4F4F4]'} ${isNew ? (dk ? 'bg-[#7F8BAD]/10' : 'bg-[#7F8BAD]/5') : ''}`}>
+                  <div key={n.id} className={`px-4 py-3 border-b last:border-b-0 ${dk ? 'border-white/5' : 'border-[#E2E6E0]'} ${isNew ? (dk ? 'bg-brand-ink/10' : 'bg-brand-ink/5') : ''}`}>
                     <div className="flex items-start gap-2.5">
                       <div className="mt-0.5"><KindIcon kind={n.kind} /></div>
                       <div className="min-w-0 flex-1">
-                        <p className={`text-sm font-medium break-words ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{title}</p>
-                        {body && <p className={`text-xs mt-0.5 whitespace-pre-wrap break-words ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`}>{body}</p>}
-                        <p className={`text-[10px] mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                        <p className={`text-sm font-medium break-words ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{title}</p>
+                        {body && <p className={`text-xs mt-0.5 whitespace-pre-wrap break-words ${dk ? 'text-[#A9B3AD]' : 'text-[#57605A]'}`}>{body}</p>}
+                        <p className={`text-[10px] mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                           {timeAgo(n.createdAt, lang)}
                           {state.isStaff && n.kind === 'announcement' && <> · {audienceSummary(n.audience, competition, t)}</>}
                         </p>
@@ -188,7 +188,7 @@ export function NotificationBell({ state, competition, members, theme, lang }: B
                           </button>
                         ) : (
                           <button onClick={() => setConfirmId(n.id)} aria-label={t.notifDelete}
-                            className={`p-1 rounded flex-shrink-0 ${dk ? 'text-[#5C5E62] hover:text-red-400' : 'text-[#D0D1D2] hover:text-red-500'}`}>
+                            className={`p-1 rounded flex-shrink-0 ${dk ? 'text-[#8F9A93] hover:text-red-400' : 'text-[#B9C1B5] hover:text-red-500'}`}>
                             <Trash2 size={13} />
                           </button>
                         )
@@ -278,14 +278,14 @@ function Composer({ state, competition, members, theme, lang, onClose }: Compose
   const toggle = (list: string[], set: (v: string[]) => void, v: string) =>
     set(list.includes(v) ? list.filter(x => x !== v) : [...list, v])
 
-  const labelCls = `text-[11px] font-medium mb-1.5 block ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`
+  const labelCls = `text-[11px] font-medium mb-1.5 block ${dk ? 'text-[#A9B3AD]' : 'text-[#57605A]'}`
   const inputCls = `w-full px-3 py-2 rounded border outline-none text-sm transition-colors duration-200 ${
-    dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] focus:border-[#7F8BAD]/50' : 'bg-white border-[#EEEEEE] text-[#121212] focus:border-[#7F8BAD]/50'
+    dk ? 'bg-white/5 border-white/10 text-[#F1F4F0] focus:border-brand-ink/50' : 'bg-white border-[#E2E6E0] text-[#141816] focus:border-brand-ink/50'
   }`
   const chip = (active: boolean) => `px-3 py-1.5 rounded text-xs font-medium border transition-colors duration-200 ${
     active
-      ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30'
-      : dk ? 'bg-white/5 text-[#D0D1D2] border-white/10 hover:bg-white/10' : 'bg-white text-[#393C41] border-[#EEEEEE] hover:bg-[#F4F4F4]'
+      ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30'
+      : dk ? 'bg-white/5 text-[#D3DAD5] border-white/10 hover:bg-white/10' : 'bg-white text-[#303833] border-[#E2E6E0] hover:bg-[#EEF1EC]'
   }`
 
   const roleOptions = [
@@ -302,15 +302,15 @@ function Composer({ state, competition, members, theme, lang, onClose }: Compose
     >
       <motion.div
         initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 12, opacity: 0 }}
-        className={`w-full max-w-lg rounded border p-5 my-4 ${dk ? 'bg-[#181818] border-white/10' : 'bg-white border-[#EEEEEE]'}`}
+        className={`w-full max-w-lg rounded border p-5 my-4 ${dk ? 'bg-[#181D1A] border-white/10' : 'bg-white border-[#E2E6E0]'}`}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className={`text-base font-medium flex items-center gap-2 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
-            <Megaphone size={16} className="text-[#7F8BAD]" />
+          <h2 className={`text-base font-medium flex items-center gap-2 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
+            <Megaphone size={16} className="text-brand-ink" />
             {t.notifNew}
           </h2>
           <button onClick={onClose} disabled={sending} aria-label={t.notifClose}
-            className={`p-1.5 rounded ${dk ? 'text-[#5C5E62] hover:bg-white/5' : 'text-[#8E8E8E] hover:bg-[#F4F4F4]'}`}>
+            className={`p-1.5 rounded ${dk ? 'text-[#8F9A93] hover:bg-white/5' : 'text-[#6B746E] hover:bg-[#EEF1EC]'}`}>
             <X size={16} />
           </button>
         </div>
@@ -321,8 +321,8 @@ function Composer({ state, competition, members, theme, lang, onClose }: Compose
         <label className={labelCls}>{t.notifFormBody}</label>
         <textarea value={body} maxLength={1000} rows={3} onChange={e => setBody(e.target.value)} className={`${inputCls} mb-4 resize-y`} />
 
-        <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.notifAudience}</p>
-        <p className={`text-[11px] mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.notifAudienceHint}</p>
+        <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.notifAudience}</p>
+        <p className={`text-[11px] mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.notifAudienceHint}</p>
 
         <label className={labelCls}>{t.notifRoles}</label>
         <div className="flex flex-wrap gap-2 mb-3">
@@ -354,7 +354,7 @@ function Composer({ state, competition, members, theme, lang, onClose }: Compose
         {bibs === null && <p className="text-[11px] mt-1 text-red-400">{t.notifBibsInvalid}</p>}
 
         <div className={`mt-4 px-3 py-2 rounded text-xs font-medium ${
-          recipients > 0 ? (dk ? 'bg-[#7F8BAD]/10 text-[#7F8BAD]' : 'bg-[#7F8BAD]/5 text-[#5C6A8E]') : 'bg-red-400/10 text-red-400'
+          recipients > 0 ? (dk ? 'bg-brand-ink/10 text-brand-ink' : 'bg-brand-ink/5 text-brand-ink') : 'bg-red-400/10 text-red-400'
         }`}>
           {t.notifRecipients(recipients)}
         </div>
@@ -363,11 +363,11 @@ function Composer({ state, competition, members, theme, lang, onClose }: Compose
 
         <div className="flex justify-end gap-2 mt-5">
           <button onClick={onClose} disabled={sending}
-            className={`px-4 py-2 rounded text-sm font-medium ${dk ? 'bg-white/5 text-[#8E8E8E]' : 'bg-[#F4F4F4] text-[#5C5E62]'}`}>
+            className={`px-4 py-2 rounded text-sm font-medium ${dk ? 'bg-white/5 text-[#A9B3AD]' : 'bg-[#EEF1EC] text-[#57605A]'}`}>
             {t.cancel}
           </button>
           <button onClick={submit} disabled={!canSend}
-            className="flex items-center gap-2 px-5 py-2 rounded text-sm font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
+            className="flex items-center gap-2 px-5 py-2 rounded text-sm font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
             <Send size={14} />
             {sending ? t.notifSending : t.notifSend}
           </button>
@@ -416,18 +416,18 @@ export function NotificationPopup({ state, theme, lang }: PopupProps) {
               transition={{ duration: 0.22 }}
               role="alert"
               className={`pointer-events-auto w-full max-w-md rounded border shadow-xl px-4 py-3 ${
-                dk ? 'bg-[#181818]/95 border-[#7F8BAD]/30' : 'bg-white border-[#7F8BAD]/30'
+                dk ? 'bg-[#181D1A]/95 border-brand-ink/30' : 'bg-white border-brand-ink/30'
               } backdrop-blur`}
             >
               <div className="flex items-start gap-3">
                 <div className="mt-0.5"><KindIcon kind={current.kind} size={17} /></div>
                 <div className="min-w-0 flex-1">
-                  <p className={`text-sm font-medium break-words ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{title}</p>
-                  {body && <p className={`text-xs mt-1 whitespace-pre-wrap break-words ${dk ? 'text-[#8E8E8E]' : 'text-[#5C5E62]'}`}>{body}</p>}
-                  {more > 0 && <p className="text-[10px] mt-1.5 text-[#7F8BAD]">{t.notifMore(more)}</p>}
+                  <p className={`text-sm font-medium break-words ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{title}</p>
+                  {body && <p className={`text-xs mt-1 whitespace-pre-wrap break-words ${dk ? 'text-[#A9B3AD]' : 'text-[#57605A]'}`}>{body}</p>}
+                  {more > 0 && <p className="text-[10px] mt-1.5 text-brand-ink">{t.notifMore(more)}</p>}
                 </div>
                 <button onClick={() => state.dismissPopup(current.id)} aria-label={t.notifClose}
-                  className={`p-1 rounded flex-shrink-0 ${dk ? 'text-[#5C5E62] hover:bg-white/5' : 'text-[#8E8E8E] hover:bg-[#F4F4F4]'}`}>
+                  className={`p-1 rounded flex-shrink-0 ${dk ? 'text-[#8F9A93] hover:bg-white/5' : 'text-[#6B746E] hover:bg-[#EEF1EC]'}`}>
                   <X size={15} />
                 </button>
               </div>

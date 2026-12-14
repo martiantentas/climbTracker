@@ -31,10 +31,10 @@ function StatCard({
 }) {
   const dk = theme === 'dark'
   return (
-    <div className={`rounded border p-4 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-      <p className={`text-[10px] font-medium mb-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{label}</p>
+    <div className={`rounded border p-4 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
+      <p className={`text-[10px] font-medium mb-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{label}</p>
       <p className={`text-3xl font-medium leading-none ${accent}`}>{value}</p>
-      {sub && <p className={`text-xs mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{sub}</p>}
+      {sub && <p className={`text-xs mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{sub}</p>}
     </div>
   )
 }
@@ -145,10 +145,10 @@ export default function AnalyticsPage({
 
       {/* ── Header ── */}
       <div className="mb-6">
-        <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
           {t.analytics}
         </h1>
-        <p className={`text-sm mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-sm mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {competition.name} · {t.analyticsLiveStats}
         </p>
       </div>
@@ -157,7 +157,7 @@ export default function AnalyticsPage({
       {categoryOptions.length > 0 && (
         <div className="mb-6 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`text-[10px] font-medium w-16 flex-shrink-0 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <span className={`text-[10px] font-medium w-16 flex-shrink-0 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.category}
             </span>
             {categoryOptions.map(c => {
@@ -169,10 +169,10 @@ export default function AnalyticsPage({
                   className={`
                     px-3 py-1.5 rounded text-xs font-medium border transition-colors duration-[330ms]
                     ${active
-                      ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/30 text-[#7F8BAD]'
+                      ? 'bg-brand-ink/10 border-brand-ink/30 text-brand-ink'
                       : dk
-                        ? 'bg-white/5 border-white/10 text-[#5C5E62] hover:text-[#D0D1D2] hover:bg-white/10'
-                        : 'bg-white border-[#EEEEEE] text-[#8E8E8E] hover:text-[#393C41]'
+                        ? 'bg-white/5 border-white/10 text-[#8F9A93] hover:text-[#D3DAD5] hover:bg-white/10'
+                        : 'bg-white border-[#E2E6E0] text-[#6B746E] hover:text-[#303833]'
                     }
                   `}
                 >
@@ -183,7 +183,7 @@ export default function AnalyticsPage({
           </div>
           {categoryFilters.length > 0 && (
             <div className="flex items-center gap-3">
-              <span className={`text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.analyticsOfCompetitors(filteredCompetitors.length, actualCompetitors.length)}
               </span>
               <button
@@ -200,10 +200,10 @@ export default function AnalyticsPage({
       {/* ── Stat grid ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         {[
-          { label: t.analyticsCompetitors, value: filteredCompetitors.length, accent: 'text-[#7F8BAD]' },
-          { label: t.analyticsTotalTops,   value: totalTops,                  accent: 'text-green-400' },
+          { label: t.analyticsCompetitors, value: filteredCompetitors.length, accent: 'text-brand-ink' },
+          { label: t.analyticsTotalTops,   value: totalTops,                  accent: 'text-brand-ink' },
           { label: t.flashes,              value: totalFlashes,               accent: 'text-amber-400' },
-          { label: t.analyticsAvgTops,     value: avgTopsPerCompetitor,       accent: 'text-[#7F8BAD]', sub: t.analyticsPerClimber },
+          { label: t.analyticsAvgTops,     value: avgTopsPerCompetitor,       accent: 'text-brand-ink', sub: t.analyticsPerClimber },
         ].map((card, index) => (
           <motion.div
             key={card.label}
@@ -218,26 +218,26 @@ export default function AnalyticsPage({
 
       {/* ── Completion rates chart ── */}
       {boulderStats.length > 0 && (
-        <div className={`rounded border p-5 mb-6 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+        <div className={`rounded border p-5 mb-6 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
           <div className="flex items-center gap-2 mb-5">
-            <TrendingUp size={14} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-            <h2 className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.analyticsCompletionRates}</h2>
+            <TrendingUp size={14} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+            <h2 className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.analyticsCompletionRates}</h2>
           </div>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={boulderStats} barSize={20}>
               <XAxis
                 dataKey="name"
-                tick={{ fontSize: 10, fontWeight: 500, fill: dk ? '#5C5E62' : '#8E8E8E' }}
+                tick={{ fontSize: 10, fontWeight: 500, fill: dk ? '#8F9A93' : '#6B746E' }}
                 axisLine={false} tickLine={false}
               />
               <YAxis
                 tickFormatter={v => `${v}%`}
-                tick={{ fontSize: 10, fill: dk ? '#5C5E62' : '#8E8E8E' }}
+                tick={{ fontSize: 10, fill: dk ? '#8F9A93' : '#6B746E' }}
                 axisLine={false} tickLine={false} width={32}
               />
               <Tooltip
                 contentStyle={{
-                  background: dk ? '#121212' : '#fff',
+                  background: dk ? '#121614' : '#fff',
                   border: dk ? '1px solid rgba(255,255,255,0.1)' : '1px solid #EEEEEE',
                   borderRadius: 4,
                   fontSize: 12,
@@ -248,7 +248,7 @@ export default function AnalyticsPage({
               />
               <Bar dataKey="rate" radius={[2, 2, 0, 0]}>
                 {boulderStats.map((entry, i) => (
-                  <Cell key={i} fill={entry.color || '#7F8BAD'} opacity={0.85} />
+                  <Cell key={i} fill={entry.color || '#B6E3A3'} opacity={0.85} />
                 ))}
               </Bar>
             </BarChart>
@@ -257,15 +257,15 @@ export default function AnalyticsPage({
       )}
 
       {/* ── Boulder breakdown table ── */}
-      <div className={`rounded border overflow-hidden ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-        <div className={`px-5 py-4 border-b flex items-center gap-2 ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
-          <BarChart2 size={14} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-          <h2 className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.analyticsBoulderBreakdown}</h2>
+      <div className={`rounded border overflow-hidden ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
+        <div className={`px-5 py-4 border-b flex items-center gap-2 ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
+          <BarChart2 size={14} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+          <h2 className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.analyticsBoulderBreakdown}</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}>
+              <tr className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}>
                 {[t.analyticsBoulder, t.tops, t.zones, t.flashes, t.analyticsRate].map(h => (
                   <th key={h} className="text-[10px] font-medium px-5 py-3 text-left">{h}</th>
                 ))}
@@ -275,35 +275,35 @@ export default function AnalyticsPage({
               {boulderStats.map((b, i) => (
                 <motion.tr
                   key={b.name}
-                  className={`border-t transition-colors duration-[330ms] ${dk ? 'border-white/5 hover:bg-white/[0.02]' : 'border-[#F4F4F4] hover:bg-[#F4F4F4]'}`}
+                  className={`border-t transition-colors duration-[330ms] ${dk ? 'border-white/5 hover:bg-white/[0.02]' : 'border-[#E2E6E0] hover:bg-[#EEF1EC]'}`}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 26, mass: 0.8, delay: i * 0.045 }}
                 >
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: boulderStats[i].color || '#7F8BAD' }} />
-                      <span className={`font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{b.name}</span>
+                      <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: boulderStats[i].color || '#B6E3A3' }} />
+                      <span className={`font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{b.name}</span>
                     </div>
                   </td>
                   <td className="px-5 py-3">
-                    <span className="font-medium text-green-400">{b.tops}</span>
+                    <span className="font-medium text-brand-ink">{b.tops}</span>
                   </td>
                   <td className="px-5 py-3">
-                    <span className={`font-medium text-[#7F8BAD]`}>{b.zones}</span>
+                    <span className={`font-medium text-zone-ink`}>{b.zones}</span>
                   </td>
                   <td className="px-5 py-3">
                     <span className="font-medium text-amber-400">{b.flashes}</span>
                   </td>
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-2">
-                      <div className={`h-1.5 w-16 rounded-full overflow-hidden ${dk ? 'bg-white/10' : 'bg-[#EEEEEE]'}`}>
+                      <div className={`h-1.5 w-16 rounded-full overflow-hidden ${dk ? 'bg-white/10' : 'bg-[#E9ECE7]'}`}>
                         <div
-                          className="h-full rounded-full bg-[#7F8BAD]"
+                          className="h-full rounded-full bg-brand"
                           style={{ width: `${b.rate}%` }}
                         />
                       </div>
-                      <span className={`text-xs font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{b.rate}%</span>
+                      <span className={`text-xs font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{b.rate}%</span>
                     </div>
                   </td>
                 </motion.tr>

@@ -24,7 +24,7 @@ function renderMarkdown(text: string, theme: 'light' | 'dark'): React.ReactNode[
   return lines.map((line, i) => {
     if (line.startsWith('### ')) {
       return (
-        <h3 key={i} className={`text-lg font-medium mt-6 mb-2 first:mt-0 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <h3 key={i} className={`text-lg font-medium mt-6 mb-2 first:mt-0 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
           {line.replace('### ', '')}
         </h3>
       )
@@ -32,7 +32,7 @@ function renderMarkdown(text: string, theme: 'light' | 'dark'): React.ReactNode[
 
     if (line.startsWith('## ')) {
       return (
-        <h2 key={i} className={`text-xl font-medium mt-8 mb-3 first:mt-0 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <h2 key={i} className={`text-xl font-medium mt-8 mb-3 first:mt-0 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
           {line.replace('## ', '')}
         </h2>
       )
@@ -42,8 +42,8 @@ function renderMarkdown(text: string, theme: 'light' | 'dark'): React.ReactNode[
       const content = line.replace(/^[-*] /, '')
       return (
         <div key={i} className="flex items-start gap-2 my-1">
-          <span className="text-[#7F8BAD] mt-1 flex-shrink-0">•</span>
-          <span className={`text-sm leading-relaxed ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+          <span className="text-brand-ink mt-1 flex-shrink-0">•</span>
+          <span className={`text-sm leading-relaxed ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
             {renderInline(content)}
           </span>
         </div>
@@ -54,10 +54,10 @@ function renderMarkdown(text: string, theme: 'light' | 'dark'): React.ReactNode[
     if (numberedMatch) {
       return (
         <div key={i} className="flex items-start gap-3 my-1">
-          <span className="text-[11px] font-medium w-5 h-5 rounded flex items-center justify-center flex-shrink-0 mt-0.5 bg-[#7F8BAD]/10 text-[#7F8BAD]">
+          <span className="text-[11px] font-medium w-5 h-5 rounded flex items-center justify-center flex-shrink-0 mt-0.5 bg-brand-ink/10 text-brand-ink">
             {numberedMatch[1]}
           </span>
-          <span className={`text-sm leading-relaxed ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+          <span className={`text-sm leading-relaxed ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
             {renderInline(numberedMatch[2])}
           </span>
         </div>
@@ -69,7 +69,7 @@ function renderMarkdown(text: string, theme: 'light' | 'dark'): React.ReactNode[
     }
 
     return (
-      <p key={i} className={`text-sm leading-relaxed my-1 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+      <p key={i} className={`text-sm leading-relaxed my-1 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
         {renderInline(line)}
       </p>
     )
@@ -116,8 +116,8 @@ export default function RulesPage({
   const btnSecondary = `
     flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-colors duration-[330ms]
     ${dk
-      ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10 hover:text-[#EEEEEE] border border-white/10'
-      : 'bg-[#F4F4F4] text-[#5C5E62] hover:bg-[#EEEEEE] border border-[#EEEEEE]'
+      ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10 hover:text-[#F1F4F0] border border-white/10'
+      : 'bg-[#EEF1EC] text-[#57605A] hover:bg-[#E9ECE7] border border-[#E2E6E0]'
     }
   `
 
@@ -127,10 +127,10 @@ export default function RulesPage({
       {/* ── Page header ── */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {t.rules}
           </h1>
-          <p className={`text-sm mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+          <p className={`text-sm mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {competition.name}
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function RulesPage({
             </button>
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms]"
+              className="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms]"
             >
               <Save size={15} />
               {t.save}
@@ -161,42 +161,42 @@ export default function RulesPage({
 
       {/* ── Editor ── */}
       {isEditing ? (
-        <div className={`rounded border overflow-hidden ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
+        <div className={`rounded border overflow-hidden ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
 
           <div className={`
             px-4 py-2 text-[10px] font-medium border-b
-            ${dk ? 'bg-white/5 text-[#5C5E62] border-white/10' : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE]'}
+            ${dk ? 'bg-white/5 text-[#8F9A93] border-white/10' : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0]'}
           `}>
             {t.rulesMarkdownHint}
           </div>
 
-          <div className={`grid grid-cols-2 divide-x ${dk ? 'divide-white/10' : 'divide-[#EEEEEE]'}`}>
+          <div className={`grid grid-cols-2 divide-x ${dk ? 'divide-white/10' : 'divide-[#E2E6E0]'}`}>
             <textarea
               value={draftText}
               onChange={e => setDraftText(e.target.value)}
               className={`
                 w-full h-96 p-4 text-sm font-mono leading-relaxed outline-none resize-none
                 ${dk
-                  ? 'bg-[#121212] text-[#D0D1D2] placeholder:text-[#5C5E62]'
-                  : 'bg-white text-[#393C41] placeholder:text-[#8E8E8E]'
+                  ? 'bg-[#121614] text-[#D3DAD5] placeholder:text-[#8F9A93]'
+                  : 'bg-white text-[#303833] placeholder:text-[#6B746E]'
                 }
               `}
               placeholder={t.rulesPlaceholder}
               spellCheck={false}
             />
-            <div className={`h-96 p-4 overflow-y-auto ${dk ? 'bg-[#121212]/50' : 'bg-[#F4F4F4]'}`}>
-              <p className={`text-[9px] font-medium mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.rulesPreview}</p>
+            <div className={`h-96 p-4 overflow-y-auto ${dk ? 'bg-[#121614]/50' : 'bg-[#EEF1EC]'}`}>
+              <p className={`text-[9px] font-medium mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.rulesPreview}</p>
               {renderMarkdown(draftText, theme)}
             </div>
           </div>
         </div>
 
       ) : (
-        <div className={`rounded border p-6 md:p-8 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+        <div className={`rounded border p-6 md:p-8 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
           {rulesContent
             ? renderMarkdown(rulesContent, theme)
             : (
-              <p className={`text-sm text-center py-8 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-sm text-center py-8 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.rulesEmpty}
               </p>
             )
@@ -204,7 +204,7 @@ export default function RulesPage({
         </div>
       )}
 
-      <p className={`text-[11px] text-center mt-6 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+      <p className={`text-[11px] text-center mt-6 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
         {t.rulesViewingIn(lang.toUpperCase())}
       </p>
     </div>

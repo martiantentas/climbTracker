@@ -20,6 +20,7 @@ import { INITIAL_DIFFICULTIES } from './constants'
 import { calculateRankings } from './utils/scoring'
 import type { Language } from './translations'
 import { translations } from './translations'
+import Sidebar from './components/Sidebar'
 import NavBar from './components/NavBar'
 import CookieBanner from './components/CookieBanner'
 import Toast from './components/Toast'
@@ -59,7 +60,7 @@ const DemoPage              = lazy(() => import('./pages/DemoPage'))
 function PageSpinner() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-5 h-5 rounded-full border-2 border-[#7F8BAD] border-t-transparent animate-spin" />
+      <div className="w-5 h-5 rounded-full border-2 border-brand-ink border-t-transparent animate-spin" />
     </div>
   )
 }
@@ -79,6 +80,15 @@ function generateInviteCode(): string {
   return out
 }
 
+// Ink or white, whichever reads better on the given background colour.
+function readableTextOn(hex: string): string {
+  const n = parseInt(hex.replace('#', '').slice(0, 6), 16)
+  if (Number.isNaN(n)) return '#141816'
+  const ch = (v: number) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
+  const L = 0.2126 * ch((n >> 16) & 255) + 0.7152 * ch((n >> 8) & 255) + 0.0722 * ch(n & 255)
+  return L > 0.4 ? '#141816' : '#FFFFFF'
+}
+
 function darkenHex(hex: string, amount: number): string {
   const n = parseInt(hex.replace('#', ''), 16)
   const r = Math.max(0, (n >> 16) - amount)
@@ -88,12 +98,14 @@ function darkenHex(hex: string, amount: number): string {
 }
 
 export function getStatusColor(status: CompetitionStatus): string {
+  // Hex (not CSS variables): callers append alpha, e.g. color + '15'.
+  // Mid tones so the same colour reads on Chalk and on Granite.
   switch (status) {
-    case CompetitionStatus.DRAFT:    return '#94a3b8'
-    case CompetitionStatus.LIVE:     return '#22c55e'
-    case CompetitionStatus.FINISHED: return '#f97316'
-    case CompetitionStatus.ARCHIVED: return '#f87171'
-    default:                         return '#94a3b8'
+    case CompetitionStatus.DRAFT:    return '#78827C'   // neutral
+    case CompetitionStatus.LIVE:     return '#3E8E4C'   // Moss
+    case CompetitionStatus.FINISHED: return '#2A8C83'   // Glacier
+    case CompetitionStatus.ARCHIVED: return '#C8645A'
+    default:                         return '#78827C'
   }
 }
 
@@ -203,6 +215,12 @@ function AppInner() {
   const lang: Language = VALID_LANGS.includes(urlLang as Language) ? urlLang as Language : 'ca'
 
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
+
+  // Expose the theme on <html> so the brand CSS tokens (index.css) can switch
+  // between light and dark values (e.g. Moss Deep vs Moss 300 for accent text).
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
 
   // Strip OAuth PKCE params (?code=&state=) from the address bar immediately on
   // mount — before Supabase finishes the code exchange (~1-2 s). Supabase reads
@@ -1074,16 +1092,11 @@ function AppInner() {
     const b       = comp?.branding
     const isPrem  = comp?.tier === 'premium'
 
-    // Always remove any previous injection
-    document.getElementById('ct-brand-overrides')?.remove()
-
     // Reset CSS variables helper
+    const BRAND_VARS = ['--ct-accent', '--ct-accent-hover', '--ct-on-accent', '--ct-accent-ink', '--brand-bg-light', '--brand-bg-dark']
     const resetVars = () => {
       const r = document.documentElement.style
-      r.removeProperty('--brand-accent')
-      r.removeProperty('--brand-accent-hover')
-      r.removeProperty('--brand-bg-light')
-      r.removeProperty('--brand-bg-dark')
+      BRAND_VARS.forEach(v => r.removeProperty(v))
     }
 
     const isRegistered = activeCompetitors.some(c => c.id === currentUser?.id)
@@ -1095,35 +1108,23 @@ function AppInner() {
       return
     }
 
-    const accent = b.accentColor ?? '#7F8BAD'
-    const hover  = b.accentHover ?? darkenHex(accent, 18)
-
-    // Update CSS variables (used by any element referencing var(--brand-*))
+    // Premium white-label: the organizer's accent replaces the brand accent.
+    // Every accent class in the app reads these variables (index.css).
     const r = document.documentElement.style
-    if (b.accentColor) { r.setProperty('--brand-accent', accent); r.setProperty('--brand-accent-hover', hover) }
-    if (b.lightBg)     r.setProperty('--brand-bg-light', b.lightBg)
-    if (b.darkBg)      r.setProperty('--brand-bg-dark',  b.darkBg)
-
-    // Override Tailwind arbitrary-value classes for accent colour
     if (b.accentColor) {
-      const style = document.createElement('style')
-      style.id    = 'ct-brand-overrides'
-      style.textContent = `
-        .bg-\\[\\#7F8BAD\\]                   { background-color: ${accent} !important; }
-        .hover\\:bg-\\[\\#7F8BAD\\]:hover     { background-color: ${accent} !important; }
-        .bg-\\[\\#6D799B\\]                   { background-color: ${hover}  !important; }
-        .hover\\:bg-\\[\\#6D799B\\]:hover     { background-color: ${hover}  !important; }
-        .text-\\[\\#7F8BAD\\]                 { color: ${accent} !important; }
-        .border-\\[\\#7F8BAD\\]               { border-color: ${accent} !important; }
-        .bg-\\[\\#7F8BAD\\]\\/10              { background-color: color-mix(in srgb, ${accent} 10%, transparent) !important; }
-        .bg-\\[\\#7F8BAD\\]\\/\\[0\\.06\\]    { background-color: color-mix(in srgb, ${accent}  6%, transparent) !important; }
-        .bg-\\[\\#7F8BAD\\]\\/\\[0\\.03\\]    { background-color: color-mix(in srgb, ${accent}  3%, transparent) !important; }
-        .focus\\:border-\\[\\#7F8BAD\\]\\/50:focus { border-color: color-mix(in srgb, ${accent} 50%, transparent) !important; }
-      `
-      document.head.appendChild(style)
+      const accent = b.accentColor
+      const hover  = b.accentHover ?? darkenHex(accent, 18)
+      r.setProperty('--ct-accent',       accent)
+      r.setProperty('--ct-accent-hover', hover)
+      r.setProperty('--ct-on-accent',    readableTextOn(accent))
+      r.setProperty('--ct-accent-ink',   accent)
+    } else {
+      ['--ct-accent', '--ct-accent-hover', '--ct-on-accent', '--ct-accent-ink'].forEach(v => r.removeProperty(v))
     }
+    if (b.lightBg) r.setProperty('--brand-bg-light', b.lightBg)
+    if (b.darkBg)  r.setProperty('--brand-bg-dark',  b.darkBg)
 
-    return () => { document.getElementById('ct-brand-overrides')?.remove() }
+    return resetVars
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCompetition, currentUser, activeCompetitors])
 
@@ -1703,8 +1704,8 @@ function AppInner() {
   // ── Unauthenticated shell: Landing + Auth ─────────────────────────────────
   if (authLoading || dataLoading) {
     return (
-      <div className="min-h-screen bg-[#121212] flex items-center justify-center">
-        <div className="w-6 h-6 rounded-full border-2 border-[#7F8BAD] border-t-transparent animate-spin" />
+      <div className="min-h-screen bg-[#121614] flex items-center justify-center">
+        <div className="w-6 h-6 rounded-full border-2 border-brand-ink border-t-transparent animate-spin" />
       </div>
     )
   }
@@ -1731,7 +1732,8 @@ function AppInner() {
   // Render a full shell with NavBar so the user has access to profile / logout.
   if (!activeCompetition) {
     return (
-      <div className={`min-h-screen ${theme === 'dark' ? 'bg-[#121212] text-[#EEEEEE]' : 'bg-white text-[#121212]'}`}>
+      <div className={`min-h-screen lg:pl-60 ${theme === 'dark' ? 'bg-[#121614] text-[#F1F4F0]' : 'bg-[#F6F7F4] text-[#141816]'}`}>
+        <Sidebar theme={theme} lang={lang} isOrganizer={false} />
         {loadFailed && (
           <div role="alert" style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 900, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderRadius: 6, background: '#B91C1C', color: '#fff', fontSize: 14, boxShadow: '0 4px 16px rgba(0,0,0,.35)' }}>
             <span>{t.loadFailedTitle}</span>
@@ -1821,7 +1823,7 @@ function AppInner() {
   return (
     <>
       <div
-        className={`min-h-screen ${theme === 'dark' ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}
+        className={`min-h-screen lg:pl-60 ${theme === 'dark' ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}
         style={{
           background: (() => {
             const comp = activeCompetition as any
@@ -1829,8 +1831,8 @@ function AppInner() {
             const isPrem = comp?.tier === 'premium'
             const isReg = activeCompetitors.some(c => c.id === currentUser?.id)
             const isOwn = comp?.ownerId === currentUser?.id
-            if (isPrem && b && (isReg || isOwn)) return theme === 'dark' ? (b.darkBg ?? '#121212') : (b.lightBg ?? '#FFFFFF')
-            return theme === 'dark' ? '#121212' : '#FFFFFF'
+            if (isPrem && b && (isReg || isOwn)) return theme === 'dark' ? (b.darkBg ?? '#121614') : (b.lightBg ?? '#F6F7F4')
+            return theme === 'dark' ? '#121614' : '#F6F7F4'
           })(),
         }}
       >
@@ -1895,6 +1897,19 @@ function AppInner() {
             }}
           />
         )}
+
+        <Sidebar
+          theme={theme} lang={lang}
+          activeCompetition={activeCompetition}
+          isOrganizer={isOrganizer} isJudge={isJudge} canAccessComp={canAccessActiveComp}
+          spotsUsed={activeCompetitorCount}
+          branding={
+            activeCompetition?.tier === 'premium'
+              && (activeCompetitors.some(c => c.id === currentUser?.id) || activeCompetition.ownerId === currentUser?.id)
+              ? activeCompetition.branding
+              : undefined
+          }
+        />
 
         <NavBar
           theme={theme} setTheme={setTheme} lang={lang} setLang={handleSetLang}

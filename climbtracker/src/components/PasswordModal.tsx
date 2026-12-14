@@ -47,8 +47,8 @@ export default function PasswordModal({
   const inputCls = `
     w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] pl-10
     ${dk
-      ? `bg-white/5 text-[#EEEEEE] placeholder:text-[#5C5E62] ${error ? 'border-red-400/60' : 'border-white/10 focus:border-[#7F8BAD]/50'}`
-      : `bg-[#F4F4F4] text-[#121212] placeholder:text-[#8E8E8E] ${error ? 'border-red-400' : 'border-[#EEEEEE] focus:border-[#7F8BAD]'}`
+      ? `bg-white/5 text-[#F1F4F0] placeholder:text-[#8F9A93] ${error ? 'border-red-400/60' : 'border-white/10 focus:border-brand-ink/50'}`
+      : `bg-[#EEF1EC] text-[#141816] placeholder:text-[#6B746E] ${error ? 'border-red-400' : 'border-[#E2E6E0] focus:border-brand-ink'}`
     }
   `
 
@@ -62,46 +62,46 @@ export default function PasswordModal({
         ${dialogPanel(dk)}
       `}>
 
-        <div className={`flex items-center justify-between px-6 py-4 border-b ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
+        <div className={`flex items-center justify-between px-6 py-4 border-b ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
           <div className="flex items-center gap-2">
             <Lock size={16} className="text-amber-400" />
-            <h2 className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+            <h2 className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
               Password Required
             </h2>
           </div>
           <button
             onClick={onCancel}
-            className={`p-1.5 rounded transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#5C5E62]' : 'hover:bg-[#F4F4F4] text-[#8E8E8E]'}`}
+            className={`p-1.5 rounded transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#8F9A93]' : 'hover:bg-[#EEF1EC] text-[#6B746E]'}`}
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className={`px-6 py-4 border-b ${dk ? 'border-white/5' : 'border-[#EEEEEE]'}`}>
-          <p className={`text-base font-medium leading-tight ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <div className={`px-6 py-4 border-b ${dk ? 'border-white/5' : 'border-[#E2E6E0]'}`}>
+          <p className={`text-base font-medium leading-tight ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {competition.name}
           </p>
           <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5">
             {competition.location && (
               <span className="flex items-center gap-1 text-[11px]">
-                <MapPin size={10} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-                <span className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}>{competition.location}</span>
+                <MapPin size={10} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+                <span className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}>{competition.location}</span>
               </span>
             )}
             <span className="flex items-center gap-1 text-[11px]">
-              <Calendar size={10} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-              <span className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}>{formatDate(competition.startDate)}</span>
+              <Calendar size={10} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+              <span className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}>{formatDate(competition.startDate)}</span>
             </span>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           <div>
-            <label className={`block text-[10px] font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <label className={`block text-[10px] font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               Competition Password
             </label>
             <div className="relative">
-              <Lock size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`} />
+              <Lock size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`} />
               <input
                 ref={inputRef}
                 type="password"
@@ -125,13 +125,13 @@ export default function PasswordModal({
             <button
               type="button"
               onClick={onCancel}
-              className={`flex-1 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10' : 'bg-[#F4F4F4] text-[#5C5E62] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+              className={`flex-1 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10' : 'bg-[#EEF1EC] text-[#57605A] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded text-sm font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms]"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded text-sm font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms]"
             >
               <LogIn size={14} />
               Join

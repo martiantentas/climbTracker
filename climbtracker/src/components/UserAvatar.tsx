@@ -57,8 +57,8 @@ export default function UserAvatar({
   return (
     <div className={base}>
       {displayName
-        ? <span className="text-sm font-medium text-[#7F8BAD]">{displayName.charAt(0).toUpperCase()}</span>
-        : <User size={iconSize} className="text-[#7F8BAD]" />
+        ? <span className="text-sm font-medium text-brand-ink">{displayName.charAt(0).toUpperCase()}</span>
+        : <User size={iconSize} className="text-brand-ink" />
       }
     </div>
   )

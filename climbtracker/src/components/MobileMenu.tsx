@@ -65,10 +65,10 @@ function MenuLink({ to, icon, label, theme, onClick }: MenuLinkProps) {
         className={`
           flex items-center justify-between px-4 py-3 rounded transition-colors duration-[330ms]
           ${isActive
-            ? 'bg-[#7F8BAD]/10 text-[#7F8BAD]'
+            ? 'bg-brand-ink/10 text-brand-ink'
             : theme === 'dark'
-              ? 'text-[#5C5E62] hover:bg-white/5 hover:text-[#EEEEEE]'
-              : 'text-[#5C5E62] hover:bg-[#F4F4F4] hover:text-[#121212]'
+              ? 'text-[#8F9A93] hover:bg-white/5 hover:text-[#F1F4F0]'
+              : 'text-[#57605A] hover:bg-[#EEF1EC] hover:text-[#141816]'
           }
         `}
       >
@@ -117,8 +117,8 @@ export default function MobileMenu({
         className={`
           fixed right-0 top-0 bottom-0 z-[300] w-[80%] max-w-sm border-l
           ${theme === 'dark'
-            ? 'bg-[#121212] border-white/10'
-            : 'bg-white border-[#EEEEEE]'
+            ? 'bg-[#121614] border-white/10'
+            : 'bg-white border-[#E2E6E0]'
           }
         `}
         animate={{ x: isOpen ? 0 : '100%' }}
@@ -141,7 +141,7 @@ export default function MobileMenu({
               transition={BTN_SPRING}
               className={`
                 p-2 rounded transition-colors duration-[330ms]
-                ${theme === 'dark' ? 'text-[#5C5E62] hover:bg-white/5' : 'text-[#5C5E62] hover:bg-[#F4F4F4]'}
+                ${theme === 'dark' ? 'text-[#8F9A93] hover:bg-white/5' : 'text-[#57605A] hover:bg-[#EEF1EC]'}
               `}
             >
               <X size={20} />
@@ -154,7 +154,7 @@ export default function MobileMenu({
 
             {canAccessComp && (
               <>
-                <div className={`h-px my-2 ${theme === 'dark' ? 'bg-white/10' : 'bg-[#EEEEEE]'}`} />
+                <div className={`h-px my-2 ${theme === 'dark' ? 'bg-white/10' : 'bg-[#E9ECE7]'}`} />
                 <MenuLink to={`/${lang}/boulders`}      icon={<LayoutGrid size={18} />}    label={t.boulders}    theme={theme} onClick={onClose} />
                 <MenuLink to={`/${lang}/leaderboard`}   icon={<Trophy size={18} />}        label={t.leaderboard} theme={theme} onClick={onClose} />
                 <MenuLink to={`/${lang}/rules`}         icon={<BookOpen size={18} />}      label={t.rules}       theme={theme} onClick={onClose} />
@@ -176,7 +176,7 @@ export default function MobileMenu({
           </nav>
 
           {/* ── Footer: user info + logout ── */}
-          <div className={`pt-5 border-t mt-5 ${theme === 'dark' ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
+          <div className={`pt-5 border-t mt-5 ${theme === 'dark' ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
 
             <motion.div whileHover={{ x: 2 }} transition={BTN_SPRING}>
               <Link
@@ -184,21 +184,21 @@ export default function MobileMenu({
                 onClick={onClose}
                 className={`
                   flex items-center gap-3 px-3 py-3 rounded mb-2 transition-colors duration-[330ms]
-                  ${theme === 'dark' ? 'hover:bg-white/5' : 'hover:bg-[#F4F4F4]'}
+                  ${theme === 'dark' ? 'hover:bg-white/5' : 'hover:bg-[#EEF1EC]'}
                 `}
               >
                 <UserAvatar
                   avatar={currentUser.avatar}
                   displayName={currentUser.displayName}
                   sizeClass="w-9 h-9"
-                  className="rounded-full bg-[#7F8BAD]/10"
+                  className="rounded-full bg-brand-ink/10"
                   iconSize={18}
                 />
                 <div>
-                  <p className={`text-sm font-medium ${theme === 'dark' ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+                  <p className={`text-sm font-medium ${theme === 'dark' ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                     {currentUser.displayName}
                   </p>
-                  <p className="text-xs text-[#5C5E62]">
+                  <p className="text-xs text-[#57605A]">
                     {isOrganizer ? t.organizer : isJudge ? 'Judge' : t.competitor}
                     {' · BIB #'}{currentUser.bibNumber}
                   </p>
@@ -209,7 +209,7 @@ export default function MobileMenu({
             {competition && (
               <div className={`
                 text-xs font-medium px-3 py-2 rounded mb-2
-                ${theme === 'dark' ? 'bg-white/5 text-[#5C5E62]' : 'bg-[#F4F4F4] text-[#5C5E62]'}
+                ${theme === 'dark' ? 'bg-white/5 text-[#8F9A93]' : 'bg-[#EEF1EC] text-[#57605A]'}
               `}>
                 {competition.name}
               </div>

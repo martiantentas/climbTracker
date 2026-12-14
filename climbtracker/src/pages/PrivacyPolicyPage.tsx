@@ -9,13 +9,13 @@ import { openCookiePreferences } from '../components/CookieBanner'
 // ─── SHARED STYLES ────────────────────────────────────────────────────────────
 
 const C = {
-  bg:     '#121212',
-  bgAlt:  '#13161B',
+  bg:     '#121614',
+  bgAlt:  '#181D1A',
   border: 'rgba(255,255,255,0.08)',
-  accent: '#7F8BAD',
-  txt:    '#EEEEEE',
-  txtMid: '#8E8E8E',
-  txtLow: '#5C5E62',
+  accent: '#B6E3A3',
+  txt:    '#F1F4F0',
+  txtMid: '#A9B3AD',
+  txtLow: '#8F9A93',
   font:   "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
 }
 
@@ -421,8 +421,8 @@ export default function PrivacyPolicyPage({ lang }: { lang: Language }) {
             <button
               onClick={openCookiePreferences}
               style={{
-                background: 'rgba(127,139,173,0.12)', border: '1px solid rgba(127,139,173,0.3)',
-                color: '#7F8BAD', fontSize: 13, fontWeight: 600,
+                background: 'rgba(182,227,163,0.12)', border: '1px solid rgba(182,227,163,0.3)',
+                color: '#B6E3A3', fontSize: 13, fontWeight: 600,
                 padding: '8px 18px', borderRadius: 7, cursor: 'pointer',
                 fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
                 letterSpacing: '-0.01em',

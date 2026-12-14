@@ -31,18 +31,18 @@ export default function SortableHeader({
         ${align === 'center' ? 'justify-center w-full' : ''}
         ${align === 'right'  ? 'justify-end w-full'   : ''}
         ${isActive
-          ? 'text-[#7F8BAD]'
+          ? 'text-brand-ink'
           : theme === 'dark'
-            ? 'text-[#5C5E62] hover:text-[#D0D1D2]'
-            : 'text-[#8E8E8E] hover:text-[#393C41]'
+            ? 'text-[#8F9A93] hover:text-[#D3DAD5]'
+            : 'text-[#6B746E] hover:text-[#303833]'
         }
       `}
     >
       {label}
       {isActive
         ? sortDir === 'asc'
-          ? <ArrowUp   size={11} className="text-[#7F8BAD]" />
-          : <ArrowDown size={11} className="text-[#7F8BAD]" />
+          ? <ArrowUp   size={11} className="text-brand-ink" />
+          : <ArrowDown size={11} className="text-brand-ink" />
         : <ArrowUpDown size={11} className="opacity-30 group-hover:opacity-60 transition-opacity" />
       }
     </button>

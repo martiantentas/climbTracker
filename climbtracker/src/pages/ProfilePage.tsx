@@ -34,15 +34,15 @@ function InfoRow({ icon, label, value, theme }: InfoRowProps) {
     <div className="flex items-center gap-4 py-3">
       <div className={`
         w-8 h-8 rounded flex items-center justify-center flex-shrink-0
-        ${theme === 'dark' ? 'bg-white/5 text-[#5C5E62]' : 'bg-[#F4F4F4] text-[#5C5E62]'}
+        ${theme === 'dark' ? 'bg-white/5 text-[#8F9A93]' : 'bg-[#EEF1EC] text-[#57605A]'}
       `}>
         {icon}
       </div>
       <div className="flex-1 min-w-0">
-        <p className={`text-xs font-medium mb-0.5 ${theme === 'dark' ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-xs font-medium mb-0.5 ${theme === 'dark' ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {label}
         </p>
-        <p className={`text-sm truncate ${theme === 'dark' ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+        <p className={`text-sm truncate ${theme === 'dark' ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
           {value ?? '—'}
         </p>
       </div>
@@ -57,8 +57,8 @@ function SectionLabel({ label, theme }: { label: string; theme: 'light' | 'dark'
     <p className={`
       text-xs font-medium px-6 py-2 border-b
       ${theme === 'dark'
-        ? 'text-[#5C5E62] border-white/10 bg-white/[0.02]'
-        : 'text-[#8E8E8E] border-[#EEEEEE] bg-[#F4F4F4]'
+        ? 'text-[#8F9A93] border-white/10 bg-white/[0.02]'
+        : 'text-[#6B746E] border-[#E2E6E0] bg-[#EEF1EC]'
       }
     `}>
       {label}
@@ -129,16 +129,16 @@ export default function ProfilePage({
   const inputClass = `
     w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms]
     ${dk
-      ? 'bg-white/5 border-white/10 text-[#EEEEEE] placeholder:text-[#5C5E62] focus:border-[#7F8BAD]/50'
-      : 'bg-white border-[#EEEEEE] text-[#121212] placeholder:text-[#8E8E8E] focus:border-[#7F8BAD]'
+      ? 'bg-white/5 border-white/10 text-[#F1F4F0] placeholder:text-[#8F9A93] focus:border-brand-ink/50'
+      : 'bg-white border-[#E2E6E0] text-[#141816] placeholder:text-[#6B746E] focus:border-brand-ink'
     }
   `
 
   const selectClass = `
     w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] cursor-pointer
     ${dk
-      ? 'bg-white/5 border-white/10 text-[#EEEEEE] focus:border-[#7F8BAD]/50'
-      : 'bg-white border-[#EEEEEE] text-[#121212] focus:border-[#7F8BAD]'
+      ? 'bg-white/5 border-white/10 text-[#F1F4F0] focus:border-brand-ink/50'
+      : 'bg-white border-[#E2E6E0] text-[#141816] focus:border-brand-ink'
     }
   `
 
@@ -146,7 +146,7 @@ export default function ProfilePage({
     rounded border mb-4 overflow-hidden
     ${dk
       ? 'bg-white/[0.03] border-white/10'
-      : 'bg-white border-[#EEEEEE]'
+      : 'bg-white border-[#E2E6E0]'
     }
   `
 
@@ -160,7 +160,7 @@ export default function ProfilePage({
 
       {/* Page header */}
       <div className="flex items-center justify-between mb-8">
-        <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
           {t.profile}
         </h1>
 
@@ -172,8 +172,8 @@ export default function ProfilePage({
             className={`
               flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-colors duration-[330ms]
               ${dk
-                ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10 hover:text-[#EEEEEE] border border-white/10'
-                : 'bg-[#F4F4F4] text-[#5C5E62] hover:bg-[#EEEEEE] border border-[#EEEEEE]'
+                ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10 hover:text-[#F1F4F0] border border-white/10'
+                : 'bg-[#EEF1EC] text-[#57605A] hover:bg-[#E9ECE7] border border-[#E2E6E0]'
               }
             `}
           >
@@ -189,8 +189,8 @@ export default function ProfilePage({
               className={`
                 flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-colors duration-[330ms]
                 ${dk
-                  ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10 border border-white/10'
-                  : 'bg-[#F4F4F4] text-[#5C5E62] hover:bg-[#EEEEEE] border border-[#EEEEEE]'
+                  ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10 border border-white/10'
+                  : 'bg-[#EEF1EC] text-[#57605A] hover:bg-[#E9ECE7] border border-[#E2E6E0]'
                 }
               `}
             >
@@ -199,7 +199,7 @@ export default function ProfilePage({
             </motion.button>
             <motion.button
               onClick={handleSave}
-              className="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms]"
+              className="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms]"
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 400, damping: 25 }}
             >
@@ -218,10 +218,10 @@ export default function ProfilePage({
             w-16 h-16 rounded flex items-center justify-center flex-shrink-0 overflow-hidden text-3xl
             transition-colors duration-[330ms] relative group
             ${currentUser.avatar
-              ? dk ? 'bg-white/5' : 'bg-[#F4F4F4]'
-              : 'bg-[#7F8BAD]/10'
+              ? dk ? 'bg-white/5' : 'bg-[#EEF1EC]'
+              : 'bg-brand-ink/10'
             }
-            ${!isEditing ? 'cursor-pointer hover:ring-2 hover:ring-[#7F8BAD]/40' : ''}
+            ${!isEditing ? 'cursor-pointer hover:ring-2 hover:ring-brand-ink/40' : ''}
           `}
         >
           <UserAvatar
@@ -238,10 +238,10 @@ export default function ProfilePage({
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <p className={`text-xl font-medium truncate ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <p className={`text-xl font-medium truncate ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {currentUser.displayName}
           </p>
-          <p className={`text-xs mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+          <p className={`text-xs mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {currentUser.gender}
           </p>
         </div>
@@ -254,7 +254,7 @@ export default function ProfilePage({
         {isEditing ? (
           <div className="p-6 space-y-4">
             <div>
-              <label className={`block text-xs font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <label className={`block text-xs font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.displayName}
               </label>
               <input
@@ -266,7 +266,7 @@ export default function ProfilePage({
             </div>
 
             <div>
-              <label className={`block text-xs font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <label className={`block text-xs font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.email}
               </label>
               <input
@@ -278,7 +278,7 @@ export default function ProfilePage({
             </div>
 
             <div>
-              <label htmlFor="profile-gender" className={`block text-xs font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <label htmlFor="profile-gender" className={`block text-xs font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.gender}
               </label>
               <select
@@ -302,7 +302,7 @@ export default function ProfilePage({
             </div>
           </div>
         ) : (
-          <div className={`px-6 divide-y ${dk ? 'divide-white/5' : 'divide-[#EEEEEE]'}`}>
+          <div className={`px-6 divide-y ${dk ? 'divide-white/5' : 'divide-[#E2E6E0]'}`}>
             <InfoRow icon={<User size={15} />} label={t.displayName} value={currentUser.displayName} theme={theme} />
             <InfoRow icon={<Mail size={15} />} label={t.email}       value={currentUser.email}       theme={theme} />
             <InfoRow icon={<Tag  size={15} />} label={t.gender}      value={currentUser.gender}      theme={theme} />
@@ -314,7 +314,7 @@ export default function ProfilePage({
       <div className={cardClass}>
         <SectionLabel label={t.profileCompReg} theme={theme} />
         <div className="px-6 py-5">
-          <p className={`text-sm leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#5C5E62]'}`}>
+          <p className={`text-sm leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#57605A]'}`}>
             {t.profileRegNote}
           </p>
           <div className={`
@@ -334,20 +334,20 @@ export default function ProfilePage({
         <button
           onClick={() => setBadgesOpen(v => !v)}
           className={`w-full flex items-center justify-between px-6 py-4 border-b transition-colors duration-[330ms]
-            ${dk ? 'border-white/10 hover:bg-white/[0.02]' : 'border-[#EEEEEE] hover:bg-[#F9F9F9]'}`}
+            ${dk ? 'border-white/10 hover:bg-white/[0.02]' : 'border-[#E2E6E0] hover:bg-[#F6F7F4]'}`}
         >
           <div className="flex items-center gap-2">
-            <Award size={14} className="text-[#7F8BAD]" />
-            <span className={`text-xs font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <Award size={14} className="text-brand-ink" />
+            <span className={`text-xs font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.badgesSection}
             </span>
             {badges.length > 0 && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#7F8BAD]/10 text-[#7F8BAD]">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-ink/10 text-brand-ink">
                 {badges.length}
               </span>
             )}
           </div>
-          <ChevronDown size={14} className={`transition-transform duration-[330ms] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} ${badgesOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown size={14} className={`transition-transform duration-[330ms] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} ${badgesOpen ? 'rotate-180' : ''}`} />
         </button>
 
         <AnimatePresence>
@@ -361,7 +361,7 @@ export default function ProfilePage({
             >
               <div className="p-6">
                 {badges.length === 0 ? (
-                  <p className={`text-xs leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                  <p className={`text-xs leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                     {t.badgesNone}
                   </p>
                 ) : (
@@ -375,7 +375,7 @@ export default function ProfilePage({
                       const first = group[0]
                       return (
                         <div key={first.competitionId}>
-                          <p className={`text-[10px] font-medium uppercase tracking-wider mb-2.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                          <p className={`text-[10px] font-medium uppercase tracking-wider mb-2.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                             {first.competitionName}
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -383,11 +383,11 @@ export default function ProfilePage({
                               const medal     = badge.placement === 1 ? '🥇' : badge.placement === 2 ? '🥈' : '🥉'
                               const posLabel  = badge.placement === 1 ? t.podiumFirst : badge.placement === 2 ? t.podiumSecond : t.podiumThird
                               const catLabel  = badge.category === 'general' ? t.badgeOverall : badge.category
-                              const textColor = badge.placement === 1 ? 'text-amber-500' : badge.placement === 2 ? 'text-[#7F8BAD]' : 'text-orange-600'
+                              const textColor = badge.placement === 1 ? 'text-amber-500' : badge.placement === 2 ? 'text-brand-ink' : 'text-orange-600'
                               const bgColor   = badge.placement === 1
                                 ? dk ? 'bg-amber-400/10 border-amber-400/20'   : 'bg-amber-50 border-amber-200'
                                 : badge.placement === 2
-                                ? dk ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/20' : 'bg-[#7F8BAD]/5 border-[#7F8BAD]/20'
+                                ? dk ? 'bg-brand-ink/10 border-brand-ink/20' : 'bg-brand-ink/5 border-brand-ink/20'
                                 : dk ? 'bg-orange-900/10 border-orange-700/20' : 'bg-orange-50 border-orange-200'
                               return (
                                 <div key={badge.id} className={`flex items-center gap-1.5 px-3 py-1.5 rounded border text-xs font-medium ${bgColor} ${textColor}`}>
@@ -416,7 +416,7 @@ export default function ProfilePage({
         <div className="p-6">
           <form onSubmit={handleJoinCode} className="flex gap-3">
             <div className="relative flex-1">
-              <Key size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`} />
+              <Key size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`} />
               <input
                 type="text"
                 value={joinCode}
@@ -429,7 +429,7 @@ export default function ProfilePage({
             <button
               type="submit"
               disabled={joinCode.trim().length < 4}
-              className="px-5 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-5 py-3 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {t.joinByCodeAction}
             </button>
@@ -437,7 +437,7 @@ export default function ProfilePage({
 
           {codeError   && <p className="text-xs text-red-400 mt-2">{t.invalidCode}</p>}
           {codeFull    && <p className="text-xs text-red-400 mt-2">{t.compFull}</p>}
-          {codeSuccess && <p className="text-xs text-[#7F8BAD] mt-2">{t.welcomeBack} 🎉</p>}
+          {codeSuccess && <p className="text-xs text-brand-ink mt-2">{t.welcomeBack} 🎉</p>}
         </div>
       </div>
 

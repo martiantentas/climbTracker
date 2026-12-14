@@ -43,13 +43,13 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
     if (!this.state.error) return this.props.children
     const t = translations[currentLang()]
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#121212', color: '#EEEEEE', fontFamily: 'system-ui, sans-serif', padding: 24 }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#121614', color: '#F1F4F0', fontFamily: 'system-ui, sans-serif', padding: 24 }}>
         <div style={{ maxWidth: 360, textAlign: 'center' }}>
           <h1 style={{ fontSize: 20, fontWeight: 500, marginBottom: 8 }}>{t.appCrashedTitle}</h1>
           <p style={{ fontSize: 14, color: '#9A9CA0', marginBottom: 24 }}>{t.appCrashedDesc}</p>
           <button
             onClick={() => window.location.reload()}
-            style={{ padding: '12px 24px', background: '#7F8BAD', color: '#fff', border: 0, borderRadius: 4, fontSize: 14, cursor: 'pointer' }}
+            style={{ padding: '12px 24px', background: '#B6E3A3', color: '#141816', border: 0, borderRadius: 4, fontSize: 14, cursor: 'pointer' }}
           >
             {t.appCrashedReload}
           </button>

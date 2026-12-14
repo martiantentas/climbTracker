@@ -8,13 +8,13 @@ import { translations } from '../translations'
 // ─── SHARED STYLES ────────────────────────────────────────────────────────────
 
 const C = {
-  bg:     '#121212',
-  bgAlt:  '#13161B',
+  bg:     '#121614',
+  bgAlt:  '#181D1A',
   border: 'rgba(255,255,255,0.08)',
-  accent: '#7F8BAD',
-  txt:    '#EEEEEE',
-  txtMid: '#8E8E8E',
-  txtLow: '#5C5E62',
+  accent: '#B6E3A3',
+  txt:    '#F1F4F0',
+  txtMid: '#A9B3AD',
+  txtLow: '#8F9A93',
   font:   "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
 }
 
@@ -175,8 +175,8 @@ export default function DemoPage({ lang }: DemoPageProps) {
             </p>
             <button
               onClick={() => navigate(`/${lang}`)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: C.accent, color: '#fff', border: 'none', borderRadius: 7, padding: '11px 24px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: C.font, transition: 'background 0.25s' }}
-              onMouseEnter={e => (e.currentTarget.style.background = '#6D799B')}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: C.accent, color: '#141816', border: 'none', borderRadius: 7, padding: '11px 24px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: C.font, transition: 'background 0.25s' }}
+              onMouseEnter={e => (e.currentTarget.style.background = '#A3D68D')}
               onMouseLeave={e => (e.currentTarget.style.background = C.accent)}
             >
               {t.demoBackHome}
@@ -264,8 +264,8 @@ export default function DemoPage({ lang }: DemoPageProps) {
               <p style={{ fontSize: 11, color: C.txtLow, margin: 0 }}>{t.demoRequired}</p>
               <button
                 type="submit"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: C.accent, color: '#fff', border: 'none', borderRadius: 7, padding: '12px 28px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: C.font, letterSpacing: '-0.01em', transition: 'background 0.25s' }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#6D799B')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: C.accent, color: '#141816', border: 'none', borderRadius: 7, padding: '12px 28px', fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: C.font, letterSpacing: '-0.01em', transition: 'background 0.25s' }}
+                onMouseEnter={e => (e.currentTarget.style.background = '#A3D68D')}
                 onMouseLeave={e => (e.currentTarget.style.background = C.accent)}
               >
                 {t.demoSubmit}

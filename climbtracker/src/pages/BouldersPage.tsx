@@ -214,10 +214,10 @@ export default function BouldersPage({
   function pillCls(active: boolean) {
     return `px-4 py-1.5 rounded text-xs font-medium transition-colors duration-[330ms] ${
       active
-        ? 'bg-[#7F8BAD] text-white'
+        ? 'bg-brand text-on-brand'
         : dk
-          ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10 hover:text-[#EEEEEE]'
-          : 'bg-[#F4F4F4] text-[#5C5E62] hover:bg-[#EEEEEE] hover:text-[#121212]'
+          ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10 hover:text-[#F1F4F0]'
+          : 'bg-[#EEF1EC] text-[#57605A] hover:bg-[#E9ECE7] hover:text-[#141816]'
     }`
   }
 
@@ -226,18 +226,18 @@ export default function BouldersPage({
       {/* ── Header ── */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {t.boulders}
           </h1>
           <div className="flex items-center gap-3 mt-1">
             {isOrganizer ? (
-              <span className={`text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#5C5E62]'}`}>
-                <span className="font-medium text-[#7F8BAD]">{totalBoulders}</span> active boulders
+              <span className={`text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#57605A]'}`}>
+                <span className="font-medium text-brand-ink">{totalBoulders}</span> active boulders
               </span>
             ) : (
               <>
-                <span className={`text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#5C5E62]'}`}>
-                  <span className="font-medium text-[#7F8BAD]">{toppedCount}</span>/{totalBoulders} topped
+                <span className={`text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#57605A]'}`}>
+                  <span className="font-medium text-brand-ink">{toppedCount}</span>/{totalBoulders} topped
                 </span>
                 {flashCount > 0 && (
                   <span className="text-sm font-medium text-amber-500">⚡ {flashCount} flash{flashCount !== 1 ? 'es' : ''}</span>
@@ -252,7 +252,7 @@ export default function BouldersPage({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-            className="flex items-center gap-2 px-4 py-2 bg-[#7F8BAD] text-white rounded text-sm font-medium hover:bg-[#6D799B] transition-colors duration-[330ms]"
+            className="flex items-center gap-2 px-4 py-2 bg-brand text-on-brand rounded text-sm font-medium hover:bg-brand-hover transition-colors duration-[330ms]"
           >
             <Plus size={15} />
             {t.addBoulder}
@@ -262,28 +262,28 @@ export default function BouldersPage({
 
       {/* ── Self-score summary banner (competitors only) ── */}
       {!isOrganizer && (
-        <div className={`flex items-center justify-between gap-4 px-5 py-4 rounded border mb-6 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+        <div className={`flex items-center justify-between gap-4 px-5 py-4 rounded border mb-6 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
           <div className="flex items-center gap-6">
             <div>
-              <p className={`text-xs font-medium mb-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>My Score</p>
-              <p className="text-2xl font-medium text-[#7F8BAD] leading-none">
+              <p className={`text-xs font-medium mb-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>My Score</p>
+              <p className="text-2xl font-medium text-brand-ink leading-none">
                 {myTotalScore}
-                <span className={`text-xs ml-1 font-normal ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>pts</span>
+                <span className={`text-xs ml-1 font-normal ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>pts</span>
               </p>
             </div>
-            <div className={`w-px h-8 ${dk ? 'bg-white/10' : 'bg-[#EEEEEE]'}`} />
+            <div className={`w-px h-8 ${dk ? 'bg-white/10' : 'bg-[#E9ECE7]'}`} />
             <div>
-              <p className={`text-xs font-medium mb-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>Tops</p>
-              <p className={`text-2xl font-medium leading-none ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+              <p className={`text-xs font-medium mb-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>Tops</p>
+              <p className={`text-2xl font-medium leading-none ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                 {toppedCount}
-                <span className={`text-sm font-normal ml-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>/{totalBoulders}</span>
+                <span className={`text-sm font-normal ml-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>/{totalBoulders}</span>
               </p>
             </div>
             {flashCount > 0 && (
               <>
-                <div className={`w-px h-8 ${dk ? 'bg-white/10' : 'bg-[#EEEEEE]'}`} />
+                <div className={`w-px h-8 ${dk ? 'bg-white/10' : 'bg-[#E9ECE7]'}`} />
                 <div>
-                  <p className={`text-xs font-medium mb-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>Flashes</p>
+                  <p className={`text-xs font-medium mb-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>Flashes</p>
                   <p className="text-2xl font-medium text-amber-500 leading-none">⚡{flashCount}</p>
                 </div>
               </>
@@ -304,19 +304,19 @@ export default function BouldersPage({
       )}
 
       {/* ── Search ── */}
-      <div className={`flex items-center gap-3 px-4 py-3 rounded border mb-4 ${dk ? 'bg-white/5 border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-        <SlidersHorizontal size={15} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
+      <div className={`flex items-center gap-3 px-4 py-3 rounded border mb-4 ${dk ? 'bg-white/5 border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
+        <SlidersHorizontal size={15} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
         <input
           type="text"
           placeholder={t.search}
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="flex-1 bg-transparent outline-none text-sm placeholder:text-[#8E8E8E]"
+          className="flex-1 bg-transparent outline-none text-sm placeholder:text-[#78827C]"
         />
         {search && (
           <button
             onClick={() => setSearch('')}
-            className={`text-xs font-medium ${dk ? 'text-[#5C5E62] hover:text-[#EEEEEE]' : 'text-[#8E8E8E] hover:text-[#5C5E62]'}`}
+            className={`text-xs font-medium ${dk ? 'text-[#8F9A93] hover:text-[#F1F4F0]' : 'text-[#6B746E] hover:text-[#57605A]'}`}
           >
             Clear
           </button>
@@ -334,10 +334,10 @@ export default function BouldersPage({
                 {f === 'all' ? t.all : f === 'completed' ? t.completed : t.incomplete}
               </motion.button>
             ))}
-            <div className={`w-px h-4 mx-1 ${dk ? 'bg-white/10' : 'bg-[#EEEEEE]'}`} />
+            <div className={`w-px h-4 mx-1 ${dk ? 'bg-white/10' : 'bg-[#E9ECE7]'}`} />
           </>
         )}
-        <span className={`text-xs font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.sortBy}:</span>
+        <span className={`text-xs font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.sortBy}:</span>
         {(['number', 'difficulty'] as SortKey[]).map(s => (
           <motion.button key={s} onClick={() => setSortBy(s)} className={pillCls(sortBy === s)}
             whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.94 }}
@@ -347,8 +347,8 @@ export default function BouldersPage({
         ))}
         {!isOrganizer && (
           <>
-            <div className={`w-px h-4 mx-1 ${dk ? 'bg-white/10' : 'bg-[#EEEEEE]'}`} />
-            <span className={`text-xs font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.groupBy}:</span>
+            <div className={`w-px h-4 mx-1 ${dk ? 'bg-white/10' : 'bg-[#E9ECE7]'}`} />
+            <span className={`text-xs font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.groupBy}:</span>
             {(['none', 'color', 'difficulty'] as GroupBy[]).map(g => (
               <motion.button key={g} onClick={() => { setGroupBy(g); setOpenGroups({}) }} className={pillCls(groupBy === g)}
                 whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.94 }}
@@ -362,7 +362,7 @@ export default function BouldersPage({
 
       {/* ── Grid / Grouped view ── */}
       {visibleBoulders.length === 0 ? (
-        <div className={`text-center py-20 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <div className={`text-center py-20 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           <Mountain size={40} className="mx-auto mb-4 opacity-40" />
           <p className="font-medium text-sm mb-2">
             {isOrganizer ? 'No boulders yet' : 'No boulders found'}
@@ -370,7 +370,7 @@ export default function BouldersPage({
           {isOrganizer && (
             <button
               onClick={() => setModalBoulder('new')}
-              className="mt-4 px-6 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+              className="mt-4 px-6 py-3 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms]"
             >
               Add your first boulder
             </button>
@@ -410,12 +410,12 @@ export default function BouldersPage({
             return (
               <div
                 key={group.key}
-                className={`rounded border overflow-hidden ${dk ? 'border-white/[0.08]' : 'border-[#EEEEEE]'}`}
+                className={`rounded border overflow-hidden ${dk ? 'border-white/[0.08]' : 'border-[#E2E6E0]'}`}
               >
                 {/* Group header */}
                 <button
                   onClick={() => toggleGroup(group.key)}
-                  className={`w-full flex items-center justify-between px-4 py-3 transition-colors duration-[330ms] ${dk ? 'bg-white/[0.03] hover:bg-white/[0.05]' : 'bg-[#F4F4F4] hover:bg-[#ECECEC]'}`}
+                  className={`w-full flex items-center justify-between px-4 py-3 transition-colors duration-[330ms] ${dk ? 'bg-white/[0.03] hover:bg-white/[0.05]' : 'bg-[#EEF1EC] hover:bg-[#ECECEC]'}`}
                 >
                   <div className="flex items-center gap-2.5">
                     {groupBy === 'color' && group.color && (
@@ -424,10 +424,10 @@ export default function BouldersPage({
                         style={{ background: group.color }}
                       />
                     )}
-                    <span className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+                    <span className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                       {group.label}
                     </span>
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${dk ? 'bg-white/[0.06] text-[#5C5E62]' : 'bg-white text-[#8E8E8E]'}`}>
+                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${dk ? 'bg-white/[0.06] text-[#8F9A93]' : 'bg-white text-[#6B746E]'}`}>
                       {group.boulders.length}
                     </span>
                   </div>
@@ -436,7 +436,7 @@ export default function BouldersPage({
                     transition={{ type: 'spring', stiffness: 380, damping: 28, mass: 0.7 }}
                     className="flex-shrink-0"
                   >
-                    <ChevronDown size={15} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
+                    <ChevronDown size={15} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
                   </motion.span>
                 </button>
 
@@ -451,7 +451,7 @@ export default function BouldersPage({
                       transition={{ duration: 0.32, ease: [0.25, 0.46, 0.45, 0.94] }}
                       style={{ overflow: 'hidden' }}
                     >
-                      <div className={`p-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 ${dk ? 'bg-[#121212]' : 'bg-white'}`}>
+                      <div className={`p-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 ${dk ? 'bg-[#121614]' : 'bg-white'}`}>
                         {group.boulders.map(boulder => (
                           <BoulderCard
                             key={boulder.id}

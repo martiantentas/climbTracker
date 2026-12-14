@@ -52,7 +52,10 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
   // Find anchor element position on every step change
   useEffect(() => {
     function measure() {
-      const el = document.querySelector<HTMLElement>(`[data-walkthrough="${current.targetId}"]`)
+      // Several elements can carry the same target (sidebar on desktop, navbar on
+      // mobile): use the first one that is actually rendered.
+      const el = Array.from(document.querySelectorAll<HTMLElement>(`[data-walkthrough="${current.targetId}"]`))
+        .find(e => e.getClientRects().length > 0) ?? null
       if (!el) { setAnchor(null); return }
       const r = el.getBoundingClientRect()
       setAnchor({ top: r.top, left: r.left, width: r.width, height: r.height })
@@ -65,11 +68,12 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
   function dismiss() { markWalkthroughSeen(variant); onDismiss() }
   function next()    { if (isLast) { dismiss() } else { setStep(s => s + 1) } }
 
-  const accent = '#7F8BAD'
-  const bg     = isDark ? '#1A1D24' : '#FFFFFF'
-  const border = isDark ? 'rgba(255,255,255,0.10)' : '#EEEEEE'
-  const titleC = isDark ? '#EEEEEE' : '#121212'
-  const descC  = isDark ? '#8E8E8E' : '#666666'
+  const accent = isDark ? '#B6E3A3' : '#2F6B3A'
+  const onAccent = isDark ? '#141816' : '#FFFFFF'
+  const bg     = isDark ? '#1D2320' : '#FFFFFF'
+  const border = isDark ? 'rgba(255,255,255,0.10)' : '#E2E6E0'
+  const titleC = isDark ? '#F1F4F0' : '#121614'
+  const descC  = isDark ? '#A9B3AD' : '#57605A'
   const F      = { fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" }
 
   // Tooltip position: below the anchor, centered horizontally, clamped to viewport
@@ -118,7 +122,7 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
             width:        anchor.width  + 8,
             height:       anchor.height + 8,
             borderRadius: 10,
-            boxShadow:    `0 0 0 2px ${accent}, 0 0 0 5px rgba(127,139,173,0.25)`,
+            boxShadow:    `0 0 0 2px ${accent}, 0 0 0 5px rgba(47,107,58,0.25)`,
             zIndex:       9001,
             pointerEvents: 'none',
             animation:    'ascendr-pulse 2s ease-in-out infinite',
@@ -168,7 +172,7 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{
               width: 32, height: 32, borderRadius: 9,
-              background: isDark ? 'rgba(127,139,173,0.15)' : 'rgba(127,139,173,0.10)',
+              background: isDark ? 'rgba(47,107,58,0.15)' : 'rgba(47,107,58,0.10)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}>
               <current.Icon size={16} color={accent} />
@@ -200,7 +204,7 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
                 width:  i === step ? 16 : 5,
                 height: 5,
                 borderRadius: 3,
-                background: i === step ? accent : (isDark ? 'rgba(255,255,255,0.15)' : '#DDDDDD'),
+                background: i === step ? accent : (isDark ? 'rgba(255,255,255,0.15)' : '#CDD4CB'),
                 transition: 'width 200ms ease',
               }} />
             ))}
@@ -216,7 +220,7 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
             </button>
             <button
               onClick={next}
-              style={{ ...F, background: accent, border: `1px solid ${accent}`, color: '#fff', fontSize: 12, fontWeight: 600, padding: '7px 18px', borderRadius: 7, cursor: 'pointer' }}
+              style={{ ...F, background: accent, border: `1px solid ${accent}`, color: onAccent, fontSize: 12, fontWeight: 600, padding: '7px 18px', borderRadius: 7, cursor: 'pointer' }}
             >
               {isLast ? t.walkthroughDone : t.walkthroughNext}
             </button>
@@ -227,8 +231,8 @@ export default function WalkthroughModal({ variant, theme, lang, onDismiss }: Wa
       {/* Pulse keyframe */}
       <style>{`
         @keyframes ascendr-pulse {
-          0%, 100% { box-shadow: 0 0 0 2px ${accent}, 0 0 0 5px rgba(127,139,173,0.25); }
-          50%       { box-shadow: 0 0 0 2px ${accent}, 0 0 0 8px rgba(127,139,173,0.10); }
+          0%, 100% { box-shadow: 0 0 0 2px ${accent}, 0 0 0 5px rgba(47,107,58,0.25); }
+          50%       { box-shadow: 0 0 0 2px ${accent}, 0 0 0 8px rgba(47,107,58,0.10); }
         }
       `}</style>
     </>

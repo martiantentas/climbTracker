@@ -19,13 +19,13 @@ export default function Toast({ message, visible, theme, variant = 'success' }: 
         ${isErr
           ? 'bg-red-950/90 border-red-700/40 text-red-200'
           : theme === 'dark'
-            ? 'bg-[#121212]/90 border-white/10 text-[#EEEEEE]'
-            : 'bg-white border-[#EEEEEE] text-[#121212]'
+            ? 'bg-[#121614]/90 border-white/10 text-[#F1F4F0]'
+            : 'bg-white border-[#E2E6E0] text-[#141816]'
         }
       `}>
         {isErr
           ? <AlertCircle  size={16} className="text-red-400 flex-shrink-0" />
-          : <CheckCircle2 size={16} className="text-[#7F8BAD] flex-shrink-0" />
+          : <CheckCircle2 size={16} className="text-brand-ink flex-shrink-0" />
         }
         <span className="text-sm font-medium whitespace-nowrap">{message}</span>
       </div>

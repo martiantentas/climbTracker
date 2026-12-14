@@ -31,11 +31,11 @@ export default function PaginationBar({
 
   const btnBase = `flex items-center justify-center w-8 h-8 rounded text-xs font-medium transition-colors duration-[330ms] border`
 
-  const btnActive   = 'bg-[#7F8BAD] text-white border-[#7F8BAD]'
+  const btnActive   = 'bg-brand text-on-brand border-brand-ink'
   const btnInactive = dk
-    ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10 hover:text-[#D0D1D2]'
-    : 'bg-white text-[#5C5E62] border-[#EEEEEE] hover:bg-[#F4F4F4]'
-  const btnDisabled = 'bg-transparent text-[#5C5E62]/30 border-transparent cursor-not-allowed'
+    ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10 hover:text-[#D3DAD5]'
+    : 'bg-white text-[#57605A] border-[#E2E6E0] hover:bg-[#EEF1EC]'
+  const btnDisabled = 'bg-transparent text-[#57605A]/30 border-transparent cursor-not-allowed'
 
   function getPageNumbers(): (number | '...')[] {
     if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -62,11 +62,11 @@ export default function PaginationBar({
   return (
     <div className={`
       flex items-center justify-between flex-wrap gap-3 px-4 py-3 rounded border mt-4
-      ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-white border-[#EEEEEE]'}
+      ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-white border-[#E2E6E0]'}
     `}>
 
-      <p className={`text-[11px] font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
-        Showing <span className={dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}>{start}–{end}</span> of <span className={dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}>{totalItems}</span>
+      <p className={`text-[11px] font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
+        Showing <span className={dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}>{start}–{end}</span> of <span className={dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}>{totalItems}</span>
       </p>
 
       <div className="flex items-center gap-1">
@@ -80,7 +80,7 @@ export default function PaginationBar({
 
         {getPageNumbers().map((p, i) =>
           p === '...' ? (
-            <span key={`ellipsis-${i}`} className={`w-8 text-center text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <span key={`ellipsis-${i}`} className={`w-8 text-center text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               …
             </span>
           ) : (
@@ -104,7 +104,7 @@ export default function PaginationBar({
       </div>
 
       <div className="flex items-center gap-2">
-        <span className={`text-[11px] font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <span className={`text-[11px] font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           Rows:
         </span>
         <div className="flex items-center gap-1">
@@ -134,18 +134,18 @@ export default function PaginationBar({
                 className={`
                   w-14 px-2 py-1 rounded border text-[10px] font-medium outline-none
                   ${dk
-                    ? 'bg-white/5 border-white/20 text-[#EEEEEE]'
-                    : 'bg-[#F4F4F4] border-[#D0D1D2] text-[#121212]'
+                    ? 'bg-white/5 border-white/20 text-[#F1F4F0]'
+                    : 'bg-[#EEF1EC] border-[#CDD4CB] text-[#141816]'
                   }
                 `}
               />
-              <button type="submit" className="px-2 py-1 rounded text-[10px] font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms]">
+              <button type="submit" className="px-2 py-1 rounded text-[10px] font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms]">
                 OK
               </button>
               <button
                 type="button"
                 onClick={() => setShowCustom(false)}
-                className={`px-2 py-1 rounded text-[10px] font-medium ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+                className={`px-2 py-1 rounded text-[10px] font-medium ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
               >
                 ✕
               </button>

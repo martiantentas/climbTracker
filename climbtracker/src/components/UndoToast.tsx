@@ -81,8 +81,8 @@ export default function UndoToast({ message, theme, onUndo, onCommit, onDismiss 
         sm:left-auto sm:right-4 sm:mx-0 sm:w-full
         rounded-2xl border shadow-lg overflow-hidden select-none
         ${dk
-          ? 'bg-[#1C1F24] border-white/15 text-[#EEEEEE]'
-          : 'bg-white border-[#EEEEEE] text-[#121212]'
+          ? 'bg-[#1D2320] border-white/15 text-[#F1F4F0]'
+          : 'bg-white border-[#E2E6E0] text-[#141816]'
         }
       `}
       initial={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -91,7 +91,7 @@ export default function UndoToast({ message, theme, onUndo, onCommit, onDismiss 
       transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.85 }}
     >
       <div className="flex items-center gap-3 p-4">
-        <CheckCircle2 size={16} className={`shrink-0 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`} aria-hidden="true" />
+        <CheckCircle2 size={16} className={`shrink-0 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`} aria-hidden="true" />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-sm font-medium">{message}</p>
@@ -99,7 +99,7 @@ export default function UndoToast({ message, theme, onUndo, onCommit, onDismiss 
 
         <button
           onClick={handleUndo}
-          className={`shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-colors duration-[330ms] ${dk ? 'border-white/15 text-[#EEEEEE] hover:bg-white/5' : 'border-[#D0D1D2] text-[#121212] hover:bg-[#F4F4F4]'}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-colors duration-[330ms] ${dk ? 'border-white/15 text-[#F1F4F0] hover:bg-white/5' : 'border-[#CDD4CB] text-[#141816] hover:bg-[#EEF1EC]'}`}
         >
           <Undo2 size={12} /> Undo
         </button>
@@ -107,15 +107,15 @@ export default function UndoToast({ message, theme, onUndo, onCommit, onDismiss 
         <button
           onClick={handleDismiss}
           aria-label="Close toast"
-          className={`relative shrink-0 p-1.5 rounded-lg transition-colors duration-[330ms] after:absolute after:-inset-2 after:content-[''] ${dk ? 'text-[#5C5E62] hover:text-[#EEEEEE] hover:bg-white/5' : 'text-[#8E8E8E] hover:text-[#121212] hover:bg-[#F4F4F4]'}`}
+          className={`relative shrink-0 p-1.5 rounded-lg transition-colors duration-[330ms] after:absolute after:-inset-2 after:content-[''] ${dk ? 'text-[#8F9A93] hover:text-[#F1F4F0] hover:bg-white/5' : 'text-[#6B746E] hover:text-[#141816] hover:bg-[#EEF1EC]'}`}
         >
           <X size={14} />
         </button>
       </div>
 
-      <div className={`h-0.5 ${dk ? 'bg-white/5' : 'bg-[#EEEEEE]'}`}>
+      <div className={`h-0.5 ${dk ? 'bg-white/5' : 'bg-[#E9ECE7]'}`}>
         <div
-          className={`h-full transition-none ${dk ? 'bg-[#D0D1D2]' : 'bg-[#393C41]'}`}
+          className={`h-full transition-none ${dk ? 'bg-[#303833]' : 'bg-[#303833]'}`}
           style={{ width: `${progress}%` }}
         />
       </div>

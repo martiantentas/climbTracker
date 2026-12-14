@@ -8,13 +8,13 @@ import { translations } from '../translations'
 // ─── SHARED STYLES ────────────────────────────────────────────────────────────
 
 const C = {
-  bg:     '#121212',
-  bgAlt:  '#13161B',
+  bg:     '#121614',
+  bgAlt:  '#181D1A',
   border: 'rgba(255,255,255,0.08)',
-  accent: '#7F8BAD',
-  txt:    '#EEEEEE',
-  txtMid: '#8E8E8E',
-  txtLow: '#5C5E62',
+  accent: '#B6E3A3',
+  txt:    '#F1F4F0',
+  txtMid: '#A9B3AD',
+  txtLow: '#8F9A93',
   font:   "-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
 }
 

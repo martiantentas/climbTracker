@@ -16,7 +16,7 @@ interface LoadingSpinnerProps {
   size?: number
 }
 
-export default function LoadingSpinner({ color = '#7F8BAD', size = 40 }: LoadingSpinnerProps) {
+export default function LoadingSpinner({ color = 'var(--ct-accent-ink)', size = 40 }: LoadingSpinnerProps) {
   return (
     <svg
       width={size}

@@ -85,7 +85,7 @@ export default function CookieBanner() {
       >
         <div style={{
           ...F,
-          background:   '#1A1D24',
+          background:   '#1D2320',
           border:       '1px solid rgba(255,255,255,0.10)',
           borderRadius: 14,
           padding:      '24px 28px',
@@ -95,17 +95,17 @@ export default function CookieBanner() {
         }}>
 
           {/* Title */}
-          <p style={{ fontSize: 14, fontWeight: 700, color: '#EEEEEE', margin: 0, letterSpacing: '-0.01em' }}>
+          <p style={{ fontSize: 14, fontWeight: 700, color: '#F1F4F0', margin: 0, letterSpacing: '-0.01em' }}>
             We use cookies
           </p>
 
           {/* Body */}
-          <p style={{ fontSize: 13, color: '#8E8E8E', lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontSize: 13, color: '#A9B3AD', lineHeight: 1.7, margin: 0 }}>
             Ascendr uses first- and third-party cookies to keep the site working correctly and to understand how you navigate — so we can improve what matters.
             {' '}We take your privacy seriously: we only use an encrypted unique identifier with your explicit consent.{' '}
             <button
               onClick={() => navigate('/en/privacy')}
-              style={{ ...F, background: 'none', border: 'none', color: '#7F8BAD', fontSize: 13, cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
+              style={{ ...F, background: 'none', border: 'none', color: '#B6E3A3', fontSize: 13, cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
             >
               Privacy policy
             </button>
@@ -118,7 +118,7 @@ export default function CookieBanner() {
               style={{
                 ...F,
                 background: 'transparent', border: '1px solid rgba(255,255,255,0.15)',
-                color: '#8E8E8E', fontSize: 13, fontWeight: 600,
+                color: '#A9B3AD', fontSize: 13, fontWeight: 600,
                 padding: '9px 22px', borderRadius: 7, cursor: 'pointer',
                 letterSpacing: '-0.01em',
               }}
@@ -129,8 +129,8 @@ export default function CookieBanner() {
               onClick={() => choose('accepted')}
               style={{
                 ...F,
-                background: '#7F8BAD', border: '1px solid #7F8BAD',
-                color: '#fff', fontSize: 13, fontWeight: 600,
+                background: '#B6E3A3', border: '1px solid #B6E3A3',
+                color: '#141816', fontSize: 13, fontWeight: 600,
                 padding: '9px 22px', borderRadius: 7, cursor: 'pointer',
                 letterSpacing: '-0.01em',
               }}

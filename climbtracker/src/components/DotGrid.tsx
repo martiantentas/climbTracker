@@ -6,7 +6,7 @@ interface DotGridProps {
   radius?:  number
 }
 
-export default function DotGrid({ color = '#7F8BAD', spacing = 26, radius = 120 }: DotGridProps) {
+export default function DotGrid({ color = '#B6E3A3', spacing = 26, radius = 120 }: DotGridProps) {
   const ref   = useRef<HTMLCanvasElement>(null)
   const mouse = useRef({ x: -9999, y: -9999 })
 

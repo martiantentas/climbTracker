@@ -29,17 +29,17 @@ function SectionCard({ title, children, theme, defaultOpen = true }: {
   const [open, setOpen] = useState(defaultOpen)
   const dk = theme === 'dark'
   return (
-    <div className={`rounded border overflow-hidden mb-4 ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
+    <div className={`rounded border overflow-hidden mb-4 ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
       <motion.button
         onClick={() => setOpen(o => !o)}
-        className={`w-full flex items-center justify-between px-6 py-4 text-left transition-colors duration-[330ms] ${dk ? 'bg-white/[0.03] hover:bg-white/[0.05]' : 'bg-[#F4F4F4] hover:bg-[#EEEEEE]'}`}
+        className={`w-full flex items-center justify-between px-6 py-4 text-left transition-colors duration-[330ms] ${dk ? 'bg-white/[0.03] hover:bg-white/[0.05]' : 'bg-[#EEF1EC] hover:bg-[#E9ECE7]'}`}
         whileTap={{ scale: 0.99 }}
         transition={{ type: 'spring', stiffness: 400, damping: 28 }}
       >
-        <span className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{title}</span>
+        <span className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{title}</span>
         {open
-          ? <ChevronUp size={15} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-          : <ChevronDown size={15} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
+          ? <ChevronUp size={15} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+          : <ChevronDown size={15} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
         }
       </motion.button>
       <AnimatePresence>
@@ -66,8 +66,8 @@ function ToggleRow({ label, desc, value, theme, onChange }: {
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <div className="flex-1">
-        <p className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{label}</p>
-        <p className={`text-xs mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{desc}</p>
+        <p className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{label}</p>
+        <p className={`text-xs mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{desc}</p>
       </div>
       <Toggle checked={value} onChange={() => onChange(!value)} theme={theme} />
     </div>
@@ -79,12 +79,12 @@ function InputField({ label, value, type = 'text', theme, onChange, hint, min, m
   onChange: (v: string) => void; hint?: string; min?: number; max?: number
 }) {
   const dk  = theme === 'dark'
-  const cls = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] focus:border-[#7F8BAD]/50' : 'bg-white border-[#EEEEEE] text-[#121212] focus:border-[#7F8BAD]'}`
+  const cls = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#F1F4F0] focus:border-brand-ink/50' : 'bg-white border-[#E2E6E0] text-[#141816] focus:border-brand-ink'}`
   return (
     <div className="mb-4">
-      <label className={`block text-xs font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{label}</label>
+      <label className={`block text-xs font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{label}</label>
       <input type={type} value={value} min={min} max={max} onChange={e => onChange(e.target.value)} className={cls} />
-      {hint && <p className={`text-xs mt-1.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{hint}</p>}
+      {hint && <p className={`text-xs mt-1.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{hint}</p>}
     </div>
   )
 }
@@ -175,38 +175,38 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
     setPromoCode('')
   }
 
-  const inputCls    = `px-3 py-2 rounded border outline-none text-sm transition-colors duration-[330ms] w-24 ${dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] focus:border-[#7F8BAD]/50' : 'bg-white border-[#EEEEEE] text-[#121212] focus:border-[#7F8BAD]'}`
-  const inputFullCls = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] focus:border-[#7F8BAD]/50 placeholder:text-[#5C5E62]' : 'bg-white border-[#EEEEEE] text-[#121212] focus:border-[#7F8BAD] placeholder:text-[#8E8E8E]'}`
+  const inputCls    = `px-3 py-2 rounded border outline-none text-sm transition-colors duration-[330ms] w-24 ${dk ? 'bg-white/5 border-white/10 text-[#F1F4F0] focus:border-brand-ink/50' : 'bg-white border-[#E2E6E0] text-[#141816] focus:border-brand-ink'}`
+  const inputFullCls = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#F1F4F0] focus:border-brand-ink/50 placeholder:text-[#8F9A93]' : 'bg-white border-[#E2E6E0] text-[#141816] focus:border-brand-ink placeholder:text-[#6B746E]'}`
 
   return (
     <SectionCard title={t.billingSection} theme={theme} defaultOpen={false}>
 
       {/* Current usage */}
       <div className="flex items-center gap-3 mb-5">
-        <div className={`flex items-center gap-2.5 px-4 py-3 rounded border flex-1 ${dk ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-          <Users size={14} className="text-[#7F8BAD] flex-shrink-0" />
+        <div className={`flex items-center gap-2.5 px-4 py-3 rounded border flex-1 ${dk ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+          <Users size={14} className="text-brand-ink flex-shrink-0" />
           <div>
-            <p className={`text-[10px] font-medium mb-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.registered2}</p>
-            <p className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+            <p className={`text-[10px] font-medium mb-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.registered2}</p>
+            <p className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
               {competitorCount}
-              <span className={`font-normal text-xs ml-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>/ {totalCapacity}</span>
+              <span className={`font-normal text-xs ml-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>/ {totalCapacity}</span>
             </p>
           </div>
         </div>
-        <div className={`flex items-center gap-2.5 px-4 py-3 rounded border flex-1 ${dk ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-          <Package size={14} className="text-[#7F8BAD] flex-shrink-0" />
+        <div className={`flex items-center gap-2.5 px-4 py-3 rounded border flex-1 ${dk ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+          <Package size={14} className="text-brand-ink flex-shrink-0" />
           <div>
-            <p className={`text-[10px] font-medium mb-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.remaining}</p>
-            <p className={`text-sm font-medium ${isFull ? 'text-red-400' : dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+            <p className={`text-[10px] font-medium mb-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.remaining}</p>
+            <p className={`text-sm font-medium ${isFull ? 'text-red-400' : dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
               {isFull ? t.full : remaining}
             </p>
           </div>
         </div>
-        <div className={`flex items-center gap-2.5 px-4 py-3 rounded border flex-1 ${dk ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-          <Package size={14} className="text-[#7F8BAD] flex-shrink-0" />
+        <div className={`flex items-center gap-2.5 px-4 py-3 rounded border flex-1 ${dk ? 'bg-white/[0.03] border-white/[0.07]' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+          <Package size={14} className="text-brand-ink flex-shrink-0" />
           <div>
-            <p className={`text-[10px] font-medium mb-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.limit}</p>
-            <p className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{totalCapacity}</p>
+            <p className={`text-[10px] font-medium mb-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.limit}</p>
+            <p className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{totalCapacity}</p>
           </div>
         </div>
       </div>
@@ -217,24 +217,24 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
         </div>
       )}
 
-      <p className={`text-xs mb-4 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+      <p className={`text-xs mb-4 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
         {t.bundlesNote}
       </p>
 
       {/* Fixed bundles */}
       <div className="flex flex-col gap-2.5 mb-4">
         {BUNDLES.map(b => (
-          <div key={b.id} className={`flex items-center justify-between px-4 py-3.5 rounded border ${dk ? 'bg-white/[0.02] border-white/[0.06]' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
+          <div key={b.id} className={`flex items-center justify-between px-4 py-3.5 rounded border ${dk ? 'bg-white/[0.02] border-white/[0.06]' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
             <div>
-              <p className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{b.label}</p>
-              <p className={`text-[11px] mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{b.label}</p>
+              <p className={`text-[11px] mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 €{b.price.toFixed(2)} · one-time · €{(b.price / b.users).toFixed(3)}/slot
               </p>
             </div>
             <motion.button
               onClick={() => handleBuyBundle(b.users, b.id)}
               disabled={buyLoading === b.id}
-              className="px-4 py-2 rounded text-xs font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed min-w-[80px] text-center"
+              className="px-4 py-2 rounded text-xs font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed min-w-[80px] text-center"
               whileHover={buyLoading ? {} : { scale: 1.04 }} whileTap={buyLoading ? {} : { scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 420, damping: 26 }}
             >
@@ -244,20 +244,20 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
         ))}
 
         {/* Custom bundle >500 — dynamic pricing */}
-        <div className={`px-4 py-4 rounded border ${dk ? 'bg-white/[0.02] border-white/[0.06]' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
+        <div className={`px-4 py-4 rounded border ${dk ? 'bg-white/[0.02] border-white/[0.06]' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
           <div className="flex items-start justify-between gap-4 mb-3">
             <div>
-              <p className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.customBundle}</p>
-              <p className={`text-[11px] mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.customBundle}</p>
+              <p className={`text-[11px] mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 €{CUSTOM_RATE.toFixed(3)}/participant · minimum {CUSTOM_MIN}
               </p>
             </div>
             {/* Live price badge */}
             <div className={`flex-shrink-0 text-right`}>
-              <p className={`text-lg font-medium font-mono leading-none ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+              <p className={`text-lg font-medium font-mono leading-none ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                 €{(customQty * CUSTOM_RATE).toFixed(2)}
               </p>
-              <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>total</p>
+              <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>total</p>
             </div>
           </div>
 
@@ -270,7 +270,7 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
               step={50}
               value={customQty}
               onChange={e => setCustomQty(Number(e.target.value))}
-              className="flex-1 accent-[#7F8BAD]"
+              className="flex-1 accent-brand-ink"
             />
             <input
               type="number"
@@ -284,7 +284,7 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
           <motion.button
             onClick={() => handleBuyBundle(customQty, 'custom')}
             disabled={buyLoading === 'custom'}
-            className="w-full py-2.5 rounded text-xs font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full py-2.5 rounded text-xs font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
             whileHover={buyLoading ? {} : { scale: 1.01 }} whileTap={buyLoading ? {} : { scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 420, damping: 26 }}
           >
@@ -300,16 +300,16 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
       )}
 
       {/* Divider */}
-      <div className={`h-px mb-6 ${dk ? 'bg-white/[0.06]' : 'bg-[#EEEEEE]'}`} />
+      <div className={`h-px mb-6 ${dk ? 'bg-white/[0.06]' : 'bg-[#E9ECE7]'}`} />
 
       {/* Promo code */}
       <div>
-        <p className={`text-xs font-medium mb-3 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.promoCode}</p>
-        <p className={`text-xs mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-xs font-medium mb-3 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.promoCode}</p>
+        <p className={`text-xs mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {t.promoDesc(PROMO_GRANT)}
         </p>
         {promoApplied ? (
-          <div className={`px-4 py-3 rounded border text-xs font-medium text-green-400 bg-green-400/10 border-green-400/20 flex items-center gap-2`}>
+          <div className={`px-4 py-3 rounded border text-xs font-medium text-brand-ink bg-brand-ink/10 border-brand-ink/20 flex items-center gap-2`}>
             <Check size={13} strokeWidth={3} /> {t.promoApplied(PROMO_GRANT)}
           </div>
         ) : (
@@ -324,7 +324,7 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
               <motion.button
                 onClick={applyPromo}
                 disabled={!promoCode.trim()}
-                className="px-4 py-2.5 rounded text-xs font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms] flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-4 py-2.5 rounded text-xs font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms] flex-shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                 whileHover={promoCode.trim() ? { scale: 1.04 } : {}}
                 whileTap={promoCode.trim() ? { scale: 0.94 } : {}}
                 transition={{ type: 'spring', stiffness: 420, damping: 26 }}
@@ -334,7 +334,7 @@ function BillingSection({ competition, competitorCount, theme, lang, onUpdate }:
             </div>
             {promoError && <p className="text-[11px] text-red-400 mb-3">{promoError}</p>}
             {promoValid && (
-              <div className={`px-4 py-3 rounded border text-xs bg-green-400/10 border-green-400/20 text-green-400 mb-3 flex items-center justify-between`}>
+              <div className={`px-4 py-3 rounded border text-xs bg-brand-ink/10 border-brand-ink/20 text-brand-ink mb-3 flex items-center justify-between`}>
                 <span className="flex items-center gap-2"><Check size={13} strokeWidth={3} /> {t.promoValid(PROMO_GRANT)}</span>
                 <button onClick={redeemPromo} className="font-medium underline hover:no-underline transition-all">
                   {t.redeem}
@@ -362,9 +362,9 @@ function BrandingSection({ competition, theme, lang, onUpdate }: {
   const isPremium = comp.tier === 'premium'
 
   const branding = comp.branding ?? {}
-  const accent   = branding.accentColor ?? '#7F8BAD'
+  const accent   = branding.accentColor ?? '#B6E3A3'
   const lightBg  = branding.lightBg     ?? '#FFFFFF'
-  const darkBg   = branding.darkBg      ?? '#121212'
+  const darkBg   = branding.darkBg      ?? '#121614'
   const logoUrl  = branding.logoDataUrl  ?? ''
 
   const fileRef = useRef<HTMLInputElement>(null)
@@ -394,12 +394,12 @@ function BrandingSection({ competition, theme, lang, onUpdate }: {
     return (
       <div className="flex items-center justify-between py-3">
         <div>
-          <p className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{label}</p>
-          <p className={`text-xs mt-0.5 font-mono ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{value}</p>
+          <p className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{label}</p>
+          <p className={`text-xs mt-0.5 font-mono ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{value}</p>
         </div>
         <label
           htmlFor={inputId}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10' : 'bg-[#EEEEEE] text-[#5C5E62] hover:bg-[#D0D1D2]'}`}
+          className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10' : 'bg-[#E9ECE7] text-[#57605A] hover:bg-[#CDD4CB]'}`}
         >
           <span
             className="w-4 h-4 rounded-sm border border-black/10 flex-shrink-0 inline-block"
@@ -440,19 +440,19 @@ function BrandingSection({ competition, theme, lang, onUpdate }: {
     return (
       <>
         <SectionCard title={t.brandingSection} theme={theme} defaultOpen={false}>
-          <div className={`flex flex-col items-center text-center py-6 px-4 rounded border border-dashed ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
-            <div className="w-10 h-10 rounded bg-[#7F8BAD]/10 flex items-center justify-center mb-3">
-              <Sparkles size={18} className="text-[#7F8BAD]" />
+          <div className={`flex flex-col items-center text-center py-6 px-4 rounded border border-dashed ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
+            <div className="w-10 h-10 rounded bg-brand-ink/10 flex items-center justify-center mb-3">
+              <Sparkles size={18} className="text-brand-ink" />
             </div>
-            <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.premiumFeature}</p>
-            <p className={`text-xs leading-relaxed mb-4 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.premiumFeature}</p>
+            <p className={`text-xs leading-relaxed mb-4 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.brandingLocked}
             </p>
             {upgradeError && <p className="text-xs text-red-400 mb-3">{upgradeError}</p>}
             <motion.button
               onClick={handleUpgrade}
               disabled={upgradeLoading}
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#7F8BAD] text-white rounded text-sm font-medium hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-5 py-2.5 bg-brand text-on-brand rounded text-sm font-medium hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
               whileHover={upgradeLoading ? {} : { scale: 1.04 }}
               whileTap={upgradeLoading ? {} : { scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 420, damping: 26 }}
@@ -470,35 +470,35 @@ function BrandingSection({ competition, theme, lang, onUpdate }: {
   return (
     <SectionCard title={t.brandingSection} theme={theme} defaultOpen>
       <div className="flex items-center justify-between mb-4">
-        <p className={`text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {t.brandingDesc}
         </p>
         <button
           onClick={resetBranding}
-          className={`flex items-center gap-1.5 text-xs font-medium transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+          className={`flex items-center gap-1.5 text-xs font-medium transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
         >
           <RefreshCw size={12} /> {t.resetDefaults}
         </button>
       </div>
 
       {/* Logo */}
-      <div className={`mb-5 pb-5 border-b ${dk ? 'border-white/[0.06]' : 'border-[#EEEEEE]'}`}>
-        <p className={`text-xs font-medium mb-3 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.logoLabel}</p>
+      <div className={`mb-5 pb-5 border-b ${dk ? 'border-white/[0.06]' : 'border-[#E2E6E0]'}`}>
+        <p className={`text-xs font-medium mb-3 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.logoLabel}</p>
         <div className="flex items-center gap-4">
-          <div className={`w-16 h-16 rounded border flex items-center justify-center flex-shrink-0 overflow-hidden ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
+          <div className={`w-16 h-16 rounded border flex items-center justify-center flex-shrink-0 overflow-hidden ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
             {logoUrl
               ? <img src={logoUrl} alt="Custom logo" className="w-full h-full object-contain p-1" />
-              : <Palette size={20} className={dk ? 'text-[#5C5E62]' : 'text-[#D0D1D2]'} />
+              : <Palette size={20} className={dk ? 'text-[#8F9A93]' : 'text-[#B9C1B5]'} />
             }
           </div>
           <div className="flex-1">
-            <p className={`text-xs mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-xs mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.logoHint}
             </p>
             <div className="flex gap-2">
               <button
                 onClick={() => fileRef.current?.click()}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10 hover:text-[#EEEEEE]' : 'bg-[#F4F4F4] text-[#5C5E62] hover:bg-[#EEEEEE] hover:text-[#121212]'}`}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10 hover:text-[#F1F4F0]' : 'bg-[#EEF1EC] text-[#57605A] hover:bg-[#E9ECE7] hover:text-[#141816]'}`}
               >
                 <Upload size={12} /> {t.upload}
               </button>
@@ -517,8 +517,8 @@ function BrandingSection({ competition, theme, lang, onUpdate }: {
       </div>
 
       {/* Colors */}
-      <p className={`text-xs font-medium mb-2 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.coloursLabel}</p>
-      <div className={`divide-y ${dk ? 'divide-white/[0.06]' : 'divide-[#F4F4F4]'}`}>
+      <p className={`text-xs font-medium mb-2 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.coloursLabel}</p>
+      <div className={`divide-y ${dk ? 'divide-white/[0.06]' : 'divide-[#E2E6E0]'}`}>
         {colorRow(t.accentColour,   accent,  'accentColor')}
         {colorRow(t.lightBgLabel,   lightBg, 'lightBg')}
         {colorRow(t.darkBgLabel,    darkBg,  'darkBg')}
@@ -689,12 +689,12 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
 
   const { scrollYProgress } = useScroll()
 
-  const inputClass   = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] focus:border-[#7F8BAD]/50' : 'bg-white border-[#EEEEEE] text-[#121212] focus:border-[#7F8BAD]'}`
-  const labelCls     = `block text-xs font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`
+  const inputClass   = `w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#F1F4F0] focus:border-brand-ink/50' : 'bg-white border-[#E2E6E0] text-[#141816] focus:border-brand-ink'}`
+  const labelCls     = `block text-xs font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`
 
   const statusColors: Record<CompetitionStatus, string> = {
-    DRAFT:    dk ? 'bg-[#8E8E8E]/10 text-[#8E8E8E] border-[#8E8E8E]/30'    : 'bg-[#8E8E8E]/10 text-[#5C5E62] border-[#8E8E8E]/30',
-    LIVE:     'bg-green-400/10 text-green-500 border-green-400/30',
+    DRAFT:    dk ? 'bg-[#78827C]/10 text-[#A9B3AD] border-[#78827C]/30'    : 'bg-[#78827C]/10 text-[#57605A] border-[#78827C]/30',
+    LIVE:     'bg-brand-ink/10 text-brand-ink border-brand-ink/30',
     FINISHED: 'bg-orange-400/10 text-orange-500 border-orange-400/30',
     ARCHIVED: 'bg-red-400/10 text-red-400 border-red-400/30',
   }
@@ -716,7 +716,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
           right:           0,
           height:          3,
           originX:         0,
-          backgroundColor: '#7F8BAD',
+          backgroundColor: '#B6E3A3',
           zIndex:          999,
           opacity:         0.85,
         }}
@@ -724,12 +724,12 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
 
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.settings}</h1>
-          <p className={`text-sm mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#5C5E62]'}`}>{competition.name}</p>
+          <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.settings}</h1>
+          <p className={`text-sm mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#57605A]'}`}>{competition.name}</p>
         </div>
         <motion.button
           onClick={handleSave}
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+          className="flex items-center gap-2 px-5 py-2.5 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms]"
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         >
@@ -773,7 +773,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               <motion.button
                 key={s}
                 onClick={() => set('status', s)}
-                className={`px-4 py-2 rounded text-xs font-medium border transition-colors duration-[330ms] ${draft.status === s ? statusColors[s] : dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10' : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+                className={`px-4 py-2 rounded text-xs font-medium border transition-colors duration-[330ms] ${draft.status === s ? statusColors[s] : dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10' : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
                 whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26 }}
               >
@@ -785,8 +785,8 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
           {/* Inline publish cards — shown when the competition has no active subscription */}
           {!(competition as any).subscription && (
             <div className="mt-5">
-              <p className={`text-[11px] font-medium mb-1 ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>Go Live</p>
-              <p className={`text-[11px] mb-3 leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-[11px] font-medium mb-1 ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>Go Live</p>
+              <p className={`text-[11px] mb-3 leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 Choose a plan to publish this competition. One-time payment per event.
               </p>
               <div className="flex flex-col gap-2.5">
@@ -795,16 +795,16 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
                   disabled={publishLoading !== null}
                   className={`text-left px-4 py-3.5 rounded border transition-colors duration-[330ms] ${
                     dk ? 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/20'
-                       : 'bg-[#F4F4F4] border-[#EEEEEE] hover:bg-[#EEEEEE]'
+                       : 'bg-[#EEF1EC] border-[#E2E6E0] hover:bg-[#E9ECE7]'
                   } disabled:opacity-40 disabled:cursor-not-allowed`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>Standard</span>
-                    <span className={`text-sm font-medium font-mono ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+                    <span className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>Standard</span>
+                    <span className={`text-sm font-medium font-mono ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                       {publishLoading === 'standard' ? 'Redirecting…' : 'from €129'}
                     </span>
                   </div>
-                  <p className={`text-[11px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                  <p className={`text-[11px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                     300 participants · live leaderboard · analytics · €0.12/extra
                   </p>
                 </button>
@@ -813,19 +813,19 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
                   disabled={publishLoading !== null}
                   className={`text-left px-4 py-3.5 rounded border transition-colors duration-[330ms] ${
                     dk ? 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/20'
-                       : 'bg-[#F4F4F4] border-[#EEEEEE] hover:bg-[#EEEEEE]'
+                       : 'bg-[#EEF1EC] border-[#E2E6E0] hover:bg-[#E9ECE7]'
                   } disabled:opacity-40 disabled:cursor-not-allowed`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-2">
-                      <span className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>Premium</span>
-                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#7F8BAD]/20 text-[#7F8BAD]">White-label</span>
+                      <span className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>Premium</span>
+                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-brand-ink/20 text-brand-ink">White-label</span>
                     </div>
-                    <span className={`text-sm font-medium font-mono ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+                    <span className={`text-sm font-medium font-mono ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                       {publishLoading === 'premium' ? 'Redirecting…' : 'from €209'}
                     </span>
                   </div>
-                  <p className={`text-[11px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                  <p className={`text-[11px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                     500 participants · white-label branding · custom logo & colors · €0.10/extra
                   </p>
                 </button>
@@ -838,12 +838,12 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
         {/* Invite code */}
         <div>
           <label className={labelCls}>{t.inviteCodeLabel}</label>
-          <div className={`flex items-center gap-3 px-4 py-3 rounded border ${dk ? 'bg-white/5 border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-            <Globe size={14} className="text-[#8E8E8E]" />
-            <span className="font-medium text-[#7F8BAD] text-sm tracking-widest">{draft.inviteCode}</span>
+          <div className={`flex items-center gap-3 px-4 py-3 rounded border ${dk ? 'bg-white/5 border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+            <Globe size={14} className="text-[#78827C]" />
+            <span className="font-medium text-brand-ink text-sm tracking-widest">{draft.inviteCode}</span>
             <motion.button
               onClick={() => navigator.clipboard.writeText(draft.inviteCode)}
-              className={`ml-auto text-xs font-medium px-3 py-1.5 rounded transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#8E8E8E] hover:bg-white/10' : 'bg-[#EEEEEE] text-[#5C5E62] hover:bg-[#D0D1D2]'}`}
+              className={`ml-auto text-xs font-medium px-3 py-1.5 rounded transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#A9B3AD] hover:bg-white/10' : 'bg-[#E9ECE7] text-[#57605A] hover:bg-[#CDD4CB]'}`}
               whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.93 }}
               transition={{ type: 'spring', stiffness: 420, damping: 26 }}
             >
@@ -855,10 +855,10 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
         {/* Visibility */}
         <div className="mt-4">
           <label className={labelCls}>{t.visibility}</label>
-          <p className={`text-xs mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+          <p className={`text-xs mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {t.visibilityDesc}
           </p>
-          <div className={`flex rounded border overflow-hidden ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
+          <div className={`flex rounded border overflow-hidden ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
             {(['public', 'private'] as const).map((v, i) => {
               const active = (draft as any).visibility === v || (!(draft as any).visibility && v === 'private')
               return (
@@ -867,14 +867,14 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
                   onClick={() => set('visibility' as any, v)}
                   className={`
                     flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-medium transition-colors duration-[330ms]
-                    ${i > 0 ? dk ? 'border-l border-white/10' : 'border-l border-[#EEEEEE]' : ''}
+                    ${i > 0 ? dk ? 'border-l border-white/10' : 'border-l border-[#E2E6E0]' : ''}
                     ${active
                       ? v === 'public'
-                        ? 'bg-[#7F8BAD]/10 text-[#7F8BAD]'
+                        ? 'bg-brand-ink/10 text-brand-ink'
                         : 'bg-amber-400/10 text-amber-500'
                       : dk
-                        ? 'text-[#5C5E62] hover:text-[#D0D1D2] hover:bg-white/5'
-                        : 'text-[#8E8E8E] hover:text-[#5C5E62] hover:bg-[#F4F4F4]'
+                        ? 'text-[#8F9A93] hover:text-[#D3DAD5] hover:bg-white/5'
+                        : 'text-[#6B746E] hover:text-[#57605A] hover:bg-[#EEF1EC]'
                     }
                   `}
                 >
@@ -888,11 +888,11 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
         {/* Join Password */}
         <div className="mt-4">
           <label className={labelCls}>{t.joinPassword}</label>
-          <p className={`text-xs mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+          <p className={`text-xs mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {t.joinPasswordDesc}
           </p>
           <div className="relative">
-            <Lock size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`} />
+            <Lock size={14} className={`absolute left-3 top-1/2 -translate-y-1/2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`} />
             <input
               type="text"
               value={draft.joinPassword ?? ''}
@@ -916,7 +916,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               <motion.button
                 key={s}
                 onClick={() => set('scoringType', s)}
-                className={`flex-1 py-3 rounded text-xs font-medium border transition-colors duration-[330ms] ${draft.scoringType === s ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30' : dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10' : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+                className={`flex-1 py-3 rounded text-xs font-medium border transition-colors duration-[330ms] ${draft.scoringType === s ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30' : dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10' : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
                 whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26 }}
               >
@@ -938,7 +938,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
         {/* Attempt Tracking */}
         <div className="mt-2 mb-6">
           <label className={labelCls}>{t.attemptTracking}</label>
-          <p className={`text-xs mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.attemptTrackingHint}</p>
+          <p className={`text-xs mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.attemptTrackingHint}</p>
           <div className="flex flex-col gap-2 mb-4">
             {([
               { value: 'none',          label: t.optTopOnly,      desc: t.optTopOnlyDesc },
@@ -948,15 +948,15 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               <button
                 key={opt.value}
                 onClick={() => set('attemptTracking', opt.value)}
-                className={`text-left px-4 py-3 rounded border transition-colors duration-[330ms] ${draft.attemptTracking === opt.value ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#F4F4F4] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+                className={`text-left px-4 py-3 rounded border transition-colors duration-[330ms] ${draft.attemptTracking === opt.value ? 'bg-brand-ink/10 border-brand-ink/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#EEF1EC] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${draft.attemptTracking === opt.value ? 'border-[#7F8BAD] bg-[#7F8BAD]' : dk ? 'border-[#5C5E62]' : 'border-[#D0D1D2]'}`}>
+                  <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${draft.attemptTracking === opt.value ? 'border-brand-ink bg-brand' : dk ? 'border-[#57605A]' : 'border-[#CDD4CB]'}`}>
                     {draft.attemptTracking === opt.value && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                   </div>
                   <div>
-                    <p className={`text-xs font-medium ${draft.attemptTracking === opt.value ? 'text-[#7F8BAD]' : dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{opt.label}</p>
-                    <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{opt.desc}</p>
+                    <p className={`text-xs font-medium ${draft.attemptTracking === opt.value ? 'text-brand-ink' : dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{opt.label}</p>
+                    <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{opt.desc}</p>
                   </div>
                 </div>
               </button>
@@ -986,10 +986,10 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               <button
                 key={opt.value}
                 onClick={() => set('zoneScoring', opt.value)}
-                className={`py-3 px-4 rounded text-xs font-medium border transition-colors duration-[330ms] text-left ${draft.zoneScoring === opt.value ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30' : dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10' : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+                className={`py-3 px-4 rounded text-xs font-medium border transition-colors duration-[330ms] text-left ${draft.zoneScoring === opt.value ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30' : dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10' : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
               >
                 <div className="font-medium mb-0.5">{opt.label}</div>
-                <div className={`text-[10px] font-normal ${draft.zoneScoring === opt.value ? 'text-[#7F8BAD]/70' : dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{opt.desc}</div>
+                <div className={`text-[10px] font-normal ${draft.zoneScoring === opt.value ? 'text-brand-ink/70' : dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{opt.desc}</div>
               </button>
             ))}
           </div>
@@ -1007,15 +1007,15 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               <button
                 key={opt.value}
                 onClick={() => set('scoringMethod', opt.value)}
-                className={`text-left px-4 py-4 rounded border transition-colors duration-[330ms] ${draft.scoringMethod === opt.value ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#F4F4F4] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+                className={`text-left px-4 py-4 rounded border transition-colors duration-[330ms] ${draft.scoringMethod === opt.value ? 'bg-brand-ink/10 border-brand-ink/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#EEF1EC] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${draft.scoringMethod === opt.value ? 'border-[#7F8BAD] bg-[#7F8BAD]' : dk ? 'border-[#5C5E62]' : 'border-[#D0D1D2]'}`}>
+                  <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${draft.scoringMethod === opt.value ? 'border-brand-ink bg-brand' : dk ? 'border-[#57605A]' : 'border-[#CDD4CB]'}`}>
                     {draft.scoringMethod === opt.value && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                   </div>
                   <div>
-                    <p className={`text-sm font-medium ${draft.scoringMethod === opt.value ? 'text-[#7F8BAD]' : dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{opt.title}</p>
-                    <p className={`text-xs mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{opt.desc}</p>
+                    <p className={`text-sm font-medium ${draft.scoringMethod === opt.value ? 'text-brand-ink' : dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{opt.title}</p>
+                    <p className={`text-xs mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{opt.desc}</p>
                   </div>
                 </div>
               </button>
@@ -1024,7 +1024,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
         </div>
 
         {/* Flash Bonus */}
-        <div className={`p-4 rounded border mb-6 ${dk ? 'border-white/10 bg-white/[0.02]' : 'border-[#EEEEEE] bg-[#F4F4F4]'}`}>
+        <div className={`p-4 rounded border mb-6 ${dk ? 'border-white/10 bg-white/[0.02]' : 'border-[#E2E6E0] bg-[#EEF1EC]'}`}>
           <ToggleRow
             label={t.flashBonusEnabledLabel}
             desc={t.flashBonusEnabledDesc}
@@ -1033,7 +1033,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
             onChange={v => set('flashBonusEnabled' as any, v)}
           />
           {(draft as any).flashBonusEnabled && (
-            <div className={`mt-4 pt-4 border-t ${dk ? 'border-white/5' : 'border-[#EEEEEE]'}`}>
+            <div className={`mt-4 pt-4 border-t ${dk ? 'border-white/5' : 'border-[#E2E6E0]'}`}>
               <InputField
                 label={t.flashBonusPointsLabel}
                 value={(draft as any).flashBonusPoints ?? 10}
@@ -1047,10 +1047,10 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
         </div>
 
         {/* Penalty */}
-        <div className={`p-4 rounded border ${dk ? 'border-white/10 bg-white/[0.02]' : 'border-[#EEEEEE] bg-[#F4F4F4]'}`}>
+        <div className={`p-4 rounded border ${dk ? 'border-white/10 bg-white/[0.02]' : 'border-[#E2E6E0] bg-[#EEF1EC]'}`}>
           <ToggleRow label={t.penalizeAttempts} desc={t.penalizeDesc} value={draft.penalizeAttempts} theme={theme} onChange={v => set('penalizeAttempts', v)} />
           {draft.penalizeAttempts && (
-            <div className={`mt-4 pt-4 border-t ${dk ? 'border-white/5' : 'border-[#EEEEEE]'}`}>
+            <div className={`mt-4 pt-4 border-t ${dk ? 'border-white/5' : 'border-[#E2E6E0]'}`}>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className={labelCls}>{t.penaltyType}</label>
@@ -1059,7 +1059,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
                       <button
                         key={pt}
                         onClick={() => set('penaltyType', pt)}
-                        className={`flex-1 py-2 rounded text-xs font-medium border transition-colors duration-[330ms] ${draft.penaltyType === pt ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30' : dk ? 'bg-white/5 text-[#5C5E62] border-white/10' : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE]'}`}
+                        className={`flex-1 py-2 rounded text-xs font-medium border transition-colors duration-[330ms] ${draft.penaltyType === pt ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30' : dk ? 'bg-white/5 text-[#8F9A93] border-white/10' : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0]'}`}
                       >
                         {pt}
                       </button>
@@ -1088,7 +1088,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
 
       {/* Traits / Divisions */}
       <SectionCard title={t.traitsSection} theme={theme}>
-        <p className={`text-xs mb-4 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-xs mb-4 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {t.traitsDesc}
         </p>
         <ToggleRow
@@ -1098,19 +1098,19 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
           theme={theme}
           onChange={v => set('requireTraits', v)}
         />
-        <div className={`h-px my-3 ${dk ? 'bg-white/5' : 'bg-[#EEEEEE]'}`} />
+        <div className={`h-px my-3 ${dk ? 'bg-white/5' : 'bg-[#E9ECE7]'}`} />
         <div className="space-y-2 mb-4">
           {(draft.traits ?? []).length === 0 && (
-            <p className={`text-xs text-center py-4 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-xs text-center py-4 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.noTraits}
             </p>
           )}
           {(draft.traits ?? []).map(trait => (
-            <div key={trait.id} className={`flex items-center justify-between px-4 py-3 rounded border ${dk ? 'bg-white/5 border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-              <span className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{trait.name}</span>
+            <div key={trait.id} className={`flex items-center justify-between px-4 py-3 rounded border ${dk ? 'bg-white/5 border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+              <span className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{trait.name}</span>
               <motion.button
                 onClick={() => removeTrait(trait.id)}
-                className={`p-1.5 rounded transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-red-400 hover:bg-red-400/10' : 'text-[#D0D1D2] hover:text-red-500 hover:bg-red-50'}`}
+                className={`p-1.5 rounded transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-red-400 hover:bg-red-400/10' : 'text-[#B9C1B5] hover:text-red-500 hover:bg-red-50'}`}
                 whileHover={{ scale: 1.12 }} whileTap={{ scale: 0.86 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26 }}
               >
@@ -1131,7 +1131,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
           <motion.button
             onClick={addTrait}
             disabled={!newTraitName.trim()}
-            className="flex items-center gap-2 px-4 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-3 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
             whileHover={newTraitName.trim() ? { scale: 1.03 } : {}}
             whileTap={newTraitName.trim() ? { scale: 0.95 } : {}}
             transition={{ type: 'spring', stiffness: 420, damping: 26 }}
@@ -1145,10 +1145,10 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
       <SectionCard title={t.difficultyLevels} theme={theme} defaultOpen={false}>
         <div className="space-y-2 mb-4">
           {(draft.difficultyLevels ?? []).map(d => (
-            <div key={d.id} className={`rounded border p-3 ${dk ? 'border-white/10 bg-white/[0.02]' : 'border-[#EEEEEE] bg-[#FAFAFA]'}`}>
+            <div key={d.id} className={`rounded border p-3 ${dk ? 'border-white/10 bg-white/[0.02]' : 'border-[#E2E6E0] bg-[#FAFAFA]'}`}>
               {/* Row 1: Lvl badge + Label input */}
               <div className="flex items-center gap-2 mb-2">
-                <div className={`w-8 h-8 rounded flex items-center justify-center text-xs font-medium flex-shrink-0 ${dk ? 'bg-white/10 text-[#8E8E8E]' : 'bg-[#F4F4F4] text-[#5C5E62]'}`}>
+                <div className={`w-8 h-8 rounded flex items-center justify-center text-xs font-medium flex-shrink-0 ${dk ? 'bg-white/10 text-[#A9B3AD]' : 'bg-[#EEF1EC] text-[#57605A]'}`}>
                   {d.level}
                 </div>
                 <input
@@ -1162,15 +1162,15 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               {/* Row 2: Top pts + Zone pts + Delete */}
               <div className="flex items-center gap-2">
                 <div className="flex-1">
-                  <label className={`text-[10px] font-medium mb-1 block ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.topPts}</label>
+                  <label className={`text-[10px] font-medium mb-1 block ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.topPts}</label>
                   <input type="number" value={d.basePoints} onChange={e => updateDifficulty(d.id, 'basePoints', Math.round(Number(e.target.value)))} className={`${inputClass} py-2`} />
                 </div>
                 <div className="flex-1">
-                  <label className={`text-[10px] font-medium mb-1 block ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.zonePts}</label>
+                  <label className={`text-[10px] font-medium mb-1 block ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.zonePts}</label>
                   <input type="number" value={d.zonePoints} onChange={e => updateDifficulty(d.id, 'zonePoints', Math.round(Number(e.target.value)))} className={`${inputClass} py-2`} />
                 </div>
                 <div className="flex-1">
-                  <label className={`text-[10px] font-medium mb-1 block ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.minPts}</label>
+                  <label className={`text-[10px] font-medium mb-1 block ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.minPts}</label>
                   <input
                     type="number"
                     min={0}
@@ -1183,7 +1183,7 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
                 <motion.button
                   onClick={() => removeDifficulty(d.id)}
                   disabled={draft.difficultyLevels.length <= 1}
-                  className={`p-2 rounded transition-colors duration-[330ms] flex-shrink-0 mt-5 ${dk ? 'text-[#5C5E62] hover:text-red-400 hover:bg-red-400/10' : 'text-[#D0D1D2] hover:text-red-500 hover:bg-red-50'} disabled:opacity-20 disabled:cursor-not-allowed`}
+                  className={`p-2 rounded transition-colors duration-[330ms] flex-shrink-0 mt-5 ${dk ? 'text-[#8F9A93] hover:text-red-400 hover:bg-red-400/10' : 'text-[#B9C1B5] hover:text-red-500 hover:bg-red-50'} disabled:opacity-20 disabled:cursor-not-allowed`}
                   whileHover={draft.difficultyLevels.length > 1 ? { scale: 1.12 } : {}}
                   whileTap={draft.difficultyLevels.length > 1 ? { scale: 0.86 } : {}}
                   transition={{ type: 'spring', stiffness: 420, damping: 26 }}
@@ -1194,10 +1194,10 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
             </div>
           ))}
         </div>
-        <p className={`text-[10px] -mt-2 mb-4 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.minPtsHint}</p>
+        <p className={`text-[10px] -mt-2 mb-4 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.minPtsHint}</p>
         <motion.button
           onClick={addDifficulty}
-          className={`w-full py-3 rounded border-2 border-dashed text-sm font-medium flex items-center justify-center gap-2 transition-colors duration-[330ms] ${dk ? 'border-white/10 text-[#5C5E62] hover:border-[#7F8BAD]/30 hover:text-[#7F8BAD]' : 'border-[#EEEEEE] text-[#8E8E8E] hover:border-[#7F8BAD]/40 hover:text-[#7F8BAD]'}`}
+          className={`w-full py-3 rounded border-2 border-dashed text-sm font-medium flex items-center justify-center gap-2 transition-colors duration-[330ms] ${dk ? 'border-white/10 text-[#8F9A93] hover:border-brand-ink/30 hover:text-brand-ink' : 'border-[#E2E6E0] text-[#6B746E] hover:border-brand-ink/40 hover:text-brand-ink'}`}
           whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 420, damping: 26 }}
         >
@@ -1225,14 +1225,14 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
       {/* Access Control */}
       <SectionCard title={t.accessControl} theme={theme}>
         <ToggleRow label={t.selfScoring}  desc={t.selfScoringDesc} value={draft.canSelfScore} theme={theme} onChange={v => set('canSelfScore', v)} />
-        <div className={`h-px my-2 ${dk ? 'bg-white/5' : 'bg-[#EEEEEE]'}`} />
+        <div className={`h-px my-2 ${dk ? 'bg-white/5' : 'bg-[#E9ECE7]'}`} />
         <ToggleRow label={t.lockResults}  desc={t.lockDesc}        value={draft.isLocked}    theme={theme} onChange={v => set('isLocked', v)} />
       </SectionCard>
 
       <div className="flex justify-end mt-6">
         <motion.button
           onClick={handleSave}
-          className="flex items-center gap-2 px-6 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+          className="flex items-center gap-2 px-6 py-3 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms]"
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         >
@@ -1257,16 +1257,16 @@ export default function SettingsPage({ competition, theme, lang, onUpdate, compe
               exit={{   opacity: 0, scale: 0.96, y: '-48%' }}
               transition={{ type: 'spring', stiffness: 380, damping: 28 }}
             >
-              <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+              <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                 {t.unsavedTitle}
               </p>
-              <p className={`text-xs mb-5 leading-relaxed ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <p className={`text-xs mb-5 leading-relaxed ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.unsavedMsg}
               </p>
               <div className="flex gap-2 justify-end">
                 <motion.button
                   onClick={() => setShowBlockModal(false)}
-                  className={`px-4 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#D0D1D2] hover:bg-white/10' : 'bg-[#F4F4F4] text-[#393C41] hover:bg-[#EEEEEE]'}`}
+                  className={`px-4 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#D3DAD5] hover:bg-white/10' : 'bg-[#EEF1EC] text-[#303833] hover:bg-[#E9ECE7]'}`}
                   whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 26 }}
                 >

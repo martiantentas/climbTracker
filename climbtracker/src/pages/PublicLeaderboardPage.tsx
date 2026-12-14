@@ -30,7 +30,7 @@ const REFRESH_KEY     = 'ct-pub-refresh'
 
 function RankBadge({ rank }: { rank: number }) {
   return (
-    <span className="text-sm font-medium text-[#5C5E62] w-7 text-center inline-block">
+    <span className="text-sm font-medium text-[#57605A] w-7 text-center inline-block">
       #{rank}
     </span>
   )
@@ -223,8 +223,8 @@ export default function PublicLeaderboardPage({
 
   if (!competition && (remoteLoading || !notFound)) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${dk ? 'bg-[#121212]' : 'bg-[#F9F9F9]'}`}>
-        <div className="w-6 h-6 rounded-full border-2 border-[#7F8BAD] border-t-transparent animate-spin" />
+      <div className={`min-h-screen flex items-center justify-center ${dk ? 'bg-[#121614]' : 'bg-[#F6F7F4]'}`}>
+        <div className="w-6 h-6 rounded-full border-2 border-brand-ink border-t-transparent animate-spin" />
       </div>
     )
   }
@@ -232,13 +232,13 @@ export default function PublicLeaderboardPage({
   // ── Not found ──
   if (!competition) {
     return (
-      <div className={`min-h-screen flex flex-col items-center justify-center font-sans px-6 transition-colors duration-300 ${dk ? 'bg-[#121212] text-[#EEEEEE]' : 'bg-[#F9F9F9] text-[#121212]'}`}>
+      <div className={`min-h-screen flex flex-col items-center justify-center font-sans px-6 transition-colors duration-300 ${dk ? 'bg-[#121614] text-[#F1F4F0]' : 'bg-[#F6F7F4] text-[#141816]'}`}>
         <p className="text-5xl mb-4">🏔️</p>
         <h1 className="text-xl font-medium mb-2">{t.publicNotFound}</h1>
-        <p className={`mb-6 text-center text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.publicNotFoundDesc}</p>
+        <p className={`mb-6 text-center text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.publicNotFoundDesc}</p>
         <button
           onClick={() => navigate('/')}
-          className="px-6 py-2.5 rounded bg-[#7F8BAD] text-white font-medium hover:bg-[#6D799B] transition-colors duration-[330ms]"
+          className="px-6 py-2.5 rounded bg-brand text-on-brand font-medium hover:bg-brand-hover transition-colors duration-[330ms]"
         >
           {t.publicGoHome}
         </button>
@@ -247,15 +247,15 @@ export default function PublicLeaderboardPage({
   }
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${dk ? 'bg-[#121212] text-[#EEEEEE]' : 'bg-[#F9F9F9] text-[#121212]'}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${dk ? 'bg-[#121614] text-[#F1F4F0]' : 'bg-[#F6F7F4] text-[#141816]'}`}>
 
       {/* ── Nav ── */}
-      <nav className={`border-b backdrop-blur sticky top-0 z-50 transition-colors duration-300 ${dk ? 'border-white/[0.06] bg-[#121212]/90' : 'border-[#EEEEEE] bg-white/90'}`}>
+      <nav className={`border-b backdrop-blur sticky top-0 z-50 transition-colors duration-300 ${dk ? 'border-white/[0.06] bg-[#121614]/90' : 'border-[#E2E6E0] bg-white/90'}`}>
         <div className="max-w-3xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-0">
             <img src={ascendiaLogo} alt="Ascendr" className="h-6 w-auto object-contain flex-shrink-0" />
-            <span className={`text-sm hidden sm:inline ${dk ? 'text-[#393C41]' : 'text-[#D0D1D2]'}`}>·</span>
-            <span className={`text-sm truncate hidden sm:inline ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{competition.name}</span>
+            <span className={`text-sm hidden sm:inline ${dk ? 'text-[#D3DAD5]' : 'text-[#B9C1B5]'}`}>·</span>
+            <span className={`text-sm truncate hidden sm:inline ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{competition.name}</span>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
             {/* Theme toggle */}
@@ -263,7 +263,7 @@ export default function PublicLeaderboardPage({
               onClick={toggleTheme}
               whileTap={{ scale: 0.86 }}
               transition={{ type: 'spring', stiffness: 420, damping: 24, mass: 0.7 }}
-              className={`p-2 rounded border transition-colors duration-[330ms] ${dk ? 'border-white/10 bg-white/[0.04] text-[#5C5E62] hover:text-[#D0D1D2] hover:border-white/20' : 'border-[#EEEEEE] bg-[#F4F4F4] text-[#8E8E8E] hover:text-[#393C41]'}`}
+              className={`p-2 rounded border transition-colors duration-[330ms] ${dk ? 'border-white/10 bg-white/[0.04] text-[#8F9A93] hover:text-[#D3DAD5] hover:border-white/20' : 'border-[#E2E6E0] bg-[#EEF1EC] text-[#6B746E] hover:text-[#303833]'}`}
               title={dk ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               <motion.div
@@ -278,13 +278,13 @@ export default function PublicLeaderboardPage({
 
             <button
               onClick={handleShare}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded border text-xs font-medium transition-colors duration-[330ms] ${dk ? 'border-white/10 bg-white/[0.04] text-[#5C5E62] hover:text-[#D0D1D2] hover:border-[#7F8BAD]/30' : 'border-[#EEEEEE] bg-[#F4F4F4] text-[#8E8E8E] hover:text-[#393C41]'}`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded border text-xs font-medium transition-colors duration-[330ms] ${dk ? 'border-white/10 bg-white/[0.04] text-[#8F9A93] hover:text-[#D3DAD5] hover:border-brand-ink/30' : 'border-[#E2E6E0] bg-[#EEF1EC] text-[#6B746E] hover:text-[#303833]'}`}
             >
-              {copied ? <><Check size={12} className="text-green-400" /> {t.publicLinkCopied}</> : <><Share2 size={12} /> {t.publicShareResults}</>}
+              {copied ? <><Check size={12} className="text-brand-ink" /> {t.publicLinkCopied}</> : <><Share2 size={12} /> {t.publicShareResults}</>}
             </button>
             <button
               onClick={() => navigate(-1)}
-              className={`flex items-center gap-1.5 text-sm font-medium cursor-pointer transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+              className={`flex items-center gap-1.5 text-sm font-medium cursor-pointer transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
             >
               <ArrowLeft size={14} />
             </button>
@@ -297,26 +297,26 @@ export default function PublicLeaderboardPage({
         {/* ── Header ── */}
         <div className="mb-7">
           <div className="flex items-center gap-2 mb-3 flex-wrap">
-            <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border ${isLive ? 'bg-green-400/10 border-green-400/30' : dk ? 'bg-white/5 border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
+            <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border ${isLive ? 'bg-brand-ink/10 border-brand-ink/30' : dk ? 'bg-white/5 border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
               {isLive
-                ? <Radio size={11} className="text-green-400 animate-pulse" />
-                : <div className="w-1.5 h-1.5 rounded-full bg-[#5C5E62]" />
+                ? <Radio size={11} className="text-brand-ink animate-pulse" />
+                : <div className="w-1.5 h-1.5 rounded-full bg-[#57605A]" />
               }
-              <span className={`text-[11px] font-medium ${isLive ? 'text-green-400' : dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-[11px] font-medium ${isLive ? 'text-brand-ink' : dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {isLive ? t.publicLiveStandings : t.publicFinalResults}
               </span>
             </div>
             {isLive && (
-              <span className={`text-[11px] ${dk ? 'text-[#393C41]' : 'text-[#D0D1D2]'}`}>{updatedLabel}</span>
+              <span className={`text-[11px] ${dk ? 'text-[#D3DAD5]' : 'text-[#B9C1B5]'}`}>{updatedLabel}</span>
             )}
             <div className="flex items-center gap-1.5 ml-auto">
-              <label className={`flex items-center gap-1.5 text-[11px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <label className={`flex items-center gap-1.5 text-[11px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 <span className="hidden sm:inline">{t.publicRefreshLabel}</span>
                 <select
                   value={refreshMs}
                   onChange={e => changeRefresh(Number(e.target.value))}
                   aria-label={t.publicRefreshLabel}
-                  className={`px-1.5 py-1 rounded border text-[11px] cursor-pointer outline-none ${dk ? 'border-white/10 bg-[#1A1A1A] text-[#D0D1D2]' : 'border-[#EEEEEE] bg-white text-[#393C41]'}`}
+                  className={`px-1.5 py-1 rounded border text-[11px] cursor-pointer outline-none ${dk ? 'border-white/10 bg-[#1A1A1A] text-[#D3DAD5]' : 'border-[#E2E6E0] bg-white text-[#303833]'}`}
                 >
                   {REFRESH_OPTIONS.map(ms => (
                     <option key={ms} value={ms}>{ms === 0 ? t.publicRefreshOff : `${ms / 60_000} min`}</option>
@@ -328,17 +328,17 @@ export default function PublicLeaderboardPage({
                 disabled={refreshing}
                 title={t.publicRefreshNow}
                 aria-label={t.publicRefreshNow}
-                className={`p-1.5 rounded border transition-colors duration-[330ms] disabled:opacity-60 ${dk ? 'border-white/10 bg-white/[0.04] text-[#5C5E62] hover:text-[#D0D1D2]' : 'border-[#EEEEEE] bg-[#F4F4F4] text-[#8E8E8E] hover:text-[#393C41]'}`}
+                className={`p-1.5 rounded border transition-colors duration-[330ms] disabled:opacity-60 ${dk ? 'border-white/10 bg-white/[0.04] text-[#8F9A93] hover:text-[#D3DAD5]' : 'border-[#E2E6E0] bg-[#EEF1EC] text-[#6B746E] hover:text-[#303833]'}`}
               >
                 <RefreshCw size={12} className={refreshing ? 'animate-spin' : ''} />
               </button>
             </div>
           </div>
 
-          <h1 className={`text-2xl sm:text-3xl font-medium mb-1.5 leading-tight ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h1 className={`text-2xl sm:text-3xl font-medium mb-1.5 leading-tight ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {competition.name}
           </h1>
-          <p className={`text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+          <p className={`text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {competition.location} · {new Date(competition.startDate).toLocaleDateString(
               lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'ca-ES',
               { day: 'numeric', month: 'long', year: 'numeric' }
@@ -348,7 +348,7 @@ export default function PublicLeaderboardPage({
 
         {/* ── Rankings ── */}
         {rankings.length === 0 ? (
-          <div className="text-center py-20 text-[#5C5E62]">
+          <div className="text-center py-20 text-[#57605A]">
             <p className="text-4xl mb-3">🏆</p>
             <p className="font-medium text-sm">{t.publicNoResults}</p>
           </div>
@@ -370,7 +370,7 @@ export default function PublicLeaderboardPage({
                       ? 'bg-amber-400/[0.04] border-amber-400/[0.15]'
                       : dk
                         ? 'bg-white/[0.02] border-white/[0.06]'
-                        : 'bg-white border-[#EEEEEE]'
+                        : 'bg-white border-[#E2E6E0]'
                   }`}
                 >
                   {/* Rank */}
@@ -389,8 +389,8 @@ export default function PublicLeaderboardPage({
 
                   {/* Info */}
                   <div className="flex-1 min-w-0">
-                    <p className={`text-sm font-medium truncate ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{result.name}</p>
-                    <div className={`flex items-center gap-1.5 text-[11px] mt-0.5 flex-wrap ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                    <p className={`text-sm font-medium truncate ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{result.name}</p>
+                    <div className={`flex items-center gap-1.5 text-[11px] mt-0.5 flex-wrap ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                       <span>#{result.bib}</span>
                       {cats.length > 0 && <><span>·</span><span className="font-medium">{cats.join(', ')}</span></>}
                       {gender && <><span>·</span><span>{gender}</span></>}
@@ -400,12 +400,12 @@ export default function PublicLeaderboardPage({
                   {/* Stats */}
                   <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
                     <div className="text-center hidden sm:block">
-                      <p className="text-sm font-medium text-green-400">{result.totalTops}</p>
-                      <p className="text-[9px] text-[#5C5E62]">tops</p>
+                      <p className="text-sm font-medium text-brand-ink">{result.totalTops}</p>
+                      <p className="text-[9px] text-[#57605A]">tops</p>
                     </div>
                     <div className="text-right min-w-[48px]">
-                      <p className="text-xl font-medium text-[#7F8BAD]">{result.totalPoints}</p>
-                      <p className="text-[9px] text-[#5C5E62]">pts</p>
+                      <p className="text-xl font-medium text-brand-ink">{result.totalPoints}</p>
+                      <p className="text-[9px] text-[#57605A]">pts</p>
                     </div>
                   </div>
                 </motion.div>
@@ -415,7 +415,7 @@ export default function PublicLeaderboardPage({
         )}
 
         {/* ── Footer ── */}
-        <div className={`mt-12 text-center text-xs ${dk ? 'text-[#393C41]' : 'text-[#D0D1D2]'}`}>
+        <div className={`mt-12 text-center text-xs ${dk ? 'text-[#D3DAD5]' : 'text-[#B9C1B5]'}`}>
           <div className="flex items-center justify-center gap-1.5 mb-1">
             <img src={ascendiaLogo} alt="Ascendr" className="h-4 w-auto object-contain opacity-40" />
             <span className="font-medium">{t.publicPoweredBy}</span>

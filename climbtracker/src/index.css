@@ -1,31 +1,70 @@
 @import "tailwindcss";
 
-/* ── Tesla Design System Tokens ─────────────────────────────────────────────── */
+/* Self-hosted brand fonts (no request to Google) */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/archivo/700.css";
+@import "@fontsource/archivo/800.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* ── Ascendr brand tokens (Brand guidelines v1.0, Dec 2026) ────────────────────
+   Moss leads, Glacier supports. A top is always Moss; a zone is always Glacier.
+   100 for surfaces, 300 for fills, Deep for text and links on light grounds. */
 :root {
-  /* Primary */
-  --ct-blue:       #7F8BAD;
-  --ct-blue-hover: #6D799B;
+  --ct-moss-100:      #EAF6E4;
+  --ct-moss-300:      #B6E3A3;
+  --ct-moss-deep:     #2F6B3A;
+  --ct-glacier-100:   #E2F5F3;
+  --ct-glacier-300:   #A8E1DA;
+  --ct-glacier-deep:  #1F6F68;
+  --ct-ink:           #141816;
 
-  /* Surfaces */
-  --ct-carbon:  #121212;
-  --ct-ash:     #F4F4F4;
-  --ct-white:   #FFFFFF;
+  /* Primary action fill: Moss 300 with Ink text, in both modes.
+     Premium white-label overrides these four at runtime (App.tsx). */
+  --ct-accent:        var(--ct-moss-300);
+  --ct-accent-hover:  #A3D68D;
+  --ct-on-accent:     var(--ct-ink);
+  /* Accent as text, border or tint: Moss Deep on light, Moss 300 on dark */
+  --ct-accent-ink:    var(--ct-moss-deep);
+  /* Zone as text, border or tint */
+  --ct-zone-ink:      var(--ct-glacier-deep);
 
-  /* Text hierarchy */
-  --ct-graphite: #393C41;
-  --ct-pewter:   #5C5E62;
-  --ct-silver:   #8E8E8E;
-
-  /* Borders */
-  --ct-cloud: #EEEEEE;
-  --ct-pale:  #D0D1D2;
-
-  /* Brand overrides — updated at runtime for Premium white-label */
-  --brand-accent:       #7F8BAD;
-  --brand-accent-hover: #6D799B;
-  --brand-bg-light:     #FFFFFF;
-  --brand-bg-dark:      #121212;
+  color-scheme: light;
 }
+
+:root[data-theme="dark"] {
+  --ct-accent-ink:    var(--ct-moss-300);
+  --ct-zone-ink:      var(--ct-glacier-300);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-brand:         var(--ct-accent);
+  --color-brand-hover:   var(--ct-accent-hover);
+  --color-on-brand:      var(--ct-on-accent);
+  --color-brand-ink:     var(--ct-accent-ink);
+  --color-zone-ink:      var(--ct-zone-ink);
+}
+
+@theme {
+  --color-moss-100:      #EAF6E4;
+  --color-moss-300:      #B6E3A3;
+  --color-moss-deep:     #2F6B3A;
+  --color-glacier-100:   #E2F5F3;
+  --color-glacier-300:   #A8E1DA;
+  --color-glacier-deep:  #1F6F68;
+  --color-ink:           #141816;
+  --color-chalk:         #F6F7F4;
+  --color-granite:       #121614;
+
+  --font-sans:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+}
+
+/* Headlines use Archivo; numbers that must line up use Plex Mono via font-mono */
+h1, h2 { font-family: var(--font-display); letter-spacing: -0.01em; }
 
 /* ── GlowingEffect: periodic border sweep (no JS listeners) ─────────────────── */
 @property --glow-start  { syntax: '<number>'; inherits: true; initial-value: 0; }

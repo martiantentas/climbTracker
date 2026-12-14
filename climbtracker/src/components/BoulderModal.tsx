@@ -121,21 +121,21 @@ export default function BoulderModal({
   const inputCls = `
     w-full px-4 py-3 rounded border outline-none text-sm transition-colors duration-[330ms]
     ${dk
-      ? 'bg-white/5 border-white/10 text-[#EEEEEE] placeholder:text-[#5C5E62] focus:border-[#7F8BAD]/50'
-      : 'bg-[#F4F4F4] border-[#EEEEEE] text-[#121212] placeholder:text-[#8E8E8E] focus:border-[#7F8BAD]'
+      ? 'bg-white/5 border-white/10 text-[#F1F4F0] placeholder:text-[#8F9A93] focus:border-brand-ink/50'
+      : 'bg-[#EEF1EC] border-[#E2E6E0] text-[#141816] placeholder:text-[#6B746E] focus:border-brand-ink'
     }
   `
-  const labelCls = `block text-[10px] font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`
+  const labelCls = `block text-[10px] font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`
 
   const pillBtn = (active: boolean, danger = false) => `
     px-3 py-1.5 rounded text-xs font-medium border transition-colors duration-[330ms]
     ${active
       ? danger
         ? 'bg-red-400/10 text-red-400 border-red-400/30'
-        : 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30'
+        : 'bg-brand-ink/10 text-brand-ink border-brand-ink/30'
       : dk
-        ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10'
-        : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE]'
+        ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10'
+        : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7]'
     }
   `
 
@@ -162,15 +162,15 @@ export default function BoulderModal({
       >
 
         {/* Header */}
-        <div className={`sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b ${dk ? 'bg-[#1C1F24] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-          <h2 className={`text-base font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <div className={`sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b ${dk ? 'bg-[#1D2320] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
+          <h2 className={`text-base font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {isEditing ? t.modalEditBoulder(boulder.number) : t.modalAddBoulder}
           </h2>
           <motion.button
             onClick={onClose}
             whileHover={{ scale: 1.12 }} whileTap={{ scale: 0.88 }}
             transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-            className={`p-2 rounded transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#5C5E62]' : 'hover:bg-[#F4F4F4] text-[#8E8E8E]'}`}
+            className={`p-2 rounded transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#8F9A93]' : 'hover:bg-[#EEF1EC] text-[#6B746E]'}`}
           >
             <X size={18} />
           </motion.button>
@@ -208,13 +208,13 @@ export default function BoulderModal({
                 <motion.button key={c.value} onClick={() => setColor(c.value)} title={c.label}
                   whileHover={{ scale: 1.15 }} whileTap={{ scale: 0.88 }}
                   transition={{ type: 'spring', stiffness: 440, damping: 24 }}
-                  className={`w-9 h-9 rounded border-2 ${color === c.value ? 'border-[#7F8BAD]' : 'border-transparent'}`}
+                  className={`w-9 h-9 rounded border-2 ${color === c.value ? 'border-brand-ink' : 'border-transparent'}`}
                   style={{ backgroundColor: c.value }} />
               ))}
               <input type="color" value={color} onChange={e => setColor(e.target.value)}
                 className="w-9 h-9 rounded cursor-pointer border-2 border-transparent hover:scale-105 transition-all" title={t.modalCustomColour} />
             </div>
-            <p className={`text-[10px] mt-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.modalSelectedColour} <span className="font-medium" style={{ color }}>{color}</span></p>
+            <p className={`text-[10px] mt-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.modalSelectedColour} <span className="font-medium" style={{ color }}>{color}</span></p>
           </div>
 
           {/* Difficulty */}
@@ -252,21 +252,21 @@ export default function BoulderModal({
           {/* Attempt tracking override */}
           <div className="mb-5">
             <label className={labelCls}>{t.modalAttemptTracking}</label>
-            <p className={`text-[11px] mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-[11px] mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.modalCompDefault} <span className="font-medium">{competition.attemptTracking}</span>
               {competition.attemptTracking === 'fixed_options' && t.modalCompDefaultFixed(competition.maxFixedAttempts)}
             </p>
             <div className="flex flex-col gap-2">
               {TRACKING_OPTIONS.map(opt => (
                 <button key={opt.value} onClick={() => setTrackingOverride(opt.value)}
-                  className={`text-left px-4 py-3 rounded border transition-colors duration-[330ms] ${trackingOverride === opt.value ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#F4F4F4] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}>
+                  className={`text-left px-4 py-3 rounded border transition-colors duration-[330ms] ${trackingOverride === opt.value ? 'bg-brand-ink/10 border-brand-ink/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#EEF1EC] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}>
                   <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${trackingOverride === opt.value ? 'border-[#7F8BAD] bg-[#7F8BAD]' : dk ? 'border-[#5C5E62]' : 'border-[#D0D1D2]'}`}>
+                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${trackingOverride === opt.value ? 'border-brand-ink bg-brand' : dk ? 'border-[#57605A]' : 'border-[#CDD4CB]'}`}>
                       {trackingOverride === opt.value && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                     </div>
                     <div>
-                      <p className={`text-xs font-medium ${trackingOverride === opt.value ? 'text-[#7F8BAD]' : dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{opt.label}</p>
-                      <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{opt.desc}</p>
+                      <p className={`text-xs font-medium ${trackingOverride === opt.value ? 'text-brand-ink' : dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{opt.label}</p>
+                      <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{opt.desc}</p>
                     </div>
                   </div>
                 </button>
@@ -275,10 +275,10 @@ export default function BoulderModal({
           </div>
 
           {/* Judge required */}
-          <div className={`flex items-center justify-between p-4 rounded border mb-5 ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
+          <div className={`flex items-center justify-between p-4 rounded border mb-5 ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
             <div>
-              <p className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.modalJudgeReq}</p>
-              <p className={`text-xs mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.modalJudgeReqDesc}</p>
+              <p className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.modalJudgeReq}</p>
+              <p className={`text-xs mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.modalJudgeReqDesc}</p>
             </div>
             <Toggle checked={isPuntuable} onChange={() => setIsPuntuable(p => !p)} theme={theme} />
           </div>
@@ -292,7 +292,7 @@ export default function BoulderModal({
                   <motion.button key={n} onClick={() => setZoneCount(n)}
                     whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.93 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-                    className={`flex-1 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${zoneCount === n ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30' : dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10' : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}>
+                    className={`flex-1 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${zoneCount === n ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30' : dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10' : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}>
                     {n === 0 ? t.modalNone : n}
                   </motion.button>
                 ))}
@@ -303,7 +303,7 @@ export default function BoulderModal({
           {/* Flash bonus */}
           <div className="mb-5">
             <label className={labelCls}>{t.flashBonusLabel}</label>
-            <p className={`text-[11px] mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.flashBonusDesc}</p>
+            <p className={`text-[11px] mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.flashBonusDesc}</p>
             <div className="flex items-center gap-3">
               <input
                 type="number"
@@ -321,7 +321,7 @@ export default function BoulderModal({
               {(flashBonus !== '' && flashBonus > 0) && (
                 <button
                   onClick={() => setFlashBonus('')}
-                  className={`text-xs transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+                  className={`text-xs transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
                 >
                   {t.remove}
                 </button>
@@ -332,7 +332,7 @@ export default function BoulderModal({
           {/* Penalty override */}
           <div className="mb-5">
             <label className={labelCls}>{t.modalPenaltyOverride}</label>
-            <p className={`text-[11px] mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-[11px] mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.modalPenaltyOverrideDesc}
             </p>
             <div className="flex flex-col gap-2">
@@ -342,14 +342,14 @@ export default function BoulderModal({
                 { value: 'no_penalty' as PenaltyOverride, label: t.modalPenaltyNever,   desc: t.modalPenaltyNeverDesc   },
               ]).map(opt => (
                 <button key={opt.value} onClick={() => setPenaltyOverride(opt.value)}
-                  className={`text-left px-4 py-3 rounded border transition-colors duration-[330ms] ${penaltyOverride === opt.value ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#F4F4F4] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}>
+                  className={`text-left px-4 py-3 rounded border transition-colors duration-[330ms] ${penaltyOverride === opt.value ? 'bg-brand-ink/10 border-brand-ink/30' : dk ? 'bg-white/5 border-white/10 hover:bg-white/8' : 'bg-[#EEF1EC] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}>
                   <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${penaltyOverride === opt.value ? 'border-[#7F8BAD] bg-[#7F8BAD]' : dk ? 'border-[#5C5E62]' : 'border-[#D0D1D2]'}`}>
+                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${penaltyOverride === opt.value ? 'border-brand-ink bg-brand' : dk ? 'border-[#57605A]' : 'border-[#CDD4CB]'}`}>
                       {penaltyOverride === opt.value && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                     </div>
                     <div>
-                      <p className={`text-xs font-medium ${penaltyOverride === opt.value ? 'text-[#7F8BAD]' : dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{opt.label}</p>
-                      <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{opt.desc}</p>
+                      <p className={`text-xs font-medium ${penaltyOverride === opt.value ? 'text-brand-ink' : dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{opt.label}</p>
+                      <p className={`text-[10px] mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{opt.desc}</p>
                     </div>
                   </div>
                 </button>
@@ -375,19 +375,19 @@ export default function BoulderModal({
                     onChange={e => setPenaltyValueOverride(e.target.value === '' ? '' : Math.max(0, Number(e.target.value)))}
                     className={`${inputCls} w-32`}
                   />
-                  <span className={`text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                  <span className={`text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                     {competition.penaltyType === 'percent' ? '%' : 'pts'} / attempt
                   </span>
                   {penaltyValueOverride !== '' && (
                     <button
                       onClick={() => setPenaltyValueOverride('')}
-                      className={`text-xs transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+                      className={`text-xs transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
                     >
                       {t.remove}
                     </button>
                   )}
                 </div>
-                <p className={`text-[10px] mt-1.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                <p className={`text-[10px] mt-1.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                   {t.modalPenaltyValueHint(competition.penaltyValue, competition.penaltyType)}
                 </p>
               </motion.div>
@@ -406,17 +406,17 @@ export default function BoulderModal({
                     onChange={e => setMinPointsOverride(e.target.value === '' ? '' : Math.max(0, Math.round(Number(e.target.value))))}
                     className={`${inputCls} w-32`}
                   />
-                  <span className={`text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>pts</span>
+                  <span className={`text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>pts</span>
                   {minPointsOverride !== '' && (
                     <button
                       onClick={() => setMinPointsOverride('')}
-                      className={`text-xs transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+                      className={`text-xs transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
                     >
                       {t.remove}
                     </button>
                   )}
                 </div>
-                <p className={`text-[10px] mt-1.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                <p className={`text-[10px] mt-1.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                   {t.modalMinPointsHint(levelMinPoints)}
                 </p>
               </div>
@@ -428,7 +428,7 @@ export default function BoulderModal({
             <div className="mb-5">
               <label className={labelCls}>{t.modalPointsOverride}</label>
               <input type="number" min={0} value={maxPoints} onChange={e => setMaxPoints(Number(e.target.value))} className={inputCls} />
-              <p className={`text-[11px] mt-1.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.modalPtsHint(competition.dynamicPot ?? 1000)}</p>
+              <p className={`text-[11px] mt-1.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.modalPtsHint(competition.dynamicPot ?? 1000)}</p>
             </div>
           )}
 
@@ -444,11 +444,11 @@ export default function BoulderModal({
                   transition={{ type: 'spring', stiffness: 420, damping: 26 }}
                   className={`flex-1 py-2 rounded text-xs font-medium border transition-colors duration-[330ms] ${
                     status === s
-                      ? s === 'active'  ? 'bg-green-400/10 text-green-400 border-green-400/30'
+                      ? s === 'active'  ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30'
                       : s === 'hidden'  ? 'bg-amber-400/10 text-amber-400 border-amber-400/30'
                                         : 'bg-red-400/10 text-red-400 border-red-400/30'
-                      : dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10'
-                           : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE]'
+                      : dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10'
+                           : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7]'
                   }`}
                 >
                   {statusLabelMap[s]}
@@ -460,11 +460,11 @@ export default function BoulderModal({
         </div>
 
         {/* Footer */}
-        <div className={`sticky bottom-0 flex items-center justify-between gap-3 px-6 py-4 border-t ${dk ? 'bg-[#1C1F24] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+        <div className={`sticky bottom-0 flex items-center justify-between gap-3 px-6 py-4 border-t ${dk ? 'bg-[#1D2320] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
           {isEditing && onDelete && (
             confirmDelete ? (
               <div className="flex items-center gap-2">
-                <span className={`text-xs font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.modalSure}</span>
+                <span className={`text-xs font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.modalSure}</span>
                 <motion.button onClick={() => { onDelete(boulder.id); onClose() }}
                   whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.94 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 26 }}
@@ -472,13 +472,13 @@ export default function BoulderModal({
                 <motion.button onClick={() => setConfirmDelete(false)}
                   whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.94 }}
                   transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-                  className={`px-3 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#5C5E62]' : 'bg-[#F4F4F4] text-[#8E8E8E]'}`}>{t.cancel}</motion.button>
+                  className={`px-3 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#8F9A93]' : 'bg-[#EEF1EC] text-[#6B746E]'}`}>{t.cancel}</motion.button>
               </div>
             ) : (
               <motion.button onClick={() => setConfirmDelete(true)}
                 whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-red-400 hover:bg-red-400/10' : 'text-[#8E8E8E] hover:text-red-500 hover:bg-red-50'}`}>
+                className={`flex items-center gap-1.5 px-3 py-2 rounded text-xs font-medium transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-red-400 hover:bg-red-400/10' : 'text-[#6B746E] hover:text-red-500 hover:bg-red-50'}`}>
                 <Trash2 size={13} /> {t.modalDeleteBoulder}
               </motion.button>
             )
@@ -488,7 +488,7 @@ export default function BoulderModal({
               onClick={onClose}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-              className={`px-5 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10' : 'bg-[#F4F4F4] text-[#5C5E62] border-[#EEEEEE] hover:bg-[#EEEEEE]'}`}
+              className={`px-5 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10' : 'bg-[#EEF1EC] text-[#57605A] border-[#E2E6E0] hover:bg-[#E9ECE7]'}`}
             >
               {t.cancel}
             </motion.button>
@@ -497,7 +497,7 @@ export default function BoulderModal({
               disabled={!canSave}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-              className="flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-5 py-2.5 rounded text-sm font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Save size={15} />
               {isEditing ? t.modalSaveChanges : t.modalAddBtn}

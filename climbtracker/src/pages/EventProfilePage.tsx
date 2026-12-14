@@ -98,11 +98,11 @@ export default function EventProfilePage({
     onUpdateTraits(currentUser.id, next)
   }
 
-  const cardCls = `rounded border p-5 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`
+  const cardCls = `rounded border p-5 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`
 
   const statCard = (icon: React.ReactNode, label: string, value: string | number, accent: string) => (
-    <div className={`rounded border p-4 flex flex-col gap-1 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-      <div className={`flex items-center gap-1.5 text-[10px] font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+    <div className={`rounded border p-4 flex flex-col gap-1 ${dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
+      <div className={`flex items-center gap-1.5 text-[10px] font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
         {icon}{label}
       </div>
       <p className={`text-3xl font-medium leading-none ${accent}`}>{value}</p>
@@ -119,10 +119,10 @@ export default function EventProfilePage({
 
       {/* ── Header ── */}
       <div className="mb-8">
-        <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+        <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
           {t.eventSettings}
         </h1>
-        <p className={`text-sm mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-sm mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {competition.name}
         </p>
       </div>
@@ -133,19 +133,19 @@ export default function EventProfilePage({
           avatar={currentUser.avatar}
           displayName={currentUser.displayName}
           sizeClass="w-14 h-14"
-          className="bg-[#7F8BAD]/10"
+          className="bg-brand-ink/10"
           emojiClass="text-3xl"
           iconSize={24}
         />
         <div className="flex-1 min-w-0">
-          <p className={`text-lg font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{currentUser.displayName}</p>
-          <p className={`text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{currentUser.email}</p>
+          <p className={`text-lg font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{currentUser.displayName}</p>
+          <p className={`text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{currentUser.email}</p>
         </div>
-        <div className={`flex items-center gap-2 px-4 py-2.5 rounded border flex-shrink-0 ${dk ? 'bg-white/5 border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-          <Hash size={14} className="text-[#7F8BAD]" />
+        <div className={`flex items-center gap-2 px-4 py-2.5 rounded border flex-shrink-0 ${dk ? 'bg-white/5 border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+          <Hash size={14} className="text-brand-ink" />
           <div>
-            <p className={`text-[10px] font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>BIB</p>
-            <p className="text-xl font-medium text-[#7F8BAD] leading-none">{currentUser.bibNumber}</p>
+            <p className={`text-[10px] font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>BIB</p>
+            <p className="text-xl font-medium text-brand-ink leading-none">{currentUser.bibNumber}</p>
           </div>
         </div>
       </div>
@@ -156,15 +156,15 @@ export default function EventProfilePage({
           rounded border p-5 mb-6
           ${needsTraitSetup
             ? dk ? 'bg-amber-400/5 border-amber-400/20' : 'bg-amber-50 border-amber-200'
-            : dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#EEEEEE]'
+            : dk ? 'bg-white/[0.03] border-white/10' : 'bg-white border-[#E2E6E0]'
           }
         `}>
           <div className="flex items-center gap-2 mb-1">
-            <Tag size={14} className={needsTraitSetup ? 'text-amber-400' : dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
+            <Tag size={14} className={needsTraitSetup ? 'text-amber-400' : dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
             <h2 className={`text-sm font-medium ${
               needsTraitSetup
                 ? dk ? 'text-amber-300' : 'text-amber-800'
-                : dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'
+                : dk ? 'text-[#D3DAD5]' : 'text-[#303833]'
             }`}>
               {needsTraitSetup ? t.eventProfileSelectCategory : t.eventProfileMyCategories}
             </h2>
@@ -172,7 +172,7 @@ export default function EventProfilePage({
           <p className={`text-xs mb-4 ${
             needsTraitSetup
               ? dk ? 'text-amber-400/70' : 'text-amber-700'
-              : dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'
+              : dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'
           }`}>
             {needsTraitSetup
               ? t.eventProfileCategorySetupDesc
@@ -188,10 +188,10 @@ export default function EventProfilePage({
                   className={`
                     flex items-center gap-1.5 px-4 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms]
                     ${active
-                      ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30'
+                      ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30'
                       : dk
-                        ? 'bg-white/5 text-[#D0D1D2] border-white/10 hover:bg-white/10 hover:border-white/20'
-                        : 'bg-white text-[#393C41] border-[#EEEEEE] hover:bg-[#F4F4F4] hover:border-[#D0D1D2]'
+                        ? 'bg-white/5 text-[#D3DAD5] border-white/10 hover:bg-white/10 hover:border-white/20'
+                        : 'bg-white text-[#303833] border-[#E2E6E0] hover:bg-[#EEF1EC] hover:border-[#CDD4CB]'
                     }
                   `}
                 >
@@ -212,9 +212,9 @@ export default function EventProfilePage({
       {/* ── Stats grid ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {[
-          { icon: <Star size={11} />,   label: t.score,   value: myScore,                  accent: 'text-[#7F8BAD]' },
-          { icon: <Trophy size={11} />, label: t.tops,    value: `${tops}/${totalActive}`, accent: 'text-green-400' },
-          { icon: <Target size={11} />, label: t.zones,   value: zones,                    accent: 'text-[#7F8BAD]' },
+          { icon: <Star size={11} />,   label: t.score,   value: myScore,                  accent: 'text-brand-ink' },
+          { icon: <Trophy size={11} />, label: t.tops,    value: `${tops}/${totalActive}`, accent: 'text-brand-ink' },
+          { icon: <Target size={11} />, label: t.zones,   value: zones,                    accent: 'text-zone-ink' },
           { icon: <Zap size={11} />,    label: t.flashes, value: flashes,                  accent: 'text-amber-400' },
         ].map((s, index) => (
           <motion.div
@@ -230,13 +230,13 @@ export default function EventProfilePage({
 
       {/* Rank banner */}
       {myRank !== null && (
-        <div className={`rounded border p-4 mb-6 flex items-center gap-3 ${dk ? 'bg-[#7F8BAD]/5 border-[#7F8BAD]/20' : 'bg-[#7F8BAD]/5 border-[#7F8BAD]/20'}`}>
-          <Trophy size={18} className="text-[#7F8BAD] flex-shrink-0" />
+        <div className={`rounded border p-4 mb-6 flex items-center gap-3 ${dk ? 'bg-brand-ink/5 border-brand-ink/20' : 'bg-brand-ink/5 border-brand-ink/20'}`}>
+          <Trophy size={18} className="text-brand-ink flex-shrink-0" />
           <div>
-            <p className={`text-xs font-medium ${dk ? 'text-[#7F8BAD]/80' : 'text-[#7F8BAD]/80'}`}>{t.eventProfileCurrentRanking}</p>
-            <p className="text-2xl font-medium text-[#7F8BAD] leading-tight">#{myRank}</p>
+            <p className={`text-xs font-medium ${dk ? 'text-brand-ink/80' : 'text-brand-ink/80'}`}>{t.eventProfileCurrentRanking}</p>
+            <p className="text-2xl font-medium text-brand-ink leading-tight">#{myRank}</p>
           </div>
-          <p className={`text-xs ml-auto ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{myScore} {t.eventProfilePtsTotal}</p>
+          <p className={`text-xs ml-auto ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{myScore} {t.eventProfilePtsTotal}</p>
         </div>
       )}
 
@@ -244,8 +244,8 @@ export default function EventProfilePage({
       {recentTops.length > 0 && (
         <div className={cardCls}>
           <div className="flex items-center gap-2 mb-4">
-            <Clock size={14} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-            <h2 className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{t.eventProfileRecentTops}</h2>
+            <Clock size={14} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+            <h2 className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{t.eventProfileRecentTops}</h2>
           </div>
           <div className="space-y-2">
             {recentTops.map(({ completion, boulder, points }, index) => {
@@ -257,7 +257,7 @@ export default function EventProfilePage({
                   key={boulder.id}
                   className={`
                     flex items-center gap-3 px-4 py-3 rounded transition-colors duration-[330ms]
-                    ${dk ? 'bg-white/[0.02] hover:bg-white/[0.04]' : 'bg-[#F4F4F4] hover:bg-[#EEEEEE]'}
+                    ${dk ? 'bg-white/[0.02] hover:bg-white/[0.04]' : 'bg-[#EEF1EC] hover:bg-[#E9ECE7]'}
                   `}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -265,10 +265,10 @@ export default function EventProfilePage({
                 >
                   <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: boulder.color }} />
                   <div className="flex-1 min-w-0">
-                    <p className={`text-sm font-medium ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+                    <p className={`text-sm font-medium ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
                       #{boulder.number}{boulder.name ? ` — ${boulder.name}` : ''}
                     </p>
-                    <p className={`text-[10px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                    <p className={`text-[10px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                       {t.eventProfileAttempts(completion.attempts)}
                       {diff && <span className="ml-1.5">· {diff.label}</span>}
                     </p>
@@ -279,8 +279,8 @@ export default function EventProfilePage({
                         ⚡ Flash
                       </span>
                     )}
-                    <span className="text-sm font-medium text-[#7F8BAD]">
-                      {points}<span className={`text-[10px] ml-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>pts</span>
+                    <span className="text-sm font-medium text-brand-ink">
+                      {points}<span className={`text-[10px] ml-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>pts</span>
                     </span>
                   </div>
                 </motion.div>
@@ -293,8 +293,8 @@ export default function EventProfilePage({
       {tops === 0 && recentTops.length === 0 && (
         <div className={`${cardCls} p-8 text-center`}>
           <p className="text-4xl mb-3">🧗</p>
-          <p className={`font-medium text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.eventProfileNoActivity}</p>
-          <p className={`text-xs mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.eventProfileNoActivityDesc}</p>
+          <p className={`font-medium text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.eventProfileNoActivity}</p>
+          <p className={`text-xs mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.eventProfileNoActivityDesc}</p>
         </div>
       )}
     </motion.div>

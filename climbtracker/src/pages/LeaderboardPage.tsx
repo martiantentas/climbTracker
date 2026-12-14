@@ -31,10 +31,10 @@ function FilterChip({ label, active, theme, onClick }: {
       className={`
         px-3 py-1.5 rounded text-xs font-medium border transition-colors duration-[330ms]
         ${active
-          ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/30 text-[#7F8BAD]'
+          ? 'bg-brand-ink/10 border-brand-ink/30 text-brand-ink'
           : dk
-            ? 'bg-white/5 border-white/10 text-[#8E8E8E] hover:text-[#EEEEEE] hover:bg-white/10'
-            : 'bg-white border-[#EEEEEE] text-[#5C5E62] hover:text-[#121212]'
+            ? 'bg-white/5 border-white/10 text-[#A9B3AD] hover:text-[#F1F4F0] hover:bg-white/10'
+            : 'bg-white border-[#E2E6E0] text-[#57605A] hover:text-[#141816]'
         }
       `}
       whileHover={{ scale: 1.04 }}
@@ -50,7 +50,7 @@ function FilterChip({ label, active, theme, onClick }: {
 
 function RankBadge({ rank, theme }: { rank: number; theme: 'light' | 'dark' }) {
   return (
-    <span className={`text-sm font-medium tabular-nums w-7 text-center ${theme === 'dark' ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+    <span className={`text-sm font-medium tabular-nums w-7 text-center ${theme === 'dark' ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
       #{rank}
     </span>
   )
@@ -67,11 +67,11 @@ const PODIUM_STYLES = {
     avatarRing: 'border-amber-400/40',
   },
   2: {
-    border:   'border-[#7F8BAD]/30',
-    bgDark:   'bg-[#7F8BAD]/[0.07]',
-    bgLight:  'bg-[#7F8BAD]/5',
-    text:     'text-[#7F8BAD]',
-    avatarRing: 'border-[#7F8BAD]/40',
+    border:   'border-brand-ink/30',
+    bgDark:   'bg-brand-ink/[0.07]',
+    bgLight:  'bg-brand-ink/5',
+    text:     'text-brand-ink',
+    avatarRing: 'border-brand-ink/40',
   },
   3: {
     border:   'border-orange-700/30',
@@ -96,8 +96,8 @@ function PodiumCard({
 
   if (!result) {
     return (
-      <div className={`rounded border flex items-center justify-center py-12 ${dk ? 'bg-white/[0.02] border-white/5' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-        <span className={`text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>–</span>
+      <div className={`rounded border flex items-center justify-center py-12 ${dk ? 'bg-white/[0.02] border-white/5' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+        <span className={`text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>–</span>
       </div>
     )
   }
@@ -132,14 +132,14 @@ function PodiumCard({
       </div>
 
       {/* Name */}
-      <p className={`text-sm font-medium text-center leading-snug ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+      <p className={`text-sm font-medium text-center leading-snug ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
         {result.name}
       </p>
 
       {/* Points */}
       <div className="flex items-baseline gap-1">
         <span className={`text-xl font-medium ${s.text}`}>{result.totalPoints}</span>
-        <span className={`text-[10px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>pts</span>
+        <span className={`text-[10px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>pts</span>
       </div>
     </div>
   )
@@ -174,20 +174,20 @@ function PodiumSection({
   const third  = top3[2] ?? null
 
   return (
-    <section className={`mb-8 rounded border ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#F9F9F9] border-[#EEEEEE]'} p-6`}>
+    <section className={`mb-8 rounded border ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#F6F7F4] border-[#E2E6E0]'} p-6`}>
 
       {/* Section header */}
       <div className="flex items-center justify-between mb-5">
         <div>
-          <p className={`text-[10px] font-medium uppercase tracking-widest mb-1 text-[#7F8BAD]`}>
+          <p className={`text-[10px] font-medium uppercase tracking-widest mb-1 text-brand-ink`}>
             {t.podiumFinalResults}
           </p>
-          <h2 className={`text-lg font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h2 className={`text-lg font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {t.podiumWinners}
           </h2>
         </div>
         {hasActiveFilters && (
-          <span className={`text-[10px] font-medium px-2.5 py-1 rounded border ${dk ? 'border-[#7F8BAD]/20 text-[#7F8BAD] bg-[#7F8BAD]/5' : 'border-[#7F8BAD]/20 text-[#7F8BAD] bg-[#7F8BAD]/5'}`}>
+          <span className={`text-[10px] font-medium px-2.5 py-1 rounded border ${dk ? 'border-brand-ink/20 text-brand-ink bg-brand-ink/5' : 'border-brand-ink/20 text-brand-ink bg-brand-ink/5'}`}>
             {t.podiumFilterHint}
           </span>
         )}
@@ -195,10 +195,10 @@ function PodiumSection({
 
       {/* Filter chips */}
       {(allCategories.length > 0 || genderOptions.length > 0) && (
-        <div className={`mb-6 pb-5 border-b ${dk ? 'border-white/5' : 'border-[#EEEEEE]'} space-y-2.5`}>
+        <div className={`mb-6 pb-5 border-b ${dk ? 'border-white/5' : 'border-[#E2E6E0]'} space-y-2.5`}>
           {allCategories.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.category}
               </span>
               {allCategories.map(cat => (
@@ -214,7 +214,7 @@ function PodiumSection({
           )}
           {genderOptions.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.gender}
               </span>
               {genderOptions.map(g => (
@@ -243,7 +243,7 @@ function PodiumSection({
 
       {/* Podium — desktop: [2nd · 1st · 3rd] with 1st elevated; mobile: [1st · 2nd · 3rd] */}
       {top3.length === 0 ? (
-        <div className={`text-center py-10 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <div className={`text-center py-10 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           <Trophy size={32} className="mx-auto mb-2 opacity-30" />
           <p className="text-sm">{t.noResults}</p>
         </div>
@@ -340,7 +340,7 @@ export default function LeaderboardPage({
         <td style="padding:6px 10px;border-bottom:1px solid #eee">${escHtml(r.bib)}</td>
         <td style="padding:6px 10px;border-bottom:1px solid #eee">${escHtml(cats.join(', '))}</td>
         <td style="padding:6px 10px;border-bottom:1px solid #eee">${escHtml(gend)}</td>
-        <td style="padding:6px 10px;border-bottom:1px solid #eee;font-weight:600;color:#7F8BAD">${r.totalPoints}</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee;font-weight:600;color:#2F6B3A">${r.totalPoints}</td>
         <td style="padding:6px 10px;border-bottom:1px solid #eee">${r.totalTops}</td>
         <td style="padding:6px 10px;border-bottom:1px solid #eee">${r.totalAttempts}</td>
         <td style="padding:6px 10px;border-bottom:1px solid #eee">${r.flashCount}</td>
@@ -458,10 +458,10 @@ export default function LeaderboardPage({
       {/* Header */}
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h1 className={`text-2xl font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h1 className={`text-2xl font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {t.leaderboard}
           </h1>
-          <p className={`text-sm mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#5C5E62]'}`}>
+          <p className={`text-sm mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#57605A]'}`}>
             {competition.name} · {competition.status === 'LIVE' ? t.liveStandings : t.finalStandings}
           </p>
         </div>
@@ -470,7 +470,7 @@ export default function LeaderboardPage({
           <div ref={downloadRef} className="relative flex-shrink-0">
             <motion.button
               onClick={() => setShowDownload(v => !v)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#D0D1D2] hover:bg-white/10' : 'bg-white border-[#EEEEEE] text-[#393C41] hover:bg-[#F4F4F4]'}`}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded text-sm font-medium border transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#D3DAD5] hover:bg-white/10' : 'bg-white border-[#E2E6E0] text-[#303833] hover:bg-[#EEF1EC]'}`}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 420, damping: 26 }}
@@ -483,17 +483,17 @@ export default function LeaderboardPage({
             {showDownload && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowDownload(false)} />
-                <div className={`absolute right-0 top-full mt-1 z-20 w-52 rounded border overflow-hidden ${dk ? 'bg-[#121212] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
-                  <button onClick={exportCSV} className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#D0D1D2]' : 'hover:bg-[#F4F4F4] text-[#393C41]'}`}>
-                    <Download size={14} className="text-[#7F8BAD]" />
+                <div className={`absolute right-0 top-full mt-1 z-20 w-52 rounded border overflow-hidden ${dk ? 'bg-[#121614] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
+                  <button onClick={exportCSV} className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#D3DAD5]' : 'hover:bg-[#EEF1EC] text-[#303833]'}`}>
+                    <Download size={14} className="text-brand-ink" />
                     {t.leaderboardDownloadCSV}
                   </button>
-                  <button onClick={exportPDF} className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors duration-[330ms] border-t ${dk ? 'hover:bg-white/5 text-[#D0D1D2] border-white/5' : 'hover:bg-[#F4F4F4] text-[#393C41] border-[#EEEEEE]'}`}>
-                    <FileText size={14} className="text-[#7F8BAD]" />
+                  <button onClick={exportPDF} className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors duration-[330ms] border-t ${dk ? 'hover:bg-white/5 text-[#D3DAD5] border-white/5' : 'hover:bg-[#EEF1EC] text-[#303833] border-[#E2E6E0]'}`}>
+                    <FileText size={14} className="text-brand-ink" />
                     {t.leaderboardDownloadPDF}
                   </button>
-                  <button onClick={shareLink} className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors duration-[330ms] border-t ${dk ? 'hover:bg-white/5 text-[#D0D1D2] border-white/5' : 'hover:bg-[#F4F4F4] text-[#393C41] border-[#EEEEEE]'}`}>
-                    <Link2 size={14} className="text-[#7F8BAD]" />
+                  <button onClick={shareLink} className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-left transition-colors duration-[330ms] border-t ${dk ? 'hover:bg-white/5 text-[#D3DAD5] border-white/5' : 'hover:bg-[#EEF1EC] text-[#303833] border-[#E2E6E0]'}`}>
+                    <Link2 size={14} className="text-brand-ink" />
                     {t.leaderboardCopyLink}
                   </button>
                 </div>
@@ -526,7 +526,7 @@ export default function LeaderboardPage({
         <div className="mb-5 space-y-3">
           {allCategories.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.category}
               </span>
               {allCategories.map(cat => (
@@ -543,7 +543,7 @@ export default function LeaderboardPage({
 
           {genderOptions.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-xs font-medium w-16 flex-shrink-0 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.gender}
               </span>
               {genderOptions.map(g => (
@@ -560,7 +560,7 @@ export default function LeaderboardPage({
 
           {hasActiveFilters && (
             <div className="flex items-center gap-3">
-              <span className={`text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+              <span className={`text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                 {t.leaderboardOfClimbers(visible.length, rankings.length)}
               </span>
               <motion.button
@@ -578,14 +578,14 @@ export default function LeaderboardPage({
 
       {/* ── Filtered count (shown below podium when FINISHED + filters active) ── */}
       {isFinished && hasActiveFilters && visible.length > 0 && (
-        <p className={`text-xs mb-4 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <p className={`text-xs mb-4 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           {t.leaderboardOfClimbers(visible.length, rankings.length)}
         </p>
       )}
 
       {/* Table */}
       {visible.length === 0 ? (
-        <div className={`text-center py-16 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <div className={`text-center py-16 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
           <Trophy size={40} className="mx-auto mb-3 opacity-40" />
           <p className="font-medium text-sm">{t.noResults}</p>
           <p className="text-xs mt-1">{t.clearFilters2}</p>
@@ -597,7 +597,7 @@ export default function LeaderboardPage({
             const isOpen    = openRowId === result.competitorId
             const rowColors = isTop3 && result.rank === 1
               ? dk ? 'bg-amber-400/5 border-amber-400/20' : 'bg-amber-50 border-amber-200'
-              : dk ? 'bg-white/[0.02] border-white/8 hover:bg-white/[0.04]' : 'bg-white border-[#EEEEEE] hover:border-[#D0D1D2]'
+              : dk ? 'bg-white/[0.02] border-white/8 hover:bg-white/[0.04]' : 'bg-white border-[#E2E6E0] hover:border-[#CDD4CB]'
 
             return (
               <motion.div
@@ -613,29 +613,29 @@ export default function LeaderboardPage({
                     <RankBadge rank={result.rank} theme={theme} />
                   </div>
 
-                  <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-xl overflow-hidden ${dk ? 'bg-white/5' : 'bg-[#F4F4F4]'}`}>
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-xl overflow-hidden ${dk ? 'bg-white/5' : 'bg-[#EEF1EC]'}`}>
                     {(() => {
                       const av = (competitors.find(c => c.id === result.competitorId) as any)?.avatar as string | undefined
                       if (av && (av.startsWith('http') || av.startsWith('data:')))
                         return <img src={av} alt={result.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                       if (av)
                         return <span>{av}</span>
-                      return <span className={`text-sm font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{result.name.charAt(0).toUpperCase()}</span>
+                      return <span className={`text-sm font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{result.name.charAt(0).toUpperCase()}</span>
                     })()}
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <p className={`font-medium text-sm truncate ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+                      <p className={`font-medium text-sm truncate ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
                         {result.name}
                       </p>
                       {result.competitorId === currentUserId && (
-                        <span className="flex-shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#7F8BAD] text-white tracking-wider">
+                        <span className="flex-shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded bg-brand text-on-brand tracking-wider">
                           {t.badgeYou}
                         </span>
                       )}
                     </div>
-                    <div className={`flex items-center gap-2 text-xs ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                    <div className={`flex items-center gap-2 text-xs ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                       <span>BIB #{result.bib}</span>
                       {(() => {
                         const cats  = competitorCategoryMap.get(result.competitorId) ?? []
@@ -654,20 +654,20 @@ export default function LeaderboardPage({
 
                   <div className="flex items-center gap-5 flex-shrink-0">
                     <div className="text-center hidden md:block">
-                      <p className={`text-sm font-medium ${dk ? 'text-green-400' : 'text-green-600'}`}>{result.totalTops}</p>
-                      <p className={`text-[9px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.tops}</p>
+                      <p className={`text-sm font-medium ${dk ? 'text-brand-ink' : 'text-brand-ink'}`}>{result.totalTops}</p>
+                      <p className={`text-[9px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.tops}</p>
                     </div>
                     <div className="text-center hidden lg:block">
-                      <p className={`text-sm font-medium ${dk ? 'text-purple-400' : 'text-purple-600'}`}>{result.totalZones ?? 0}</p>
-                      <p className={`text-[9px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.zones}</p>
+                      <p className={`text-sm font-medium text-zone-ink`}>{result.totalZones ?? 0}</p>
+                      <p className={`text-[9px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.zones}</p>
                     </div>
                     <div className="text-right min-w-[56px]">
-                      <p className="text-xl font-medium text-[#7F8BAD]">{result.totalPoints}</p>
-                      <p className={`text-[9px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>pts</p>
+                      <p className="text-xl font-medium text-brand-ink">{result.totalPoints}</p>
+                      <p className={`text-[9px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>pts</p>
                     </div>
                     {/* Chevron — mobile only */}
                     <button
-                      className={`md:hidden flex-shrink-0 p-1 rounded transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+                      className={`md:hidden flex-shrink-0 p-1 rounded transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
                       onClick={() => setOpenRowId(isOpen ? null : result.competitorId)}
                       aria-label="Toggle details"
                     >
@@ -680,7 +680,7 @@ export default function LeaderboardPage({
                 <AnimatePresence>
                   {isOpen && (
                     <motion.div
-                      className={`md:hidden grid grid-cols-2 border-t px-5 py-3 gap-2 ${dk ? 'border-white/8' : 'border-[#EEEEEE]'}`}
+                      className={`md:hidden grid grid-cols-2 border-t px-5 py-3 gap-2 ${dk ? 'border-white/8' : 'border-[#E2E6E0]'}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -688,12 +688,12 @@ export default function LeaderboardPage({
                       style={{ overflow: 'hidden' }}
                     >
                       <div className="text-center">
-                        <p className={`text-sm font-medium ${dk ? 'text-green-400' : 'text-green-600'}`}>{result.totalTops}</p>
-                        <p className={`text-[9px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.tops}</p>
+                        <p className={`text-sm font-medium ${dk ? 'text-brand-ink' : 'text-brand-ink'}`}>{result.totalTops}</p>
+                        <p className={`text-[9px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.tops}</p>
                       </div>
                       <div className="text-center">
-                        <p className={`text-sm font-medium ${dk ? 'text-purple-400' : 'text-purple-600'}`}>{result.totalZones ?? 0}</p>
-                        <p className={`text-[9px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.zones}</p>
+                        <p className={`text-sm font-medium text-zone-ink`}>{result.totalZones ?? 0}</p>
+                        <p className={`text-[9px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.zones}</p>
                       </div>
                     </motion.div>
                   )}

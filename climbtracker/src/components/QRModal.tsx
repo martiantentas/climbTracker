@@ -25,7 +25,7 @@ export default function QRModal({ url, competitionName, theme, lang, onClose }: 
     QRCode.toCanvas(canvasRef.current, url, {
       width:  220,
       margin: 2,
-      color:  { dark: '#121212', light: '#FFFFFF' },
+      color:  { dark: '#121614', light: '#FFFFFF' },
     })
       .then(() => setReady(true))
       .catch(() => setError(true))
@@ -91,16 +91,16 @@ export default function QRModal({ url, competitionName, theme, lang, onClose }: 
       <div className={`fixed inset-x-4 top-1/2 -translate-y-1/2 z-[500] max-w-sm mx-auto ${dialogPanel(dk)}`}>
 
         {/* Header */}
-        <div className={`flex items-center justify-between px-6 py-4 border-b ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
-          <h2 className={`text-base font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.qrTitle}</h2>
-          <button onClick={onClose} className={`p-2 rounded transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#5C5E62]' : 'hover:bg-[#F4F4F4] text-[#8E8E8E]'}`}>
+        <div className={`flex items-center justify-between px-6 py-4 border-b ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
+          <h2 className={`text-base font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.qrTitle}</h2>
+          <button onClick={onClose} className={`p-2 rounded transition-colors duration-[330ms] ${dk ? 'hover:bg-white/5 text-[#8F9A93]' : 'hover:bg-[#EEF1EC] text-[#6B746E]'}`}>
             <X size={18} />
           </button>
         </div>
 
         <div className="p-6">
           {/* Canvas — always white bg so the QR scans correctly */}
-          <div className="bg-white rounded border border-[#EEEEEE] flex items-center justify-center p-4 mb-4">
+          <div className="bg-white rounded border border-[#E2E6E0] flex items-center justify-center p-4 mb-4">
             {error ? (
               <div className="w-[220px] h-[220px] flex items-center justify-center text-red-400 text-sm">
                 Failed to generate QR
@@ -109,7 +109,7 @@ export default function QRModal({ url, competitionName, theme, lang, onClose }: 
               <div className="relative">
                 {!ready && (
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-8 h-8 border-2 border-[#7F8BAD] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-brand-ink border-t-transparent rounded-full animate-spin" />
                   </div>
                 )}
                 <canvas ref={canvasRef} style={{ display: ready ? 'block' : 'none' }} />
@@ -117,21 +117,21 @@ export default function QRModal({ url, competitionName, theme, lang, onClose }: 
             )}
           </div>
 
-          <p className={`text-[11px] text-center mb-4 break-all ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{url}</p>
-          <p className={`text-xs text-center mb-5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.qrDesc}</p>
+          <p className={`text-[11px] text-center mb-4 break-all ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{url}</p>
+          <p className={`text-xs text-center mb-5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.qrDesc}</p>
 
           <div className="flex gap-2">
             <button
               onClick={downloadPNG}
               disabled={!ready}
-              className={`${btnBase} bg-[#7F8BAD] text-white border-transparent hover:bg-[#6D799B] disabled:opacity-40 disabled:cursor-not-allowed`}
+              className={`${btnBase} bg-brand text-on-brand border-transparent hover:bg-brand-hover disabled:opacity-40 disabled:cursor-not-allowed`}
             >
               <Download size={14} /> {t.qrDownloadPng}
             </button>
             <button
               onClick={printPDF}
               disabled={!ready}
-              className={`${btnBase} ${dk ? 'bg-white/5 border-white/10 text-[#EEEEEE] hover:bg-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE] text-[#393C41] hover:bg-[#EEEEEE]'} disabled:opacity-40 disabled:cursor-not-allowed`}
+              className={`${btnBase} ${dk ? 'bg-white/5 border-white/10 text-[#F1F4F0] hover:bg-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0] text-[#303833] hover:bg-[#E9ECE7]'} disabled:opacity-40 disabled:cursor-not-allowed`}
             >
               <Printer size={14} /> {t.qrDownloadPdf}
             </button>

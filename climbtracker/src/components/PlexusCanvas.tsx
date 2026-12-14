@@ -6,7 +6,7 @@ interface Particle {
   r: number
 }
 
-const DEFAULT_ACCENT = { r: 127, g: 139, b: 173 }   // #7F8BAD
+const DEFAULT_ACCENT = { r: 182, g: 227, b: 163 }   // Moss 300 #B6E3A3
 const MAX_DIST   = 170
 const BASE_SPEED = 0.35
 const MAX_SPEED  = BASE_SPEED * 2.5

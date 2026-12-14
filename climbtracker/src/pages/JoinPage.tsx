@@ -79,7 +79,7 @@ export default function JoinPage({
   if (fetchLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-6 h-6 rounded-full border-2 border-[#7F8BAD] border-t-transparent animate-spin" />
+        <div className="w-6 h-6 rounded-full border-2 border-brand-ink border-t-transparent animate-spin" />
       </div>
     )
   }
@@ -90,10 +90,10 @@ export default function JoinPage({
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center max-w-sm mx-auto px-6">
           <p className="text-5xl mb-4">📶</p>
-          <p className={`text-sm mb-6 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.joinErrorNetwork}</p>
+          <p className={`text-sm mb-6 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.joinErrorNetwork}</p>
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+            className="px-6 py-3 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms]"
           >
             {t.appCrashedReload}
           </button>
@@ -108,15 +108,15 @@ export default function JoinPage({
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center max-w-sm mx-auto px-6">
           <p className="text-5xl mb-4">🔍</p>
-          <h2 className={`text-xl font-medium mb-2 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h2 className={`text-xl font-medium mb-2 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {t.joinNotFound}
           </h2>
-          <p className={`text-sm mb-6 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+          <p className={`text-sm mb-6 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {t.joinNotFoundDesc(code ?? '')}
           </p>
           <button
             onClick={() => navigate(`/${lang}/competitions`)}
-            className="px-6 py-3 bg-[#7F8BAD] text-white rounded font-medium text-sm hover:bg-[#6D799B] transition-colors duration-[330ms]"
+            className="px-6 py-3 bg-brand text-on-brand rounded font-medium text-sm hover:bg-brand-hover transition-colors duration-[330ms]"
           >
             {t.joinBrowse}
           </button>
@@ -168,9 +168,9 @@ export default function JoinPage({
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <CheckCircle2 size={56} className="text-green-400 mx-auto mb-4" />
-          <h2 className={`text-2xl font-medium mb-2 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.joinYoureIn}</h2>
-          <p className={`text-sm ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.joinRedirecting}</p>
+          <CheckCircle2 size={56} className="text-brand-ink mx-auto mb-4" />
+          <h2 className={`text-2xl font-medium mb-2 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.joinYoureIn}</h2>
+          <p className={`text-sm ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.joinRedirecting}</p>
         </div>
       </div>
     )
@@ -178,30 +178,30 @@ export default function JoinPage({
 
   return (
     <div className="flex items-center justify-center min-h-[60vh]">
-      <div className={`w-full max-w-md mx-auto rounded border ${dk ? 'bg-[#1C1F24] border-white/10' : 'bg-white border-[#EEEEEE]'}`}>
+      <div className={`w-full max-w-md mx-auto rounded border ${dk ? 'bg-[#1D2320] border-white/10' : 'bg-white border-[#E2E6E0]'}`}>
 
         {/* Header */}
-        <div className={`px-8 pt-8 pb-6 border-b ${dk ? 'border-white/10' : 'border-[#EEEEEE]'}`}>
-          <p className={`text-[10px] font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+        <div className={`px-8 pt-8 pb-6 border-b ${dk ? 'border-white/10' : 'border-[#E2E6E0]'}`}>
+          <p className={`text-[10px] font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
             {t.joinInvitedTo}
           </p>
-          <h1 className={`text-2xl font-medium mb-4 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+          <h1 className={`text-2xl font-medium mb-4 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
             {comp.name}
           </h1>
 
           <div className="flex flex-col gap-2">
             {comp.location && (
               <div className="flex items-center gap-2">
-                <MapPin size={13} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-                <span className={`text-sm ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{comp.location}</span>
+                <MapPin size={13} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+                <span className={`text-sm ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{comp.location}</span>
               </div>
             )}
             <div className="flex items-center gap-2">
-              <Calendar size={13} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-              <span className={`text-sm ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>{formatDate(comp.startDate, lang)}</span>
+              <Calendar size={13} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+              <span className={`text-sm ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>{formatDate(comp.startDate, lang)}</span>
             </div>
             {comp.description && (
-              <p className={`text-sm mt-1 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{comp.description}</p>
+              <p className={`text-sm mt-1 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{comp.description}</p>
             )}
           </div>
 
@@ -218,21 +218,21 @@ export default function JoinPage({
         <div className="px-8 py-6 space-y-5">
 
           {/* Joining as */}
-          <div className={`flex items-center gap-3 px-4 py-3 rounded border ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-            <div className={`w-9 h-9 rounded flex items-center justify-center flex-shrink-0 ${dk ? 'bg-[#7F8BAD]/10' : 'bg-[#7F8BAD]/10'}`}>
-              <Users size={15} className="text-[#7F8BAD]" />
+          <div className={`flex items-center gap-3 px-4 py-3 rounded border ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+            <div className={`w-9 h-9 rounded flex items-center justify-center flex-shrink-0 ${dk ? 'bg-brand-ink/10' : 'bg-brand-ink/10'}`}>
+              <Users size={15} className="text-brand-ink" />
             </div>
             <div className="min-w-0">
-              <p className={`text-xs font-medium truncate ${dk ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+              <p className={`text-xs font-medium truncate ${dk ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
                 {t.joinJoiningAs} {currentUser.displayName}
               </p>
-              <p className={`text-[10px] ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{currentUser.email}</p>
+              <p className={`text-[10px] ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{currentUser.email}</p>
             </div>
           </div>
 
           {/* Gender picker */}
           <div>
-            <p className={`text-[10px] font-medium mb-2 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-[10px] font-medium mb-2 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.joinGenderOpt}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -243,10 +243,10 @@ export default function JoinPage({
                   className={`
                     px-3 py-2 rounded text-xs font-medium border transition-colors duration-[330ms]
                     ${gender === option
-                      ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30'
+                      ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30'
                       : dk
-                        ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10 hover:text-[#D0D1D2]'
-                        : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE] hover:text-[#393C41]'
+                        ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10 hover:text-[#D3DAD5]'
+                        : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7] hover:text-[#303833]'
                     }
                   `}
                 >
@@ -260,8 +260,8 @@ export default function JoinPage({
           {hasTraits && (
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <Tag size={13} className={dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'} />
-                <p className={`text-[10px] font-medium ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+                <Tag size={13} className={dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'} />
+                <p className={`text-[10px] font-medium ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
                   {requireTraits ? t.joinTraitsReq : t.joinTraitsOpt}
                 </p>
               </div>
@@ -275,10 +275,10 @@ export default function JoinPage({
                       className={`
                         flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium border transition-colors duration-[330ms]
                         ${active
-                          ? 'bg-[#7F8BAD]/10 text-[#7F8BAD] border-[#7F8BAD]/30'
+                          ? 'bg-brand-ink/10 text-brand-ink border-brand-ink/30'
                           : dk
-                            ? 'bg-white/5 text-[#5C5E62] border-white/10 hover:bg-white/10 hover:text-[#D0D1D2]'
-                            : 'bg-[#F4F4F4] text-[#8E8E8E] border-[#EEEEEE] hover:bg-[#EEEEEE] hover:text-[#393C41]'
+                            ? 'bg-white/5 text-[#8F9A93] border-white/10 hover:bg-white/10 hover:text-[#D3DAD5]'
+                            : 'bg-[#EEF1EC] text-[#6B746E] border-[#E2E6E0] hover:bg-[#E9ECE7] hover:text-[#303833]'
                         }
                       `}
                     >
@@ -298,14 +298,14 @@ export default function JoinPage({
 
           {/* Waitlist position — if already on waitlist */}
           {isOnWaitlist && (
-            <div className={`px-4 py-3 rounded border flex items-center justify-between gap-3 ${dk ? 'bg-[#7F8BAD]/10 border-[#7F8BAD]/20' : 'bg-[#7F8BAD]/5 border-[#7F8BAD]/20'}`}>
+            <div className={`px-4 py-3 rounded border flex items-center justify-between gap-3 ${dk ? 'bg-brand-ink/10 border-brand-ink/20' : 'bg-brand-ink/5 border-brand-ink/20'}`}>
               <div>
-                <p className={`text-sm font-medium ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.waitlistPosition(waitlistPos)}</p>
-                <p className={`text-xs mt-0.5 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.waitlistDesc}</p>
+                <p className={`text-sm font-medium ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.waitlistPosition(waitlistPos)}</p>
+                <p className={`text-xs mt-0.5 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.waitlistDesc}</p>
               </div>
               <button
                 onClick={() => { onLeaveWaitlist(comp!.id); setEventFull(false) }}
-                className={`flex-shrink-0 text-xs font-medium px-3 py-1.5 rounded border transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#5C5E62] hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/10' : 'bg-white border-[#EEEEEE] text-[#8E8E8E] hover:text-red-500 hover:border-red-200 hover:bg-red-50'}`}
+                className={`flex-shrink-0 text-xs font-medium px-3 py-1.5 rounded border transition-colors duration-[330ms] ${dk ? 'bg-white/5 border-white/10 text-[#8F9A93] hover:text-red-400 hover:border-red-400/30 hover:bg-red-400/10' : 'bg-white border-[#E2E6E0] text-[#6B746E] hover:text-red-500 hover:border-red-200 hover:bg-red-50'}`}
               >
                 {t.waitlistLeave}
               </button>
@@ -314,12 +314,12 @@ export default function JoinPage({
 
           {/* Event full — offer waitlist */}
           {eventFull && !isOnWaitlist && (
-            <div className={`px-4 py-4 rounded border ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#F4F4F4] border-[#EEEEEE]'}`}>
-              <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>{t.waitlistFull}</p>
-              <p className={`text-xs mb-3 ${dk ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>{t.waitlistDesc}</p>
+            <div className={`px-4 py-4 rounded border ${dk ? 'bg-white/[0.02] border-white/10' : 'bg-[#EEF1EC] border-[#E2E6E0]'}`}>
+              <p className={`text-sm font-medium mb-1 ${dk ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>{t.waitlistFull}</p>
+              <p className={`text-xs mb-3 ${dk ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>{t.waitlistDesc}</p>
               <button
                 onClick={() => onJoinWaitlist(comp!.id)}
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded text-sm font-medium bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms]"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded text-sm font-medium bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms]"
               >
                 {t.waitlistJoin}
               </button>
@@ -331,7 +331,7 @@ export default function JoinPage({
             <button
               onClick={handleJoinClick}
               disabled={!canJoin || joining}
-              className="w-full flex items-center justify-center gap-2 py-3.5 rounded font-medium text-sm bg-[#7F8BAD] text-white hover:bg-[#6D799B] transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded font-medium text-sm bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-[330ms] disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <LogIn size={16} />
               {needsPassword ? t.joinJoinPassword : t.joinByCodeAction}
@@ -340,7 +340,7 @@ export default function JoinPage({
 
           <button
             onClick={() => navigate(`/${lang}/competitions`)}
-            className={`w-full py-2.5 rounded text-sm font-medium transition-colors duration-[330ms] ${dk ? 'text-[#5C5E62] hover:text-[#D0D1D2]' : 'text-[#8E8E8E] hover:text-[#393C41]'}`}
+            className={`w-full py-2.5 rounded text-sm font-medium transition-colors duration-[330ms] ${dk ? 'text-[#8F9A93] hover:text-[#D3DAD5]' : 'text-[#6B746E] hover:text-[#303833]'}`}
           >
             {t.cancel}
           </button>

@@ -53,10 +53,10 @@ function FixedAttemptButtons({ current, max, theme, onChange }: FixedAttemptButt
               flex-1 py-1 rounded text-[10px] font-medium
               transition-colors duration-[330ms]
               ${isActive
-                ? 'bg-[#7F8BAD] text-white'
+                ? 'bg-brand text-on-brand'
                 : theme === 'dark'
-                  ? 'bg-white/10 text-[#8E8E8E] hover:bg-white/20'
-                  : 'bg-[#EEEEEE] text-[#5C5E62] hover:bg-[#D0D1D2]'
+                  ? 'bg-white/10 text-[#A9B3AD] hover:bg-white/20'
+                  : 'bg-[#E9ECE7] text-[#57605A] hover:bg-[#CDD4CB]'
               }
             `}
           >
@@ -86,14 +86,14 @@ function AttemptStepper({ current, theme, triesLabel, onChange }: StepperProps) 
         className={`
           w-7 h-7 rounded flex items-center justify-center border transition-colors duration-[330ms]
           ${theme === 'dark'
-            ? 'bg-white/5 border-white/10 text-[#8E8E8E] hover:bg-white/10 disabled:opacity-30'
-            : 'bg-[#F4F4F4] border-[#EEEEEE] text-[#5C5E62] hover:bg-[#EEEEEE] disabled:opacity-30'
+            ? 'bg-white/5 border-white/10 text-[#A9B3AD] hover:bg-white/10 disabled:opacity-30'
+            : 'bg-[#EEF1EC] border-[#E2E6E0] text-[#57605A] hover:bg-[#E9ECE7] disabled:opacity-30'
           }
         `}
       >
         <Minus size={11} />
       </button>
-      <span className={`text-sm font-medium w-6 text-center ${theme === 'dark' ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+      <span className={`text-sm font-medium w-6 text-center ${theme === 'dark' ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
         {current}
       </span>
       <button
@@ -101,14 +101,14 @@ function AttemptStepper({ current, theme, triesLabel, onChange }: StepperProps) 
         className={`
           w-7 h-7 rounded flex items-center justify-center border transition-colors duration-[330ms]
           ${theme === 'dark'
-            ? 'bg-white/5 border-white/10 text-[#8E8E8E] hover:bg-white/10'
-            : 'bg-[#F4F4F4] border-[#EEEEEE] text-[#5C5E62] hover:bg-[#EEEEEE]'
+            ? 'bg-white/5 border-white/10 text-[#A9B3AD] hover:bg-white/10'
+            : 'bg-[#EEF1EC] border-[#E2E6E0] text-[#57605A] hover:bg-[#E9ECE7]'
           }
         `}
       >
         <Plus size={11} />
       </button>
-      <span className={`text-[10px] ml-1 ${theme === 'dark' ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+      <span className={`text-[10px] ml-1 ${theme === 'dark' ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
         {triesLabel}
       </span>
     </div>
@@ -204,7 +204,7 @@ export default function BoulderCard({
       className={`
         relative rounded border cursor-pointer overflow-hidden
         transition-[background-color,opacity] duration-[330ms]
-        ${dk ? 'bg-white/5 hover:bg-white/8' : 'bg-white hover:bg-[#F4F4F4]'}
+        ${dk ? 'bg-white/5 hover:bg-white/8' : 'bg-white hover:bg-[#EEF1EC]'}
         ${isTopped ? 'opacity-60' : ''}
         ${isLocked ? 'opacity-60 cursor-not-allowed' : ''}
       `}
@@ -220,7 +220,7 @@ export default function BoulderCard({
               className="w-3 h-3 rounded-full flex-shrink-0"
               style={{ backgroundColor: holdColor, boxShadow: dotShadow }}
             />
-            <span className={`text-lg font-medium leading-none ${isTopped ? 'text-[#7F8BAD]' : theme === 'dark' ? 'text-[#EEEEEE]' : 'text-[#121212]'}`}>
+            <span className={`text-lg font-medium leading-none ${isTopped ? 'text-brand-ink' : theme === 'dark' ? 'text-[#F1F4F0]' : 'text-[#141816]'}`}>
               #{boulder.number}
             </span>
           </div>
@@ -230,7 +230,7 @@ export default function BoulderCard({
               flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-medium
               ${isFlash
                 ? 'bg-amber-400/15 text-amber-500 border border-amber-400/30'
-                : 'bg-[#7F8BAD]/15 text-[#7F8BAD] border border-[#7F8BAD]/30'
+                : 'bg-brand-ink/15 text-brand-ink border border-brand-ink/30'
               }
             `}>
               <Check size={9} strokeWidth={3} />
@@ -241,7 +241,7 @@ export default function BoulderCard({
 
         {/* Name */}
         {boulder.name && (
-          <p className={`text-xs font-medium mb-1 truncate ${theme === 'dark' ? 'text-[#D0D1D2]' : 'text-[#393C41]'}`}>
+          <p className={`text-xs font-medium mb-1 truncate ${theme === 'dark' ? 'text-[#D3DAD5]' : 'text-[#303833]'}`}>
             {boulder.name}
           </p>
         )}
@@ -251,7 +251,7 @@ export default function BoulderCard({
           <span className={`
             inline-block text-[9px] font-medium
             px-2 py-0.5 rounded mb-2
-            ${theme === 'dark' ? 'bg-white/10 text-[#8E8E8E]' : 'bg-[#F4F4F4] text-[#5C5E62]'}
+            ${theme === 'dark' ? 'bg-white/10 text-[#A9B3AD]' : 'bg-[#EEF1EC] text-[#57605A]'}
           `}>
             {boulder.style}
           </span>
@@ -262,11 +262,11 @@ export default function BoulderCard({
           <div>
             <span className={`
               text-xl font-medium leading-none
-              ${isTopped ? 'text-[#7F8BAD]' : theme === 'dark' ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}
+              ${isTopped ? 'text-brand-ink' : theme === 'dark' ? 'text-[#8F9A93]' : 'text-[#6B746E]'}
             `}>
               {points}
             </span>
-            <span className={`text-[10px] ml-1 ${theme === 'dark' ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <span className={`text-[10px] ml-1 ${theme === 'dark' ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               pts
             </span>
             {isTopped && penalizeAttempts && (completion?.attempts ?? 1) > 1 && penaltyLabel && (
@@ -280,8 +280,8 @@ export default function BoulderCard({
             <span className={`
               text-[10px] font-medium px-2.5 py-1 rounded border
               ${theme === 'dark'
-                ? 'bg-white/5 text-[#D0D1D2] border-white/10'
-                : 'bg-[#F4F4F4] text-[#5C5E62] border-[#EEEEEE]'
+                ? 'bg-white/5 text-[#D3DAD5] border-white/10'
+                : 'bg-[#EEF1EC] text-[#57605A] border-[#E2E6E0]'
               }
             `}>
               L{difficulty.level}
@@ -325,8 +325,8 @@ export default function BoulderCard({
         {/* Locked: show attempt summary */}
         {isLocked && isTopped && (
           <div className="flex items-center gap-1 mt-2">
-            <RotateCcw size={10} className="text-[#8E8E8E]" />
-            <span className="text-[9px] text-[#8E8E8E] font-medium">
+            <RotateCcw size={10} className="text-[#78827C]" />
+            <span className="text-[9px] text-[#78827C] font-medium">
               {attemptTracking === 'none'
                 ? t.topped
                 : t.eventProfileAttempts(completion.attempts)
@@ -338,7 +338,7 @@ export default function BoulderCard({
         {/* Organizer controls */}
         {isOrganizer && (
           <div className="flex items-center justify-between mt-2">
-            <p className={`text-[9px] font-medium ${theme === 'dark' ? 'text-[#5C5E62]' : 'text-[#8E8E8E]'}`}>
+            <p className={`text-[9px] font-medium ${theme === 'dark' ? 'text-[#8F9A93]' : 'text-[#6B746E]'}`}>
               {t.tapToEdit}
             </p>
             {onDelete && (
@@ -347,8 +347,8 @@ export default function BoulderCard({
                 className={`
                   p-1.5 rounded transition-colors duration-[330ms]
                   ${theme === 'dark'
-                    ? 'text-[#5C5E62] hover:text-red-400 hover:bg-red-400/10'
-                    : 'text-[#D0D1D2] hover:text-red-500 hover:bg-red-50'
+                    ? 'text-[#8F9A93] hover:text-red-400 hover:bg-red-400/10'
+                    : 'text-[#B9C1B5] hover:text-red-500 hover:bg-red-50'
                   }
                 `}
                 title="Delete boulder"
