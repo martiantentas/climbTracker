@@ -150,6 +150,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
           .lp-nav-inner { padding: 0 16px !important; gap: 8px !important; }
           .lp-nav-right { gap: 6px !important; }
           .lp-nav-cta { padding: 6px 11px !important; font-size: 13px !important; }
+          .lp-tagline { white-space: nowrap; font-size: 10px !important; letter-spacing: 0.05em !important; padding: 5px 12px !important; max-width: 100%; }
           .bento-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
           .span-8, .span-4, .span-12, .span-6 { grid-column: span 1 !important; }
           .lp-brand-wrap { grid-column: span 1 !important; }
@@ -169,6 +170,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
         }
         @media (max-width: 374px) {
           .lp-nav-theme { display: none !important; }
+          .lp-tagline { font-size: 9px !important; letter-spacing: 0.03em !important; padding: 5px 10px !important; gap: 4px !important; }
         }
       `}</style>
 
@@ -226,7 +228,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: `linear-gradient(to bottom, transparent 0%, ${isDark ? 'rgba(18,18,18,0.7)' : 'rgba(247,246,243,0.7)'} 45%, ${C.bg} 100%)`, pointerEvents: 'none' }} />
 
         <div style={{ maxWidth: 720, textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          <div className="anim-1" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 28, padding: '5px 14px', borderRadius: 999, border: `1px solid ${C.accent}30`, background: `${C.accent}0D`, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.accent }}>
+          <div className="anim-1 lp-tagline" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 28, padding: '5px 14px', borderRadius: 999, border: `1px solid ${C.accent}30`, background: `${C.accent}0D`, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.accent }}>
             <Zap size={11} fill={C.accent} />
             {t.landingTagline}
           </div>
