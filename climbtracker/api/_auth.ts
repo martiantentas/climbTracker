@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node'
+import type { VercelRequest, VercelResponse } from './_vercel-types.js'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 // ─── Origin + Content-Type guard ──────────────────────────────────────────────

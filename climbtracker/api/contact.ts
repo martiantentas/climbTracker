@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node'
+import type { VercelRequest, VercelResponse } from './_vercel-types.js'
 import { Resend } from 'resend'
 import { guardJsonRequest } from './_auth.js'
 
