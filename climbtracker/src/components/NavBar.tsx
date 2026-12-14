@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Sun, Moon, User, Menu, LogOut, Settings, ChevronLeft } from 'lucide-react'
+import { Sun, Moon, User, LogOut, ChevronLeft } from 'lucide-react'
 
 import type { Competitor, Competition } from '../types'
 import { getStatusColor } from '../App'
@@ -22,7 +22,6 @@ interface NavBarProps {
   isJudge?:           boolean
   canAccessComp?:     boolean
   branding?:          { logoDataUrl?: string; accentColor?: string; lightBg?: string; darkBg?: string }
-  onOpenMenu:         () => void
   onLogout:           () => void
   notificationBell?:  ReactNode   // shown in the right controls when set
 }
@@ -37,9 +36,7 @@ export default function NavBar({
   lang,
   setLang,
   activeCompetition,
-  isOrganizer,
   branding,
-  onOpenMenu,
   onLogout,
   notificationBell,
 }: NavBarProps) {
@@ -119,12 +116,12 @@ export default function NavBar({
         {/* Right controls */}
         <div className="flex items-center justify-end gap-0.5 ml-auto">
 
-          {/* Language selector */}
+          {/* Language selector (mobile: in the BottomNav profile sheet) */}
           <select
             value={lang}
             onChange={e => setLang(e.target.value as Language)}
             aria-label="Language"
-            className={`text-xs font-medium bg-transparent border-none outline-none cursor-pointer px-2 py-2 rounded transition-colors duration-200 ${
+            className={`hidden lg:block text-xs font-medium bg-transparent border-none outline-none cursor-pointer px-2 py-2 rounded transition-colors duration-200 ${
               dk ? 'text-[#8F9A93] hover:bg-white/5' : 'text-[#6B746E] hover:bg-[#EEF1EC]'
             }`}
           >
@@ -142,24 +139,13 @@ export default function NavBar({
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.88 }}
             transition={BTN_SPRING}
-            className={btnBase}
+            className={`${btnBase} max-lg:hidden`}
           >
             {dk ? <Sun size={17} /> : <Moon size={17} />}
           </motion.button>
 
-          {/* Settings — organizer only */}
-          {isOrganizer && (
-            <span data-walkthrough="settings" className="lg:hidden">
-              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.88 }} transition={BTN_SPRING}>
-                <Link to={`/${lang}/settings`} className={btnBase}>
-                  <Settings size={17} />
-                </Link>
-              </motion.div>
-            </span>
-          )}
-
           {/* Profile */}
-          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.88 }} transition={BTN_SPRING}>
+          <motion.div className="hidden lg:block" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.88 }} transition={BTN_SPRING}>
             <Link to={`/${lang}/profile`} className={btnBase}>
               <User size={17} />
             </Link>
@@ -171,21 +157,10 @@ export default function NavBar({
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.93 }}
             transition={BTN_SPRING}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium text-red-400 hover:bg-red-400/10 transition-colors duration-200"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium text-red-400 hover:bg-red-400/10 transition-colors duration-200"
           >
             <LogOut size={14} />
             {t.logout}
-          </motion.button>
-
-          {/* Hamburger — mobile only */}
-          <motion.button
-            onClick={onOpenMenu}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.90 }}
-            transition={BTN_SPRING}
-            className="lg:hidden p-2 rounded-md bg-brand text-on-brand hover:bg-brand-hover transition-colors duration-200"
-          >
-            <Menu size={17} />
           </motion.button>
 
         </div>

@@ -26,7 +26,7 @@ import CookieBanner from './components/CookieBanner'
 import Toast from './components/Toast'
 import WalkthroughModal, { shouldShowWalkthrough, markWalkthroughSeen } from './components/WalkthroughModal'
 import UndoToast from './components/UndoToast'
-import MobileMenu from './components/MobileMenu'
+import BottomNav from './components/BottomNav'
 import { NotificationBell, NotificationPopup } from './components/NotificationCenter'
 import { useNotifications } from './hooks/useNotifications'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -959,7 +959,6 @@ function AppInner() {
 
   const [toast,             setToast]             = useState<{ message: string; visible: boolean; variant: 'success' | 'error' }>({ message: '', visible: false, variant: 'success' })
   const [walkthrough,       setWalkthrough]       = useState<'login' | 'purchase' | null>(null)
-  const [isMenuOpen,        setIsMenuOpen]        = useState(false)
   const [joinProfileComp,   setJoinProfileComp]   = useState<Competition | null>(null)
   const [pendingRemoveUser, setPendingRemoveUser] = useState<Competitor | null>(null)
   const [pendingBanUser,    setPendingBanUser]    = useState<Competitor | null>(null)
@@ -1735,7 +1734,7 @@ function AppInner() {
       <div className={`min-h-screen lg:pl-60 ${theme === 'dark' ? 'bg-[#121614] text-[#F1F4F0]' : 'bg-[#F6F7F4] text-[#141816]'}`}>
         <Sidebar theme={theme} lang={lang} isOrganizer={false} />
         {loadFailed && (
-          <div role="alert" style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 900, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderRadius: 6, background: '#B91C1C', color: '#fff', fontSize: 14, boxShadow: '0 4px 16px rgba(0,0,0,.35)' }}>
+          <div role="alert" style={{ position: 'fixed', left: 16, right: 16, bottom: 'calc(84px + env(safe-area-inset-bottom))', zIndex: 900, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderRadius: 6, background: '#B91C1C', color: '#fff', fontSize: 14, boxShadow: '0 4px 16px rgba(0,0,0,.35)' }}>
             <span>{t.loadFailedTitle}</span>
             <button
               onClick={() => { loadAttemptsRef.current = 0; setLoadFailed(false); setReloadToken(n => n + 1) }}
@@ -1749,17 +1748,15 @@ function AppInner() {
           theme={theme} setTheme={setTheme} lang={lang} setLang={handleSetLang}
           currentUser={currentUser}
           isOrganizer={false} isJudge={false} canAccessComp={false}
-          onOpenMenu={() => setIsMenuOpen(true)}
           onLogout={handleLogout}
         />
-        <MobileMenu
-          isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)}
-          theme={theme} lang={lang} currentUser={currentUser}
-          isOrganizer={false} isJudge={false}
-          canAccessComp={false}
+        <BottomNav
+          theme={theme} setTheme={setTheme} lang={lang} setLang={handleSetLang}
+          currentUser={currentUser}
+          isOrganizer={false} isJudge={false} canAccessComp={false}
           onLogout={handleLogout}
         />
-        <main className="max-w-5xl mx-auto px-4 md:px-6 py-8">
+        <main className="max-w-5xl mx-auto px-4 md:px-6 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-8">
           <Suspense fallback={<PageSpinner />}>
             <Routes>
               <Route path="competitions" element={
@@ -1837,7 +1834,7 @@ function AppInner() {
         }}
       >
         {loadFailed && (
-          <div role="alert" style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 900, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderRadius: 6, background: '#B91C1C', color: '#fff', fontSize: 14, boxShadow: '0 4px 16px rgba(0,0,0,.35)' }}>
+          <div role="alert" style={{ position: 'fixed', left: 16, right: 16, bottom: 'calc(84px + env(safe-area-inset-bottom))', zIndex: 900, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', borderRadius: 6, background: '#B91C1C', color: '#fff', fontSize: 14, boxShadow: '0 4px 16px rgba(0,0,0,.35)' }}>
             <span>{t.loadFailedTitle}</span>
             <button
               onClick={() => { loadAttemptsRef.current = 0; setLoadFailed(false); setReloadToken(n => n + 1) }}
@@ -1922,7 +1919,6 @@ function AppInner() {
               const isOwn = comp?.ownerId === currentUser?.id
               return (isReg || isOwn) ? comp.branding : undefined
             })()}
-          onOpenMenu={() => setIsMenuOpen(true)}
           onLogout={handleLogout}
           notificationBell={canAccessForNotifications && activeCompetition ? (
             <NotificationBell
@@ -1936,22 +1932,14 @@ function AppInner() {
           <NotificationPopup state={notifications} theme={theme} lang={lang} />
         )}
 
-        <MobileMenu
-          isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)}
-          theme={theme} lang={lang} currentUser={currentUser}
-          competition={activeCompetition} isOrganizer={isOrganizer} isJudge={isJudge}
-          canAccessComp={canAccessActiveComp}
-          branding={(() => {
-              const comp = activeCompetition as any
-              if (comp?.tier !== 'premium' || !comp?.branding) return undefined
-              const isReg = activeCompetitors.some(c => c.id === currentUser?.id)
-              const isOwn = comp?.ownerId === currentUser?.id
-              return (isReg || isOwn) ? comp.branding : undefined
-            })()}
+        <BottomNav
+          theme={theme} setTheme={setTheme} lang={lang} setLang={handleSetLang}
+          currentUser={currentUser} activeCompetition={activeCompetition}
+          isOrganizer={isOrganizer} isJudge={isJudge} canAccessComp={canAccessActiveComp}
           onLogout={handleLogout}
         />
 
-        <main className="max-w-5xl mx-auto px-4 md:px-6 py-8">
+        <main className="max-w-5xl mx-auto px-4 md:px-6 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-8">
           <Suspense fallback={<PageSpinner />}>
           <Routes>
 

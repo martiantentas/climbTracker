@@ -16,6 +16,14 @@ export const translations = {
     judging:        'Judging',
     users:          'Users',
     myCompetitions: 'Events',
+    navManage:        'Manage',
+    navInfo:          'Info',
+    navViewAllEvents: 'All events',
+    navCreateEvent:   'Create event',
+    navCurrentEvent:  'Current event',
+    navLight:         'Light',
+    navDark:          'Dark',
+    navRoleJudge:     'Judge',
 
     // ── Filters ────────────────────────────────────────────────────────────────
     all:        'All',
@@ -840,6 +848,14 @@ export const translations = {
     judging:        'Árbitro',
     users:          'Usuarios',
     myCompetitions: 'Eventos',
+    navManage:        'Gestión',
+    navInfo:          'Info',
+    navViewAllEvents: 'Ver todos los eventos',
+    navCreateEvent:   'Crear evento',
+    navCurrentEvent:  'Evento actual',
+    navLight:         'Claro',
+    navDark:          'Oscuro',
+    navRoleJudge:     'Árbitro',
 
     // ── Filters ────────────────────────────────────────────────────────────────
     all:        'Todos',
@@ -1657,6 +1673,14 @@ export const translations = {
     judging:        'Àrbitre',
     users:          'Usuaris',
     myCompetitions: 'Esdeveniments',
+    navManage:        'Gestió',
+    navInfo:          'Info',
+    navViewAllEvents: 'Veure tots els esdeveniments',
+    navCreateEvent:   'Crear esdeveniment',
+    navCurrentEvent:  'Esdeveniment actual',
+    navLight:         'Clar',
+    navDark:          'Fosc',
+    navRoleJudge:     'Jutge',
 
     // ── Filters ────────────────────────────────────────────────────────────────
     all:        'Tots',

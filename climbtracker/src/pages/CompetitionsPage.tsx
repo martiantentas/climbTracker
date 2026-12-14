@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Plus, Trophy, MapPin, Calendar, Key, Trash2, LogIn, Settings, X, Lock, Copy, Check, Shield, Clock, QrCode, BarChart2, Layers } from 'lucide-react'
 import type { Competition, Competitor } from '../types'
@@ -118,6 +118,14 @@ export default function CompetitionsPage({
   const navigate = useNavigate()
 
   const [showCreate,         setShowCreate]         = useState(false)
+
+  // "Create event" from the mobile BottomNav lands here with ?create=1: open the modal, then drop the param
+  const [searchParams, setSearchParams] = useSearchParams()
+  const createRequested = searchParams.get('create') === '1'
+  if (createRequested && !showCreate) setShowCreate(true)
+  useEffect(() => {
+    if (createRequested) setSearchParams(prev => { prev.delete('create'); return prev }, { replace: true })
+  }, [createRequested, setSearchParams])
   const [joinCode,           setJoinCode]           = useState('')
   const [codeError,          setCodeError]          = useState(false)
   const [joinFull,           setJoinFull]           = useState(false)

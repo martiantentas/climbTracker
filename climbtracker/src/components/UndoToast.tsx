@@ -77,7 +77,7 @@ export default function UndoToast({ message, theme, onUndo, onCommit, onDismiss 
     <motion.div
       role="status"
       className={`
-        fixed inset-x-4 bottom-4 z-[600] mx-auto w-auto max-w-sm
+        fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-4 z-[600] mx-auto w-auto max-w-sm
         sm:left-auto sm:right-4 sm:mx-0 sm:w-full
         rounded-2xl border shadow-lg overflow-hidden select-none
         ${dk

@@ -11,7 +11,7 @@ import { translations } from '../translations'
 import logo from '../assets/Ascendr.webp'
 
 // ─── DESKTOP SIDEBAR ──────────────────────────────────────────────────────────
-// Shown from the lg breakpoint (w-60; App pads its shells with lg:pl-60). Below it, NavBar + MobileMenu handle navigation.
+// Shown from the lg breakpoint (w-60; App pads its shells with lg:pl-60). Below it, NavBar (top) + BottomNav (tab bar) handle navigation.
 // Layout follows the "Overview" screen of the Ascendr brand guidelines:
 // logo, competition context, icon nav, and the plan card at the bottom.
 
