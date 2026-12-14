@@ -8,7 +8,7 @@ import type { Competition } from '../types'
 import { getStatusColor } from '../App'
 import type { Language } from '../translations'
 import { translations } from '../translations'
-import logo from '../assets/Ascendr.webp'
+import BrandLogo from './BrandLogo'
 
 // ─── DESKTOP SIDEBAR ──────────────────────────────────────────────────────────
 // Shown from the lg breakpoint (w-60; App pads its shells with lg:pl-60). Below it, NavBar (top) + BottomNav (tab bar) handle navigation.
@@ -78,7 +78,9 @@ export default function Sidebar({
     >
       {/* Logo */}
       <Link to={p('competitions')} className="flex items-center px-2 mb-6">
-        <img src={branding?.logoDataUrl ?? logo} alt="Ascendr" className="h-8 w-auto object-contain" />
+        {branding?.logoDataUrl
+          ? <img src={branding.logoDataUrl} alt="logo" className="h-8 w-auto object-contain" />
+          : <BrandLogo dark={dk} className="h-8" />}
       </Link>
 
       {/* Competition context */}

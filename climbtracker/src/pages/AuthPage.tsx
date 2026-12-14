@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff, ArrowLeft, CheckCircle2, Mail } from 'lucide-react'
-import ascendrLogo from '../assets/Ascendr.webp'
+import BrandLogo from '../components/BrandLogo'
 import type { Language } from '../translations'
 import { translations } from '../translations'
 import BackgroundBeams from '../components/BackgroundBeams'
@@ -298,7 +298,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
         <BackgroundBeams />
 
         <div className="flex items-center gap-2.5 relative">
-          <img src={ascendrLogo} alt="Ascendr" width="120" height="120" className="h-8 w-auto object-contain" />
+          <BrandLogo dark className="h-8" />
         </div>
 
         <div className="relative">
@@ -356,7 +356,7 @@ export default function AuthPage({ theme: _theme, lang, setLang, initialTab, onR
         </div>
 
         <div className="flex items-center gap-2 mb-9">
-          <img src={ascendrLogo} alt="Ascendr" width="120" height="120" className="h-8 w-auto object-contain" />
+          <BrandLogo dark className="h-8" />
         </div>
 
         {/* Tab toggle — only for signin/signup */}

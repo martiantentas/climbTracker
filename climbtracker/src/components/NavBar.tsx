@@ -7,7 +7,7 @@ import type { Competitor, Competition } from '../types'
 import { getStatusColor } from '../App'
 import type { Language } from '../translations'
 import { translations } from '../translations'
-import logo from '../assets/Ascendr.webp'
+import BrandLogo from './BrandLogo'
 
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 
@@ -77,7 +77,7 @@ export default function NavBar({
         >
           {branding?.logoDataUrl
             ? <img src={branding.logoDataUrl} alt="logo" className="h-8 w-auto object-contain" />
-            : <img src={logo} alt="Ascendr" className="h-8 w-auto object-contain" />
+            : <BrandLogo dark={dk} className="h-7" />
           }
         </motion.div>
 

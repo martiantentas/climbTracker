@@ -6,7 +6,7 @@ import {
   ArrowRight, Check, ChevronDown, Trophy,
   Layers, Sparkles, Moon, Sun,
 } from 'lucide-react'
-import ascendiaLogo from '../assets/Ascendr.webp'
+import BrandLogo from '../components/BrandLogo'
 import type { Language } from '../translations'
 import { translations } from '../translations'
 
@@ -170,7 +170,8 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 56, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 16 }}>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer' }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <img src={ascendiaLogo} alt="Ascendr" width="120" height="120" style={{ height: 36, width: 'auto', objectFit: 'contain' }} fetchPriority="high" />
+            <BrandLogo dark={isDark} variant="mark" className="sm:hidden" style={{ height: 30, minWidth: 32, flexShrink: 0 }} priority />
+            <BrandLogo dark={isDark} className="hidden sm:block" style={{ height: 30 }} priority />
           </div>
 
           <div className="hide-mobile" style={{ display: 'flex', gap: 4 }}>
@@ -622,7 +623,7 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
       {/* ══ FOOTER ═══════════════════════════════════════════════════════════ */}
       <footer style={{ background: C.bgAlt, borderTop: `1px solid ${C.border}`, padding: '32px 24px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-          <img src={ascendiaLogo} alt="Ascendr" width="120" height="120" style={{ height: 26, width: 'auto', objectFit: 'contain' }} />
+          <BrandLogo dark={isDark} style={{ height: 26 }} />
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             {([
               [t.contact,     '/demo'],
