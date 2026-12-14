@@ -144,8 +144,12 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
         .nav-btn:hover { color: ${isDark ? '#F1F4F0' : '#141816'} !important; background: ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'} !important; }
         @keyframes lp-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .lp-brand-wrap { position: relative; border-radius: 12px; }
+        .lp-nav-cta { white-space: nowrap; }
         @media (max-width: 768px) {
           .hide-mobile { display: none !important; }
+          .lp-nav-inner { padding: 0 16px !important; gap: 8px !important; }
+          .lp-nav-right { gap: 6px !important; }
+          .lp-nav-cta { padding: 6px 11px !important; font-size: 13px !important; }
           .bento-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
           .span-8, .span-4, .span-12, .span-6 { grid-column: span 1 !important; }
           .lp-brand-wrap { grid-column: span 1 !important; }
@@ -163,11 +167,14 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
           .lp-brand-wrap > div { flex-direction: column !important; gap: 20px !important; }
           .lp-judge-tabs button { flex: 1 1 100%; }
         }
+        @media (max-width: 374px) {
+          .lp-nav-theme { display: none !important; }
+        }
       `}</style>
 
       {/* ══ NAV ══════════════════════════════════════════════════════════════ */}
       <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: C.navBg, backdropFilter: 'blur(20px)', borderBottom: `1px solid ${C.border}`, transition: 'background 0.3s, border-color 0.3s' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 56, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 16 }}>
+        <div className="lp-nav-inner" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', height: 56, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: 16 }}>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer' }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <BrandLogo dark={isDark} variant="mark" className="sm:hidden" style={{ height: 30, minWidth: 32, flexShrink: 0 }} priority />
@@ -182,9 +189,10 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
             ))}
           </div>
 
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'flex-end' }}>
+          <div className="lp-nav-right" style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'flex-end' }}>
             {/* Theme toggle */}
             <button
+              className="lp-nav-theme"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               style={{ background: 'none', border: `1px solid ${C.border}`, borderRadius: 6, cursor: 'pointer', padding: '6px 8px', display: 'flex', alignItems: 'center', color: C.txtMid, transition: 'all 0.3s' }}
@@ -198,11 +206,11 @@ export default function LandingPage({ lang, setLang }: LandingPageProps) {
               <option value="ca">CA</option>
             </select>
 
-            <motion.button onClick={() => goAuth('signin')} style={{ ...btnOutline, padding: '8px 16px' }} className="btn-outline"
+            <motion.button onClick={() => goAuth('signin')} style={{ ...btnOutline, padding: '8px 16px' }} className="btn-outline lp-nav-cta"
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 420, damping: 26 }}>
               {t.landingSignIn}
             </motion.button>
-            <motion.button onClick={() => goAuth('signup')} style={{ ...btnPrimary, padding: '8px 16px' }} className="btn-primary"
+            <motion.button onClick={() => goAuth('signup')} style={{ ...btnPrimary, padding: '8px 16px' }} className="btn-primary lp-nav-cta"
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 420, damping: 26 }}>
               {t.landingGetStarted}
             </motion.button>
