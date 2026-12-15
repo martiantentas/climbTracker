@@ -38,7 +38,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'Invalid or expired session' })
   }
 
-  if (session.payment_status !== 'paid') {
+  // 'no_payment_required' is what Stripe returns when a 100% coupon brings the
+  // total to 0: the checkout is complete, there is just nothing to charge.
+  if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') {
     return res.status(402).json({ error: 'Payment not completed' })
   }
 
@@ -97,6 +99,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     success:     true,
     applied:     rpcResult === 'applied',
     duplicate:   rpcResult === 'duplicate',
+    amountCents: session.amount_total ?? 0,
+    currency:    (session.currency ?? 'eur').toUpperCase(),
     competition: compRow.data,
   })
 }

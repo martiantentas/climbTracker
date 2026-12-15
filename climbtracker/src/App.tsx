@@ -911,7 +911,7 @@ function AppInner() {
         })
           .then(init => fetch('/api/verify-payment', init))
           .then(r => r.json())
-          .then((data: { success?: boolean; applied?: boolean; duplicate?: boolean; competition?: Record<string, unknown>; error?: string }) => {
+          .then((data: { success?: boolean; applied?: boolean; duplicate?: boolean; amountCents?: number; currency?: string; competition?: Record<string, unknown>; error?: string }) => {
             if (data.success && data.competition) {
               const updated = data.competition as unknown as Competition
               setCompetitions(prev =>
@@ -926,7 +926,8 @@ function AppInner() {
                   'competition id':   compId,
                   'purchase type':    type ?? undefined,
                   'tier':             params.get('tier') ?? undefined,
-                  'currency':         'EUR',
+                  'currency':         data.currency ?? 'EUR',
+                  'amount':           typeof data.amountCents === 'number' ? data.amountCents / 100 : undefined,
                   'transaction id':   sessionId,
                 }, { insertId: `purchase-${sessionId}` })
               }

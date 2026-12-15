@@ -271,5 +271,5 @@ Esto es lo último que sé, a 11 de diciembre de 2026, por la tarde. He visto ca
 
 **Decisiones abiertas**
 - Resultados públicos: fuera por ahora, porque cada visitante anónimo gasta usuarios mensuales de Amplitude.
-- Importe en `Purchase Completed`: no está en el navegador. Se puede añadir desde la respuesta del servidor.
+- Importe en `Purchase Completed`: resuelto. El servidor devuelve el importe y la moneda, y el evento lleva `amount` (en unidades, no en céntimos) y `currency`.
 - Dirección IP: Amplitude la recibe por defecto y la usa para la ubicación. La política lo dice así.
